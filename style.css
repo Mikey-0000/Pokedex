@@ -688,3 +688,4 @@ dialog::backdrop { background: #000a; backdrop-filter: blur(3px); }
 .pf-moves { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .pf-moves li { border: 2px solid var(--ink); background: var(--paper); padding: 4px 8px; font-size: 13px; text-transform: capitalize; }
 .pf-moves b { font-family: var(--font-pixel); font-size: 8px; color: var(--red); margin-right: 4px; }
+.pf-stage img.pixel { image-rendering: pixelated; width: 70%; height: 70%; animation: none; }

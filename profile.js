@@ -28,6 +28,9 @@
 
     let current = 0;
     let shiny = false;
+    let anim = false;
+    const ANIM = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/';
+    const portraitSrc = () => (anim ? `${ANIM}${shiny ? 'shiny/' : ''}${current}.gif` : art(current, shiny));
     const live = id => current === id && dlg.open;
 
     /* ---------- skeleton (renders instantly, data fills in) ---------- */
@@ -46,6 +49,7 @@
             <div class="tags">${p.types.map(t => `<span class="tag t-${t}">${t.toUpperCase()}</span>`).join('')}</div>
             <div class="pf-actions">
                 <button type="button" data-act="shiny" aria-pressed="false">✦ SHINY / 色違い</button>
+                <button type="button" data-act="anim" aria-pressed="false" title="Animated retro sprite">▶ ANIMATE</button>
                 <button type="button" data-act="cry">♪ CRY</button>
                 <button type="button" class="pf-party${window.Dex.party?.has(p.id) ? ' on' : ''}" data-party="${p.id}">${window.Dex.party ? window.Dex.party.label(p.id) : '+ PARTY'}</button>
                 <button class="ball ${on ? 'active' : ''}" data-save="${p.id}" aria-pressed="${on}" aria-label="${on ? 'Remove' : 'Add'} ${esc(p.name)} ${on ? 'from' : 'to'} favourites" title="Favourite"></button>
@@ -152,6 +156,7 @@
         id = ((id - 1 + data.length) % data.length) + 1;
         current = id;
         shiny = false;
+        anim = false;
         lang = 'en';
         text = { en: '', ja: '', genusEn: '', genusJa: '' };
         box.innerHTML = skeleton(data[id - 1]);
@@ -176,13 +181,21 @@
         else if (go) open(+go.dataset.goto);
         else if (act && act.dataset.act === 'shiny') {
             shiny = !shiny;
-            $('portrait').src = art(current, shiny);
+            $('portrait').src = portraitSrc();
             act.setAttribute('aria-pressed', shiny);
             act.classList.toggle('on', shiny);
             $('portrait').parentElement.classList.toggle('shiny', shiny);
-            if (shiny) { window.Dex.sound?.play('ok'); toast('✦ Shiny colours!'); }
+            if (shiny) { window.Dex.sound?.play('ok'); toast('✦ Shiny colours!'); document.dispatchEvent(new CustomEvent('dex:shiny')); }
         } else if (act && act.dataset.act === 'cry') window.Dex.sound.cry(current);
-        else if (act && act.dataset.act === 'lang') {
+        else if (act && act.dataset.act === 'anim') {
+            anim = !anim;
+            const img = $('portrait');
+            img.onerror = () => { if (anim) { anim = false; img.onerror = null; img.src = portraitSrc(); act.setAttribute('aria-pressed', false); act.classList.remove('on'); toast('No animated sprite for this one.'); } };
+            img.src = portraitSrc();
+            img.classList.toggle('pixel', anim);
+            act.setAttribute('aria-pressed', anim);
+            act.classList.toggle('on', anim);
+        } else if (act && act.dataset.act === 'lang') {
             if (!text.ja && lang === 'en') return toast('No Japanese entry recorded for this Pokémon.');
             lang = lang === 'en' ? 'ja' : 'en';
             showText();
