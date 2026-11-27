@@ -32,7 +32,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 90px;
+    scroll-padding-top: calc(var(--nav-h, 64px) + var(--sub-h, 0px) + 12px);
 }
 
 body {
@@ -850,3 +850,10 @@ nav a { flex: none; font-size: 14px; padding: 6px 10px; }
 .gen[aria-pressed="true"] { background: var(--brand); color: #fff; transform: translate(2px, 2px); box-shadow: none; }
 .gen[aria-pressed="true"] b { color: #fff; }
 .gen-note { min-height: 1.4em; font-size: 13px; opacity: .8; }
+
+/* ---------- sub-navigation ---------- */
+.subnav { position: sticky; top: var(--nav-h, 64px); z-index: 49; display: flex; gap: 6px; overflow-x: auto; padding: 8px 5%; background: color-mix(in srgb, var(--nav) 88%, var(--brand)); border-bottom: 2px solid var(--ink); scrollbar-width: none; }
+.subnav[hidden] { display: none; }
+.subnav a { flex: none; color: var(--on-brand); text-decoration: none; font-family: var(--font-pixel); font-size: 9px; padding: 8px 10px; border: 2px solid transparent; opacity: .8; }
+.subnav a:hover { opacity: 1; color: var(--yellow); }
+.subnav a.active { opacity: 1; border-color: var(--yellow); background: #0004; }

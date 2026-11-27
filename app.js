@@ -197,17 +197,36 @@ renderFavs();
     });
 })();
 
-/* ---------- highlight the nav link of the section in view ---------- */
+/* ---------- navigation: grouped links + a sub-menu that follows the section in view ---------- */
 (function navSpy() {
-    const links = [...document.querySelectorAll('nav a')];
-    const byId = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
-    const io = new IntersectionObserver(entries => {
-        for (const e of entries) {
-            if (!e.isIntersecting) continue;
-            links.forEach(a => a.classList.toggle('active', a === byId.get(e.target.id)));
+    const main = [...document.querySelectorAll('nav a[data-group]')];
+    const sub = $('subnav');
+    const sections = [...document.querySelectorAll('main > section[data-group]')];
+    let group = '';
+
+    function measure() {
+        const nav = document.querySelector('nav');
+        document.documentElement.style.setProperty('--nav-h', nav.offsetHeight + 'px');
+        document.documentElement.style.setProperty('--sub-h', (sub.hidden ? 0 : sub.offsetHeight) + 'px');
+    }
+    function setActive(sec) {
+        const g = sec.dataset.group;
+        if (g !== group) {
+            group = g;
+            main.forEach(a => a.classList.toggle('active', a.dataset.group === g));
+            const mates = sections.filter(s => s.dataset.group === g);
+            sub.hidden = mates.length < 2;
+            sub.innerHTML = mates.map(s => `<a href="#${s.id}" data-sec="${s.id}">${s.dataset.label}</a>`).join('');
+            measure();
         }
-    }, { rootMargin: '-40% 0px -55% 0px' });
-    byId.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+        sub.querySelectorAll('a').forEach(a => a.classList.toggle('active', a.dataset.sec === sec.id));
+    }
+    const io = new IntersectionObserver(entries => {
+        for (const e of entries) if (e.isIntersecting) setActive(e.target);
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    sections.forEach(s => io.observe(s));
+    addEventListener('resize', measure);
+    measure();
 })();
 
 /* ---------- offline support ---------- */

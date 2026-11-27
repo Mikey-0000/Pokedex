@@ -70,19 +70,17 @@
             </div>
         </header>
         <nav aria-label="Sections">
-            <a href="#home">ホーム<small>HOME</small></a>
-            <a href="#pokedex">図鑑<small>POKÉDEX</small></a>
-            <a href="#favourites">お気に入り<small>FAVOURITES</small></a>
-            <a href="#team">パーティ<small>PARTY</small></a>
-            <a href="#types">相性<small>TYPES</small></a>
-            <a href="#battle">バトル<small>BATTLE</small></a>
-            <a href="#catch">ほかく<small>CATCH</small></a>
-            <a href="#quiz">クイズ<small>QUIZ</small></a>
-            <a href="#badges">バッジ<small>BADGES</small></a>
-            <a href="#about">情報<small>ABOUT</small></a>
+            <a href="#home" data-group="home">ホーム<small>HOME</small></a>
+            <a href="#pokedex" data-group="dex">図鑑<small>POKÉDEX</small></a>
+            <a href="#favourites" data-group="collection">お気に入り<small>COLLECTION</small></a>
+            <a href="#battle" data-group="play">遊ぶ<small>PLAY</small></a>
+            <a href="#types" data-group="tools">道具<small>TOOLS</small></a>
+            <a href="#trainer" data-group="trainer">トレーナー<small>TRAINER</small></a>
+            <a href="#about" data-group="about">情報<small>ABOUT</small></a>
         </nav>
+        <div id="subnav" class="subnav" aria-label="Sections in this group" hidden></div>
         <main>
-            <section id="home" class="hero">
+            <section id="home" class="hero" data-group="home" data-label="ホーム · HOME">
                 <div class="hero-copy">
                     <b class="red">1996 — カントー地方</b>
                     <h2>ポケットモンスター</h2>
@@ -105,8 +103,8 @@
                     <span class="hero-tip" aria-hidden="true">▲ TAP PIKACHU</span>
                 </div>
             </section>
-            <section id="today" class="potd" aria-label="Pokémon of the day"></section>
-            <section id="pokedex">
+            <section id="today" class="potd" aria-label="Pokémon of the day" data-group="dex" data-label="今日 · TODAY"></section>
+            <section id="pokedex" data-group="dex" data-label="図鑑 · POKÉDEX">
                 <div class="heading">
                     <div>
                         <h2 id="dex-title">全国ポケモン図鑑</h2>
@@ -131,14 +129,14 @@
                 <p id="status" role="status">Loading archive…</p>
                 <div id="grid" class="grid"></div>
             </section>
-            <section id="favourites">
+            <section id="favourites" data-group="collection" data-label="お気に入り · FAVOURITES">
                 <div class="heading">
                     <h2>お気に入り / FAVOURITES</h2>
                     <b id="fav-count">0 CAUGHT</b>
                 </div>
                 <div id="saved" class="grid"></div>
             </section>
-            <section id="team">
+            <section id="team" data-group="collection" data-label="パーティ · PARTY">
                 <div class="heading">
                     <div>
                         <h2>パーティ / PARTY BUILDER</h2>
@@ -156,25 +154,7 @@
                 <div id="team-pick" class="pick"></div>
                 <div id="team-analysis"></div>
             </section>
-            <section id="types">
-                <div class="heading">
-                    <div>
-                        <h2>タイプ相性 / TYPE CHART</h2>
-                        <small>TAP A TYPE · ATTACK OR DEFEND</small>
-                    </div>
-                    <div class="seg" role="group" aria-label="Chart mode">
-                        <button type="button" data-mode="atk" aria-pressed="true">ATTACKING</button>
-                        <button type="button" data-mode="def" aria-pressed="false">DEFENDING</button>
-                    </div>
-                </div>
-                <div id="tc-picker" class="chips" role="group" aria-label="Choose a type"></div>
-                <div id="tc-result" class="tc-result" aria-live="polite"></div>
-                <details class="tc-matrix">
-                    <summary>FULL 18 × 18 MATRIX</summary>
-                    <div id="tc-matrix"></div>
-                </details>
-            </section>
-            <section id="battle">
+            <section id="battle" data-group="play" data-label="バトル · BATTLE">
                 <div class="heading">
                     <div>
                         <h2>バトル / BATTLE</h2>
@@ -200,7 +180,7 @@
                     <div id="b-moves" class="b-moves"></div>
                 </div>
             </section>
-            <section id="catch">
+            <section id="catch" data-group="play" data-label="ほかく · CATCH">
                 <div class="heading">
                     <div>
                         <h2>ほかく / CATCH</h2>
@@ -226,7 +206,7 @@
                 <h3 class="sub">YOUR BOX / ボックス</h3>
                 <div id="box" class="box"></div>
             </section>
-            <section id="quiz">
+            <section id="quiz" data-group="play" data-label="クイズ · QUIZ">
                 <div class="heading">
                     <div>
                         <h2>このポケモンだーれだ？ / WHO'S THAT?</h2>
@@ -256,7 +236,25 @@
                     </div>
                 </div>
             </section>
-            <section id="badges">
+            <section id="types" data-group="tools" data-label="タイプ · TYPES">
+                <div class="heading">
+                    <div>
+                        <h2>タイプ相性 / TYPE CHART</h2>
+                        <small>TAP A TYPE · ATTACK OR DEFEND</small>
+                    </div>
+                    <div class="seg" role="group" aria-label="Chart mode">
+                        <button type="button" data-mode="atk" aria-pressed="true">ATTACKING</button>
+                        <button type="button" data-mode="def" aria-pressed="false">DEFENDING</button>
+                    </div>
+                </div>
+                <div id="tc-picker" class="chips" role="group" aria-label="Choose a type"></div>
+                <div id="tc-result" class="tc-result" aria-live="polite"></div>
+                <details class="tc-matrix">
+                    <summary>FULL 18 × 18 MATRIX</summary>
+                    <div id="tc-matrix"></div>
+                </details>
+            </section>
+            <section id="badges" data-group="trainer" data-label="バッジ · BADGES">
                 <div class="heading">
                     <div>
                         <h2>ジムバッジ / GYM BADGES</h2>
@@ -267,7 +265,7 @@
                 <ul id="badge-grid" class="badges"></ul>
                 <p id="badge-champ" class="champ" hidden>🏆 ポケモンマスター — POKÉMON MASTER! 🏆</p>
             </section>
-            <section id="about">
+            <section id="about" data-group="about" data-label="情報 · ABOUT">
                 <div class="heading">
                     <h2>このサイトについて / ABOUT</h2>
                 </div>
