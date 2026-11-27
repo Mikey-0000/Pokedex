@@ -15,6 +15,7 @@
                 var t = localStorage.getItem('archive-theme');
                 if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day';
                 document.documentElement.dataset.theme = t;
+                document.documentElement.classList.add('js');
                 if (sessionStorage.getItem('boot') || /^#pokemon-\d+$/.test(location.hash)) document.documentElement.classList.add('no-boot');
             } catch (e) {}
         </script>
@@ -29,6 +30,7 @@
         <script defer src="explore.js"></script>
         <script defer src="profile.js"></script>
         <script defer src="quiz.js"></script>
+        <script defer src="fx.js"></script>
         <script defer src="splash.js"></script>
         <noscript><style>#boot { display: none; }</style></noscript>
     </head>
@@ -40,6 +42,7 @@
             <p class="boot-text">ポケモン図鑑<small>LOADING ARCHIVE…</small></p>
         </div>
         <a class="skip" href="#pokedex">Skip to Pokédex</a>
+        <div id="progress" aria-hidden="true"></div>
         <header class="top">
             <div class="lens" aria-hidden="true">
                 <span class="lens-big"></span>
@@ -80,7 +83,10 @@
                 </div>
                 <div class="hero-art">
                     <span class="halo" aria-hidden="true"></span>
-                    <img id="hero-pika" width="475" height="475" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" onerror="this.onerror=null;this.src='images/pikachu.png'" alt="Pikachu">
+                    <button id="pika-btn" class="pika-btn" type="button" aria-label="Zap! Make Pikachu use Thunderbolt">
+                        <img id="hero-pika" width="475" height="475" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" onerror="this.onerror=null;this.src='images/pikachu.png'" alt="Pikachu">
+                    </button>
+                    <span class="hero-tip" aria-hidden="true">▲ TAP PIKACHU</span>
                 </div>
             </section>
             <section id="pokedex">
@@ -149,6 +155,7 @@
                 <a href="https://github.com/Mikey-0000" target="_blank" rel="noopener noreferrer">@Mikey0000</a>
             </p>
         </footer>
+        <button id="to-top" class="to-top" type="button" aria-label="Back to top" hidden></button>
         <dialog id="profile" aria-label="Pokémon profile">
             <button id="close" aria-label="Close profile">×</button>
             <div id="details"></div>

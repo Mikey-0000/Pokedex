@@ -556,3 +556,58 @@ dialog::backdrop { background: #000a; backdrop-filter: blur(3px); }
 .quiz-actions #quiz-next { background: var(--blue); }
 .quiz-keys { margin-top: 16px; font-size: 13px; opacity: .75; }
 @media (max-width: 800px) { .quiz { grid-template-columns: 1fr; } }
+
+/* ---------- delight layer ---------- */
+.pika-btn {
+    display: block; width: 100%; padding: 0; background: none; border: 0; cursor: pointer;
+    transform: translate(var(--px, 0), var(--py, 0)); transition: transform .25s ease-out;
+    -webkit-tap-highlight-color: transparent;
+}
+.pika-btn:active img { animation: none; transform: scale(.94); }
+.halo { translate: calc(var(--px, 0px) * -.6) calc(var(--py, 0px) * -.6); transition: translate .25s ease-out; }
+.hero-tip { display: block; text-align: center; margin-top: 8px; font-family: var(--font-pixel); font-size: 9px; letter-spacing: 1px; opacity: .7; animation: blink 1.6s steps(1) infinite; }
+
+.hero.zap { animation: zapShake .45s linear; }
+@keyframes zapShake { 20% { transform: translate(-5px, 2px); } 40% { transform: translate(5px, -3px); } 60% { transform: translate(-3px, 3px); } 80% { transform: translate(3px, -2px); } }
+.flash { position: fixed; inset: 0; z-index: 400; background: #fff9c4; pointer-events: none; animation: flash .5s ease-out forwards; mix-blend-mode: screen; }
+@keyframes flash { 0% { opacity: .95; } 100% { opacity: 0; } }
+.bolt {
+    position: absolute; left: 50%; top: 45%; width: 34px; height: 80px; z-index: 3; pointer-events: none;
+    background: #ffe033; filter: drop-shadow(0 0 6px #fff);
+    clip-path: polygon(60% 0, 15% 55%, 45% 55%, 30% 100%, 90% 38%, 55% 38%);
+    animation: bolt .65s ease-out forwards;
+}
+@keyframes bolt {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(.4) rotate(var(--r)); }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.5) rotate(var(--r)); }
+}
+
+#progress {
+    position: fixed; top: 0; left: 0; width: 100%; height: 5px; z-index: 150; pointer-events: none;
+    transform-origin: 0 50%; transform: scaleX(var(--p, 0));
+    background: linear-gradient(90deg, var(--yellow), var(--red-bright));
+}
+
+.to-top {
+    position: fixed; right: 18px; bottom: 18px; z-index: 90;
+    width: 54px; height: 54px; padding: 0; border-radius: 50%;
+    border: 3px solid #1a1a1a; box-shadow: 3px 3px 0 #1a1a1a;
+    background: linear-gradient(to bottom, var(--red-bright) 0 44%, #1a1a1a 44% 56%, #fff 56%);
+    transition: transform .2s;
+}
+.to-top[hidden] { display: none; }
+.to-top::after {
+    content: '▲'; position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; border-radius: 50%;
+    transform: translate(-50%, -50%); background: #fff; border: 3px solid #1a1a1a; color: #1a1a1a;
+    font-size: 9px; line-height: 16px; text-align: center;
+}
+.to-top:hover { transform: rotate(-20deg) scale(1.1); }
+
+.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s, transform .7s; }
+.js .reveal.in { opacity: 1; transform: none; }
+
+.rain {
+    position: fixed; top: -140px; z-index: 350; pointer-events: none;
+    animation: rain linear forwards; filter: drop-shadow(0 6px 4px #0004);
+}
+@keyframes rain { to { transform: translateY(calc(100vh + 200px)) rotate(var(--r)); } }
