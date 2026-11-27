@@ -27,6 +27,15 @@ A retro, Japanese-inspired **Kanto Pokédex** for the original 151 Pokémon. Pla
 | 🏅 **Gym badges** | Eight achievements across the whole site |
 | 🎧 **Quiz modes** | Silhouette, Name that Cry, and a Wordle-style Daily 5 you can copy and share |
 | 🖼️ **Profile extras** | Japanese Pokédex text, Gen I moves, animated retro sprites, ⬇ trading-card export |
+| 🌏 **Generations** | Switch between Kanto and Paldea (Gens I–IX) with region colour themes, powered by PokéAPI |
+| 📍 **Kanto map** | Pick a Pokémon and see which routes, towns and caves it appears in (Red / Blue / Yellow) |
+| 🎒 **Items & berries** | Searchable item database with sprites and effects |
+| 🔎 **Moves database** | Search every move, filter by type/class, and see who learns it |
+| 🧮 **Stat calculator** | Natures, EVs and IVs with live final stats |
+| 🔊 **Cry soundboard** | Play any cry, plus a music-box mode |
+| ✨ **Shiny hunt counter** | Track encounters per Pokémon with real odds |
+| 🪪 **Trainer card** | Name, avatar, badges, party, PNG export and save-file import/export |
+| 🏆 **Shared leaderboard** | Optional daily-quiz leaderboard — see `worker/README.md` |
 | 🕹️ **Secret** | Try the classic cheat code… |
 
 ## Project structure
