@@ -680,3 +680,11 @@ dialog::backdrop { background: #000a; backdrop-filter: blur(3px); }
 .potd-en { font-family: var(--font-pixel); font-size: 12px; }
 .potd-timer { font-size: 13px; opacity: .85; }
 .potd-timer b { font-family: var(--font-pixel); font-size: 12px; color: var(--red); }
+
+/* ---------- profile: language toggle & moves ---------- */
+.pf-lang { text-align: right; margin: -6px 0 6px; }
+.pf-lang button { font-family: var(--font-pixel); font-size: 9px; padding: 8px 10px; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); }
+.pf-lang button[aria-pressed="true"] { background: var(--yellow); color: #242424; }
+.pf-moves { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.pf-moves li { border: 2px solid var(--ink); background: var(--paper); padding: 4px 8px; font-size: 13px; text-transform: capitalize; }
+.pf-moves b { font-family: var(--font-pixel); font-size: 8px; color: var(--red); margin-right: 4px; }

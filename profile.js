@@ -51,9 +51,12 @@
                 <button class="ball ${on ? 'active' : ''}" data-save="${p.id}" aria-pressed="${on}" aria-label="${on ? 'Remove' : 'Add'} ${esc(p.name)} ${on ? 'from' : 'to'} favourites" title="Favourite"></button>
             </div>
             <p class="pf-flavor" id="pf-flavor">Loading Pokédex entry…</p>
+            <div class="pf-lang"><button type="button" data-act="lang" aria-pressed="false" title="Switch Pokédex entry language">日本語</button></div>
             <div id="pf-meta"></div>
             <h3 class="pf-h">BASE STATS / 種族値</h3>
             <div id="pf-stats"><p class="pf-wait">Loading statistics…</p></div>
+            <h3 class="pf-h">MOVES — RED / BLUE / わざ</h3>
+            <ul id="pf-moves" class="pf-moves"><li class="pf-wait">Loading moves…</li></ul>
             <h3 class="pf-h">EVOLUTION / 進化</h3>
             <div id="pf-evo"><p class="pf-wait">Loading evolution chain…</p></div>
         </div>`;
@@ -74,15 +77,42 @@
         }).join('') + `<div class="stat total"><span>TOTAL</span><b>${total}</b></div>`;
     }
 
+    function paintMoves(d) {
+        const moves = d.moves.map(m => {
+            const v = m.version_group_details.find(x => x.version_group.name === 'red-blue' && x.move_learn_method.name === 'level-up');
+            return v ? { name: m.move.name.replace(/-/g, ' '), lv: v.level_learned_at } : null;
+        }).filter(Boolean).sort((a, b) => a.lv - b.lv || a.name.localeCompare(b.name));
+        $('pf-moves').innerHTML = moves.length
+            ? moves.slice(0, 14).map(m => `<li><b>LV ${m.lv || '—'}</b> ${esc(m.name)}</li>`).join('')
+            : '<li class="pf-wait">No level-up moves recorded.</li>';
+    }
+
+    let lang = 'en';
+    let text = { en: '', ja: '', genusEn: '', genusJa: '' };
+    function showText() {
+        const ja = lang === 'ja';
+        const f = $('pf-flavor');
+        f.textContent = (ja ? text.ja : text.en) || 'No entry recorded.';
+        f.lang = ja ? 'ja' : 'en';
+        $('pf-genus').textContent = (ja ? text.genusJa : text.genusEn) || '';
+        const b = document.querySelector('[data-act="lang"]');
+        if (b) { b.setAttribute('aria-pressed', ja); b.textContent = ja ? 'ENGLISH' : '日本語'; }
+    }
+    const clean = t => t.replace(/[\n\f\r]+/g, ' ');
     function paintSpecies(s) {
-        const en = s.genera.find(g => g.language.name === 'en');
-        $('pf-genus').textContent = en ? en.genus : '';
         const entries = s.flavor_text_entries.filter(f => f.language.name === 'en');
         entries.sort((a, b) => {
             const ia = VERSION_ORDER.indexOf(a.version.name), ib = VERSION_ORDER.indexOf(b.version.name);
             return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
         });
-        $('pf-flavor').textContent = entries.length ? entries[0].flavor_text.replace(/[\n\f\r]+/g, ' ') : 'No entry recorded.';
+        const ja = s.flavor_text_entries.filter(f => f.language.name === 'ja').concat(s.flavor_text_entries.filter(f => f.language.name === 'ja-Hrkt'));
+        text = {
+            en: entries.length ? clean(entries[0].flavor_text) : '',
+            ja: ja.length ? ja[0].flavor_text.replace(/[\n\f\r\u3000]+/g, '') : '',
+            genusEn: (s.genera.find(g => g.language.name === 'en') || {}).genus || '',
+            genusJa: (s.genera.find(g => g.language.name === 'ja') || s.genera.find(g => g.language.name === 'ja-Hrkt') || {}).genus || ''
+        };
+        showText();
     }
 
     const idOf = url => +url.match(/\/pokemon-species\/(\d+)\//)[1];
@@ -106,8 +136,8 @@
     async function load(id) {
         const [pk, sp] = await Promise.allSettled([getPokemon(id), getSpecies(id)]);
         if (!live(id)) return;
-        if (pk.status === 'fulfilled') paintStats(pk.value);
-        else $('pf-stats').innerHTML = '<p class="pf-wait">Statistics unavailable. Check your internet connection.</p>';
+        if (pk.status === 'fulfilled') { paintStats(pk.value); paintMoves(pk.value); }
+        else { $('pf-stats').innerHTML = '<p class="pf-wait">Statistics unavailable. Check your internet connection.</p>'; $('pf-moves').innerHTML = '<li class="pf-wait">Moves unavailable.</li>'; }
         if (sp.status === 'fulfilled') {
             paintSpecies(sp.value);
             paintEvolution(id, sp.value).catch(() => { if (live(id)) $('pf-evo').innerHTML = '<p class="pf-wait">Evolution data unavailable.</p>'; });
@@ -122,6 +152,8 @@
         id = ((id - 1 + data.length) % data.length) + 1;
         current = id;
         shiny = false;
+        lang = 'en';
+        text = { en: '', ja: '', genusEn: '', genusJa: '' };
         box.innerHTML = skeleton(data[id - 1]);
         if (!dlg.open) {
             dlg.showModal();
@@ -150,6 +182,11 @@
             $('portrait').parentElement.classList.toggle('shiny', shiny);
             if (shiny) { window.Dex.sound?.play('ok'); toast('✦ Shiny colours!'); }
         } else if (act && act.dataset.act === 'cry') window.Dex.sound.cry(current);
+        else if (act && act.dataset.act === 'lang') {
+            if (!text.ja && lang === 'en') return toast('No Japanese entry recorded for this Pokémon.');
+            lang = lang === 'en' ? 'ja' : 'en';
+            showText();
+        }
     });
 
     document.addEventListener('keydown', e => {
