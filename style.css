@@ -903,3 +903,20 @@ nav a { flex: none; font-size: 14px; padding: 6px 10px; }
 .calc-final b { position: relative; z-index: 1; display: block; line-height: 24px; padding-left: 8px; font-family: var(--font-pixel); font-size: 11px; }
 .calc-note { margin-top: 12px; font-size: 12px; opacity: .75; max-width: 760px; }
 @media (max-width: 650px) { .calc-row { grid-template-columns: 62px 40px 58px 66px 1fr; gap: 6px; } }
+
+/* ---------- cry soundboard ---------- */
+.cry-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 16px; }
+.cry-controls label { display: flex; align-items: center; gap: 8px; font-family: var(--font-pixel); font-size: 9px; }
+.cry-controls input[type="range"] { min-width: 140px; flex: none; padding: 0; border: 0; background: none; accent-color: var(--brand); }
+.cry-now { font-family: var(--font-pixel); font-size: 11px; color: var(--red); }
+.cry-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; }
+.cry-btn { display: grid; justify-items: center; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); padding: 4px; font-family: var(--font-pixel); font-size: 7px; transition: transform .1s; }
+.cry-btn img { width: 56px; height: 56px; image-rendering: pixelated; }
+.cry-btn:hover { background: var(--yellow); color: #242424; transform: translateY(-2px); }
+.cry-btn.playing { background: var(--brand); color: #fff; animation: pulseBtn .5s ease-out; }
+@keyframes pulseBtn { 50% { transform: scale(1.12); } }
+.eq { display: inline-flex; gap: 3px; align-items: flex-end; height: 22px; }
+.eq i { width: 5px; height: 4px; background: var(--red); }
+.eq.on i { animation: eq .6s ease-in-out infinite alternate; }
+.eq.on i:nth-child(2) { animation-delay: .15s; } .eq.on i:nth-child(3) { animation-delay: .3s; } .eq.on i:nth-child(4) { animation-delay: .45s; }
+@keyframes eq { to { height: 22px; } }

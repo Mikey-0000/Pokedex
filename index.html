@@ -41,6 +41,7 @@
         <script defer src="badges.js"></script>
         <script defer src="battle.js"></script>
         <script defer src="catch.js"></script>
+        <script defer src="cries.js"></script>
         <script defer src="items.js"></script>
         <script defer src="moves.js"></script>
         <script defer src="calc.js"></script>
@@ -239,6 +240,24 @@
                     </div>
                 </div>
             </section>
+            <section id="cries" data-group="play" data-label="なきごえ · CRIES">                <div class="heading">
+                    <div>
+                        <h2>なきごえ / CRY SOUNDBOARD</h2>
+                        <small>TAP ANY POKÉMON · OR LET THE MUSIC BOX PLAY</small>
+                    </div>
+                    <b id="cry-now" class="cry-now" aria-live="polite"></b>
+                </div>
+                <div class="cry-controls">
+                    <button id="mb-play" class="btn-sm" type="button">▶ MUSIC BOX</button>
+                    <select id="mb-mode" aria-label="Music box order">
+                        <option value="order">IN ORDER</option>
+                        <option value="shuffle">SHUFFLE</option>
+                    </select>
+                    <label>TEMPO <input id="mb-tempo" type="range" min="350" max="2500" step="50" value="1100"></label>
+                    <span id="eq" class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                </div>
+                <div id="cry-grid" class="cry-grid"></div>
+</section>
             <section id="types" data-group="tools" data-label="タイプ · TYPES">
                 <div class="heading">
                     <div>
