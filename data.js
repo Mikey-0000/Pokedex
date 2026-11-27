@@ -466,7 +466,7 @@ const TYPE_COLORS = {
     grass: '#7ac74c', ice: '#96d9d6', fighting: '#c22e28', poison: '#a33ea1',
     ground: '#e2bf65', flying: '#a98ff3', psychic: '#f95587', bug: '#a6b91a',
     rock: '#b6a136', ghost: '#735797', dragon: '#6f35fc', steel: '#b7b7ce',
-    fairy: '#d685ad'
+    fairy: '#d685ad', dark: '#705746'
 };
 
 // Legendary & mythical Pokémon get a foil treatment

@@ -31,6 +31,7 @@
         <script defer src="audio.js"></script>
         <script defer src="explore.js"></script>
         <script defer src="profile.js"></script>
+        <script defer src="types.js"></script>
         <script defer src="quiz.js"></script>
         <script defer src="fx.js"></script>
         <script defer src="splash.js"></script>
@@ -64,6 +65,7 @@
             <a href="#home">ホーム<small>HOME</small></a>
             <a href="#pokedex">図鑑<small>POKÉDEX</small></a>
             <a href="#favourites">お気に入り<small>FAVOURITES</small></a>
+            <a href="#types">相性<small>TYPES</small></a>
             <a href="#quiz">クイズ<small>QUIZ</small></a>
             <a href="#about">情報<small>ABOUT</small></a>
         </nav>
@@ -119,6 +121,24 @@
                     <b id="fav-count">0 CAUGHT</b>
                 </div>
                 <div id="saved" class="grid"></div>
+            </section>
+            <section id="types">
+                <div class="heading">
+                    <div>
+                        <h2>タイプ相性 / TYPE CHART</h2>
+                        <small>TAP A TYPE · ATTACK OR DEFEND</small>
+                    </div>
+                    <div class="seg" role="group" aria-label="Chart mode">
+                        <button type="button" data-mode="atk" aria-pressed="true">ATTACKING</button>
+                        <button type="button" data-mode="def" aria-pressed="false">DEFENDING</button>
+                    </div>
+                </div>
+                <div id="tc-picker" class="chips" role="group" aria-label="Choose a type"></div>
+                <div id="tc-result" class="tc-result" aria-live="polite"></div>
+                <details class="tc-matrix">
+                    <summary>FULL 18 × 18 MATRIX</summary>
+                    <div id="tc-matrix"></div>
+                </details>
             </section>
             <section id="quiz">
                 <div class="heading">

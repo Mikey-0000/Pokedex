@@ -611,3 +611,31 @@ dialog::backdrop { background: #000a; backdrop-filter: blur(3px); }
     animation: rain linear forwards; filter: drop-shadow(0 6px 4px #0004);
 }
 @keyframes rain { to { transform: translateY(calc(100vh + 200px)) rotate(var(--r)); } }
+
+/* ---------- type chart ---------- */
+.t-dark { --c: #705746; }
+.seg { display: flex; }
+.seg button {
+    font-family: var(--font-pixel); font-size: 9px; background: var(--paper); color: var(--ink);
+    border: 3px solid var(--ink); padding: 10px 12px; margin-left: -3px;
+}
+.seg button[aria-pressed="true"] { background: var(--brand); color: #fff; }
+.tc-result { margin-top: 18px; display: grid; gap: 14px; }
+.tc-title { font-size: 18px; }
+.tc-group { border: 3px solid var(--ink); background: var(--paper); padding: 12px 14px; border-left-width: 12px; }
+.tc-group h4 { margin: 0 0 8px; font-family: var(--font-pixel); font-size: 10px; }
+.tc-group.sup { border-left-color: #3fb95f; }
+.tc-group.half { border-left-color: #e5a100; }
+.tc-group.none { border-left-color: #e5484d; }
+.tc-group em { opacity: .6; }
+.tc-count { opacity: .85; }
+.tc-count .btn-sm { margin-left: 8px; }
+.tc-matrix { margin-top: 20px; border: 3px solid var(--ink); background: var(--paper); }
+.tc-matrix summary { cursor: pointer; padding: 12px 14px; font-family: var(--font-pixel); font-size: 10px; }
+#tc-matrix { overflow-x: auto; padding: 0 10px 14px; }
+#tc-matrix table { border-collapse: collapse; margin: 0 auto; }
+#tc-matrix th, #tc-matrix td { border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); padding: 3px; text-align: center; min-width: 34px; font-size: 13px; }
+#tc-matrix .tag { margin: 0; font-size: 7px; padding: 4px 3px; }
+.m2 { background: #3fb95f; color: #fff; font-weight: bold; }
+.mh { background: #f0b429; color: #242424; }
+.m0 { background: #e5484d; color: #fff; }
