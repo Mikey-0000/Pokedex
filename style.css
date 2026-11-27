@@ -639,3 +639,29 @@ dialog::backdrop { background: #000a; backdrop-filter: blur(3px); }
 .m2 { background: #3fb95f; color: #fff; font-weight: bold; }
 .mh { background: #f0b429; color: #242424; }
 .m0 { background: #e5484d; color: #fff; }
+
+/* ---------- party builder ---------- */
+.sub { font-family: var(--font-pixel); font-size: 11px; color: var(--red); margin: 26px 0 12px; }
+.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.slot { position: relative; border: 3px solid var(--ink); background: var(--paper); min-height: 190px; padding: 8px; text-align: center; }
+.slot:not(.empty) { background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--tc) 40%, var(--paper)), var(--paper) 75%); }
+.slot.empty { display: grid; place-items: center; border-style: dashed; opacity: .55; font-family: var(--font-pixel); font-size: 28px; }
+.slot .open { text-align: center; }
+.slot img { width: 100%; max-width: 120px; height: auto; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 5px 4px #0003); }
+.slot .tags { margin-top: 6px; }
+.slot-x { position: absolute; right: 6px; top: 6px; z-index: 2; width: 28px; height: 28px; padding: 0; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); line-height: 1; }
+.slot-x:hover { background: #e5484d; color: #fff; }
+.team-actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.pick { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick-btn { display: flex; align-items: center; gap: 6px; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); padding: 4px 10px 4px 4px; font-size: 13px; }
+.pick-btn:hover { background: var(--yellow); color: #242424; }
+.cov-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.cov { border: 2px solid var(--ink); background: var(--paper); padding: 6px; display: grid; gap: 4px; justify-items: center; font-size: 13px; }
+.cov b { font-weight: normal; }
+.cov.bad { background: color-mix(in srgb, #e5484d 40%, var(--paper)); }
+.cov.warn { background: color-mix(in srgb, #f0b429 38%, var(--paper)); }
+.cov.good { background: color-mix(in srgb, #3fb95f 36%, var(--paper)); }
+.cov-key { margin-top: 8px; font-size: 12px; opacity: .7; }
+.cov-note { margin-top: 10px; }
+.cov-note.bad { color: var(--red); }
+.pf-actions .pf-party.on { background: #3fb95f; }

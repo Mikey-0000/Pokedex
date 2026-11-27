@@ -47,6 +47,7 @@
             <div class="pf-actions">
                 <button type="button" data-act="shiny" aria-pressed="false">✦ SHINY / 色違い</button>
                 <button type="button" data-act="cry">♪ CRY</button>
+                <button type="button" class="pf-party${window.Dex.party?.has(p.id) ? ' on' : ''}" data-party="${p.id}">${window.Dex.party ? window.Dex.party.label(p.id) : '+ PARTY'}</button>
                 <button class="ball ${on ? 'active' : ''}" data-save="${p.id}" aria-pressed="${on}" aria-label="${on ? 'Remove' : 'Add'} ${esc(p.name)} ${on ? 'from' : 'to'} favourites" title="Favourite"></button>
             </div>
             <p class="pf-flavor" id="pf-flavor">Loading Pokédex entry…</p>
