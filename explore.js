@@ -5,10 +5,14 @@
 
     /* ---- type chips ---- */
     const chips = $('chips');
-    const typeList = [...new Set(data.flatMap(p => p.types))].sort();
-    chips.innerHTML =
-        '<button class="chip" data-type="" aria-pressed="true">ALL</button>' +
-        typeList.map(t => `<button class="chip t-${t}" data-type="${t}" aria-pressed="false">${t.toUpperCase()}</button>`).join('');
+    function buildChips() {
+        const typeList = [...new Set(data.flatMap(p => p.types))].sort();
+        chips.innerHTML =
+            '<button class="chip on" data-type="" aria-pressed="true">ALL</button>' +
+            typeList.map(t => `<button class="chip t-${t}" data-type="${t}" aria-pressed="false">${t.toUpperCase()}</button>`).join('');
+    }
+    buildChips();
+    document.addEventListener('dex:gen', () => { state.type = ''; buildChips(); });
 
     function setType(type) {
         state.type = type;
@@ -24,7 +28,6 @@
         const chip = e.target.closest('.chip');
         if (chip) setType(chip.dataset.type === state.type ? '' : chip.dataset.type);
     });
-    chips.querySelector('.chip').classList.add('on');
 
     /* ---- sort ---- */
     $('sort').addEventListener('change', e => { state.sort = e.target.value; render(); });

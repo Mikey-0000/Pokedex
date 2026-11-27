@@ -20,10 +20,10 @@
         const party = window.Dex.party.ids;
         const opt = p => `<option value="${p.id}">${pad(p.id)} ${esc(p.name)}</option>`;
         const keep = $('b-me').value;
-        $('b-me').innerHTML = (party.length ? `<optgroup label="YOUR PARTY">${party.map(id => opt(data[id - 1])).join('')}</optgroup>` : '') +
-            `<optgroup label="ALL POKÉMON">${data.map(opt).join('')}</optgroup>`;
+        $('b-me').innerHTML = (party.length ? `<optgroup label="YOUR PARTY">${party.map(id => opt(window.Dex.mon(id))).join('')}</optgroup>` : '') +
+            `<optgroup label="ALL POKÉMON">${window.Dex.sortedAll().map(opt).join('')}</optgroup>`;
         if (keep) $('b-me').value = keep; else $('b-me').value = String(party[0] || 25);
-        if (!$('b-foe').options.length) $('b-foe').innerHTML = '<option value="0">RANDOM OPPONENT</option>' + data.map(opt).join('');
+        $('b-foe').innerHTML = '<option value="0">RANDOM OPPONENT</option>' + data.map(opt).join('');
     }
 
     async function build(id) {
@@ -31,7 +31,7 @@
         const b = {};
         d.stats.forEach(s => { b[s.stat.name] = s.base_stat; });
         const st = v => Math.floor(2 * v * LV / 100) + 5;
-        const p = data[id - 1];
+        const p = window.Dex.mon(id);
         const m = { id, p, maxhp: Math.floor(2 * b.hp * LV / 100) + LV + 10, atk: st(b.attack), def: st(b.defense), spa: st(b['special-attack']), spd: st(b['special-defense']), spe: st(b.speed), heals: 3 };
         m.hp = m.maxhp;
         const cat = m.spa > m.atk ? 'special' : 'physical';
@@ -179,17 +179,18 @@
     $('b-start').addEventListener('click', () => {
         const a = +$('b-me').value;
         let b = +$('b-foe').value;
-        if (!b) b = 1 + Math.floor(Math.random() * data.length);
+        if (!b) b = data[Math.floor(Math.random() * data.length)].id;
         start(a, b);
     });
     $('b-moves').addEventListener('click', e => {
         const mv = e.target.closest('[data-mv]');
         const act = e.target.closest('[data-act]');
         if (mv) turn(+mv.dataset.mv);
-        else if (act && act.dataset.act === 'again') start(ids[0], 1 + Math.floor(Math.random() * data.length));
+        else if (act && act.dataset.act === 'again') start(ids[0], data[Math.floor(Math.random() * data.length)].id);
         else if (act && act.dataset.act === 'new') { $('arena').hidden = true; $('battle-setup').hidden = false; }
     });
     document.addEventListener('dex:party', fillSelects);
+    document.addEventListener('dex:gen', fillSelects);
     fillSelects();
     recPaint();
 })();

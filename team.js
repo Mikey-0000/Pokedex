@@ -3,7 +3,7 @@
 (function () {
     const { $, data, store, favs, art, esc, toast } = window.Dex;
     const { ORDER, mult } = window.Dex.types;
-    let party = (store.get('archive-party', []) || []).filter(n => Number.isInteger(n) && n >= 1 && n <= 151).slice(0, 6);
+    let party = (store.get('archive-party', []) || []).filter(n => Number.isInteger(n) && n >= 1 && n <= 1025).slice(0, 6);
 
     const tag = t => `<span class="tag t-${t}">${t.toUpperCase()}</span>`;
     const label = id => (party.includes(id) ? '✓ IN PARTY' : '+ PARTY');
@@ -25,7 +25,7 @@
     function analyse() {
         const box = $('team-analysis');
         if (!party.length) { box.innerHTML = '<p class="empty">Add Pokémon to see weaknesses and coverage.</p>'; return; }
-        const mons = party.map(id => data[id - 1]);
+        const mons = party.map(id => window.Dex.mon(id));
         const rows = ORDER.map(a => {
             let weak = 0, res = 0;
             for (const m of mons) { const x = mult(a, m.types); if (x > 1) weak++; else if (x < 1) res++; }
@@ -50,12 +50,12 @@
         $('team-slots').innerHTML = Array.from({ length: 6 }, (_, i) => {
             const id = party[i];
             if (!id) return '<div class="slot empty" aria-label="Empty slot"><span>+</span></div>';
-            const p = data[id - 1];
+            const p = window.Dex.mon(id);
             return `<div class="slot" style="--tc:${TYPE_COLORS[p.types[0]]}"><button type="button" class="slot-x" data-rm="${id}" aria-label="Remove ${esc(p.name)} from party">×</button>` +
                 `<button type="button" class="open" data-open="${id}" aria-label="Open ${esc(p.name)}"><img loading="lazy" crossorigin="anonymous" width="120" height="120" src="${art(id)}" alt="${esc(p.name)}">` +
                 `<span class="en">${esc(p.name.toUpperCase())}</span><span class="tags">${p.types.map(tag).join('')}</span></button></div>`;
         }).join('');
-        const pool = data.filter(p => favs.has(p.id) && !party.includes(p.id));
+        const pool = window.Dex.sortedAll().filter(p => favs.has(p.id) && !party.includes(p.id));
         $('team-pick').innerHTML = pool.length
             ? pool.map(p => `<button type="button" class="pick-btn" data-add="${p.id}" title="Add ${esc(p.name)}"><img loading="lazy" crossorigin="anonymous" width="48" height="48" src="${art(p.id)}" alt="">${esc(p.name)}</button>`).join('')
             : '<p class="empty">Tap the Poké Ball on cards to favourite Pokémon, or use “+ PARTY” inside any profile.</p>';
@@ -72,7 +72,7 @@
     $('team-clear').addEventListener('click', () => { party = []; save(); });
     $('team-random').addEventListener('click', () => {
         const ids = new Set();
-        while (ids.size < 6) ids.add(1 + Math.floor(Math.random() * 151));
+        while (ids.size < 6) ids.add(data[Math.floor(Math.random() * data.length)].id);
         party = [...ids];
         save();
         toast('A fresh random party!');

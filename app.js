@@ -24,7 +24,37 @@ const store = {
 /* ---------- shared state (other modules hang off window.Dex) ---------- */
 const state = { q: '', type: '', sort: 'num' };
 const favs = new Set((() => { const f = store.get('archive-favs', []); return Array.isArray(f) ? f.filter(Number.isInteger) : []; })());
-const Dex = window.Dex = { $, pad, esc, art, store, state, favs, data: DATA, reduceMotion };
+/* `view` is the generation currently on screen (mutated in place so every module keeps the same array);
+   `ALL` holds every Pokémon the app knows about, keyed by national Pokédex number. */
+const view = DATA.slice();
+const ALL = new Map(DATA.map(p => [p.id, p]));
+const Dex = window.Dex = { $, pad, esc, art, store, state, favs, data: view, all: ALL, reduceMotion };
+
+const SPECIAL_NAMES = { 'nidoran-f': 'Nidoran♀', 'nidoran-m': 'Nidoran♂', 'mr-mime': 'Mr. Mime', 'mime-jr': 'Mime Jr.', 'mr-rime': 'Mr. Rime', farfetchd: 'Farfetch’d', sirfetchd: 'Sirfetch’d', 'ho-oh': 'Ho-Oh', 'porygon-z': 'Porygon-Z', 'type-null': 'Type: Null', 'jangmo-o': 'Jangmo-o', 'hakamo-o': 'Hakamo-o', 'kommo-o': 'Kommo-o', flabebe: 'Flabébé', 'tapu-koko': 'Tapu Koko', 'tapu-lele': 'Tapu Lele', 'tapu-bulu': 'Tapu Bulu', 'tapu-fini': 'Tapu Fini' };
+Dex.fmtName = slug => SPECIAL_NAMES[slug] || slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+/** look a Pokémon up by national number; unknown ones get a safe placeholder */
+Dex.mon = (id, slug) => ALL.get(id) || { id, name: slug ? Dex.fmtName(slug) : `#${id}`, jp: '', types: ['normal'], legendary: false, placeholder: true };
+/** previous / next Pokémon number across everything loaded, wrapping around */
+Dex.step = (id, dir) => {
+    const ids = [...ALL.keys()].sort((a, b) => a - b);
+    const i = ids.indexOf(id);
+    return i < 0 ? ids[0] : ids[(i + dir + ids.length) % ids.length];
+};
+Dex.sortedAll = () => [...ALL.values()].sort((a, b) => a.id - b.id);
+
+/* generations 2–9 are downloaded once from PokéAPI (see generations.js) and cached in the browser */
+Dex.installDex = function installDex(db, jpCache) {
+    for (const [id, slug] of Object.entries(db.names)) {
+        const n = +id;
+        if (n <= 151 || ALL.has(n)) continue;
+        const j = (jpCache || {})[n] || [];
+        ALL.set(n, { id: n, name: Dex.fmtName(slug), jp: j[0] || '', types: db.types[n] || ['normal'], legendary: !!j[1] });
+    }
+};
+(function () {
+    const db = store.get('archive-dex-v1', null);
+    if (db && db.names && db.types) Dex.installDex(db, store.get('archive-jp', {}));
+})();
 
 /* ---------- toast ---------- */
 let toastTimer;
@@ -59,14 +89,16 @@ function makeCard(p) {
         ballButton(p, favs.has(p.id)) +
         `<button class="open" data-open="${p.id}" aria-label="Open ${esc(p.name)} profile">` +
         `<span class="art-wrap"><img class="art" loading="lazy" decoding="async" crossorigin="anonymous" width="475" height="475" src="${art(p.id)}" alt="${esc(p.name)}"></span>` +
-        `<span class="jp">${p.jp}</span><span class="en">${p.name.toUpperCase()}</span>` +
+        `<span class="jp">${p.jp || '···'}</span><span class="en">${p.name.toUpperCase()}</span>` +
         `<span class="tags">${p.types.map(t => `<span class="tag t-${t}">${t.toUpperCase()}</span>`).join('')}</span>` +
         `</button>`;
     return el;
 }
 
-const cards = new Map(DATA.map(p => [p.id, makeCard(p)]));
+const cards = new Map();
 Dex.cards = cards;
+Dex.card = p => { let c = cards.get(p.id); if (!c) { c = makeCard(p); cards.set(p.id, c); } return c; };
+Dex.makeCard = makeCard;
 
 /* ---------- filtering & sorting ---------- */
 const sorters = {
@@ -85,17 +117,17 @@ function matches(p, q, type) {
 
 function render() {
     const q = state.q.trim().toLowerCase().replace(/^(#|no\.?\s*)/, '');
-    const list = DATA.filter(p => matches(p, q, state.type)).sort(sorters[state.sort] || sorters.num);
+    const list = view.filter(p => matches(p, q, state.type)).sort(sorters[state.sort] || sorters.num);
     const grid = $('grid');
-    if (list.length) grid.replaceChildren(...list.map(p => cards.get(p.id)));
+    if (list.length) grid.replaceChildren(...list.map(Dex.card));
     else grid.innerHTML = '<p class="empty">No Pokémon found — try “pika”, “fire” or “025”.</p>';
-    $('status').textContent = `DISPLAYING ${list.length} / ${DATA.length}`;
+    $('status').textContent = `DISPLAYING ${list.length} / ${view.length}`;
     document.dispatchEvent(new CustomEvent('dex:render', { detail: { count: list.length } }));
 }
 Dex.render = render;
 
 function renderFavs() {
-    const list = DATA.filter(p => favs.has(p.id));
+    const list = Dex.sortedAll().filter(p => favs.has(p.id));
     const saved = $('saved');
     if (list.length) saved.replaceChildren(...list.map(makeCard));
     else saved.innerHTML = '<p class="empty">No favourites yet — tap ★ on any Pokémon to catch it here.</p>';
@@ -108,7 +140,7 @@ Dex.toggleFav = function toggleFav(id) {
     const on = !favs.has(id);
     on ? favs.add(id) : favs.delete(id);
     store.set('archive-favs', [...favs]);
-    const p = DATA[id - 1];
+    const p = Dex.mon(id);
     document.querySelectorAll(`[data-save="${id}"]`).forEach(b => {
         b.classList.toggle('active', on);
         b.setAttribute('aria-pressed', on);

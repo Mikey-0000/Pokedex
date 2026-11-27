@@ -2,16 +2,16 @@
 /* Catch mini-game: stop the moving needle inside the green zone, then throw. Caught Pokémon live in your Box. */
 (function () {
     const { $, data, store, toast, art, esc, pad } = window.Dex;
-    const box = new Set((store.get('archive-box', []) || []).filter(n => Number.isInteger(n) && n >= 1 && n <= 151));
+    const box = new Set((store.get('archive-box', []) || []).filter(n => Number.isInteger(n) && n >= 1 && n <= 1025));
     const wait = ms => new Promise(r => setTimeout(r, ms));
     const stage = $('c-stage'), img = $('c-img'), ball = $('c-ball'), msg = $('c-msg');
 
     let wild = null, balls = 3, pos = 0, dir = 1, speed = 1, zone = { c: 0.5, w: 0.2 }, busy = true, visible = false, last = 0;
 
     function paintBox() {
-        $('box-count').textContent = `BOX ${box.size} / ${data.length}`;
+        $('box-count').textContent = `BOX ${box.size} / ${window.Dex.all.size}`;
         $('box').innerHTML = box.size
-            ? data.filter(p => box.has(p.id)).map(p => `<button type="button" class="box-btn" data-open="${p.id}" title="${esc(p.name)}"><img loading="lazy" crossorigin="anonymous" width="64" height="64" src="${art(p.id)}" alt="${esc(p.name)}"><span>${pad(p.id)}</span></button>`).join('')
+            ? window.Dex.sortedAll().filter(p => box.has(p.id)).map(p => `<button type="button" class="box-btn" data-open="${p.id}" title="${esc(p.name)}"><img loading="lazy" crossorigin="anonymous" width="64" height="64" src="${art(p.id)}" alt="${esc(p.name)}"><span>${pad(p.id)}</span></button>`).join('')
             : '<p class="empty">Your Box is empty — go catch something!</p>';
     }
     function paintBalls() {

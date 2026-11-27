@@ -7,9 +7,9 @@
     const STATS = [['hp', 'HP'], ['attack', 'ATK'], ['defense', 'DEF'], ['special-attack', 'SP.ATK'], ['special-defense', 'SP.DEF'], ['speed', 'SPD']];
     let A = 25, B = 6, token = 0;
 
-    const options = sel => data.map(p => `<option value="${p.id}"${p.id === sel ? ' selected' : ''}>${pad(p.id)} ${esc(p.name)}</option>`).join('');
+    const options = sel => window.Dex.sortedAll().map(p => `<option value="${p.id}"${p.id === sel ? ' selected' : ''}>${pad(p.id)} ${esc(p.name)}</option>`).join('');
     const side = (cls, id) => {
-        const p = data[id - 1];
+        const p = window.Dex.mon(id);
         return `<div class="cmp-side" style="--tc:${TYPE_COLORS[p.types[0]]}">
             <select id="cmp-${cls}" aria-label="Pokémon ${cls.toUpperCase()}">${options(id)}</select>
             <div class="cmp-art"><img crossorigin="anonymous" width="475" height="475" src="${art(id)}" alt="${esc(p.name)}"></div>
@@ -33,7 +33,7 @@
                     `<div class="cb a"><i style="--w:${Math.min(100, x / 1.8)}%"></i></div><span class="lbl">${label}</span>` +
                     `<div class="cb b"><i style="--w:${Math.min(100, y / 1.8)}%"></i></div><span class="vb${y > x ? ' win' : ''}">${y}</span></div>`;
             }).join('');
-            const nameA = data[A - 1].name.toUpperCase(), nameB = data[B - 1].name.toUpperCase();
+            const nameA = window.Dex.mon(A).name.toUpperCase(), nameB = window.Dex.mon(B).name.toUpperCase();
             const verdict = ta === tb ? 'A PERFECT TIE!' : `${ta > tb ? nameA : nameB} HAS THE HIGHER TOTAL`;
             $('cmp-stats').innerHTML = rows +
                 `<div class="cmp-row total"><span class="va${ta > tb ? ' win' : ''}">${ta}</span><span></span><span class="lbl">TOTAL</span><span></span><span class="vb${tb > ta ? ' win' : ''}">${tb}</span></div>` +
@@ -46,7 +46,7 @@
     window.Dex.openCompare = function (a, b) {
         A = a || A;
         B = b || B;
-        if (B === A) B = (A % data.length) + 1;
+        if (B === A) B = window.Dex.step(A, 1);
         $('profile').open && $('profile').close();
         if (!dlg.open) dlg.showModal();
         render();
@@ -66,7 +66,7 @@
     });
     document.addEventListener('click', e => {
         const c = e.target.closest('[data-compare]');
-        if (c) window.Dex.openCompare(+c.dataset.compare, 1 + Math.floor(Math.random() * data.length));
+        if (c) window.Dex.openCompare(+c.dataset.compare, data[Math.floor(Math.random() * data.length)].id);
     });
     $('compare-open').addEventListener('click', () => window.Dex.openCompare(25, 6));
 })();

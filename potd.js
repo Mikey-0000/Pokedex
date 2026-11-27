@@ -8,7 +8,7 @@
     function pick(d) {
         let h = 2166136261;
         for (const c of dayKey(d)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
-        return data[(h >>> 0) % data.length];
+        return DATA[(h >>> 0) % DATA.length];
     }
 
     let shownKey = '';

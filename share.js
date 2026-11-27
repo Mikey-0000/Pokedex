@@ -40,7 +40,7 @@
     }
 
     async function pokemonCard(id) {
-        const p = data[id - 1];
+        const p = window.Dex.mon(id);
         await fonts();
         const [img, d] = await Promise.all([loadImg(art(id)), window.Dex.getPokemon(id).catch(() => null)]);
         const c = Object.assign(document.createElement('canvas'), { width: 600, height: 860 });
@@ -82,7 +82,7 @@
         ctx.fillStyle = '#b62930'; ctx.font = `bold 36px ${JP}`; ctx.textBaseline = 'alphabetic'; ctx.fillText('マイパーティ', 56, 84);
         ctx.fillStyle = '#242424'; ctx.font = `14px ${PIX}`; ctx.fillText('MY PARTY', 290, 80);
         ids.forEach((id, i) => {
-            const p = data[id - 1], col = i % 3, row = Math.floor(i / 3);
+            const p = window.Dex.mon(id), col = i % 3, row = Math.floor(i / 3);
             const cx = 56 + col * 292 + 122, top = 112 + row * 276;
             medallion(ctx, cx, top + 86, 80, TYPE_COLORS[p.types[0]]);
             if (imgs[i]) ctx.drawImage(imgs[i], cx - 72, top + 14, 144, 144);
@@ -94,7 +94,7 @@
             p.types.forEach((t, k) => { chip(ctx, t, x, top + 208, 9); x += widths[k] + 8; });
         });
         const { ORDER, mult } = window.Dex.types;
-        const covered = ORDER.filter(d => ids.some(id => data[id - 1].types.some(t => mult(t, [d]) > 1))).length;
+        const covered = ORDER.filter(d => ids.some(id => window.Dex.mon(id).types.some(t => mult(t, [d]) > 1))).length;
         ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#242424'; ctx.font = `11px ${PIX}`;
         ctx.fillText(`COVERS ${covered}/18 TYPES`, 56, 652);
         ctx.textAlign = 'right'; ctx.fillStyle = '#242424aa'; ctx.font = `9px ${PIX}`;
@@ -107,7 +107,7 @@
         try { await save(await task(), name); toast('Card saved! 📥'); window.Dex.sound?.play('ok'); }
         catch { toast('Could not draw the card — artwork needs an internet connection.'); }
     }
-    window.Dex.saveCard = id => run(() => pokemonCard(id), `pokemon-${pad(id)}-${data[id - 1].name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`);
+    window.Dex.saveCard = id => run(() => pokemonCard(id), `pokemon-${pad(id)}-${window.Dex.mon(id).name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`);
     window.Dex.saveTeamCard = ids => run(() => teamCard(ids), 'my-pokemon-party.png');
 
     document.addEventListener('click', e => {

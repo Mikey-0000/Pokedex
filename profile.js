@@ -123,10 +123,10 @@
     }
 
     const idOf = url => +url.match(/\/pokemon-species\/(\d+)\//)[1];
-    const tree = n => ({ id: idOf(n.species.url), kids: n.evolves_to.map(tree).filter(k => k.id <= 151) });
+    const tree = n => ({ id: idOf(n.species.url), slug: n.species.name, kids: n.evolves_to.map(tree) });
     const evoHTML = (n, here) =>
-        `<div class="evo-node"><button type="button" class="evo-btn${n.id === here ? ' here' : ''}" data-goto="${n.id}" aria-label="View ${esc(data[n.id - 1].name)}">` +
-        `<img loading="lazy" width="64" height="64" crossorigin="anonymous" src="${art(n.id)}" alt=""><span>${esc(data[n.id - 1].name)}</span></button>` +
+        `<div class="evo-node"><button type="button" class="evo-btn${n.id === here ? ' here' : ''}" data-goto="${n.id}" aria-label="View ${esc(window.Dex.mon(n.id, n.slug).name)}">` +
+        `<img loading="lazy" width="64" height="64" crossorigin="anonymous" src="${art(n.id)}" alt=""><span>${esc(window.Dex.mon(n.id, n.slug).name)}</span></button>` +
         (n.kids.length ? `<span class="evo-arrow" aria-hidden="true">›</span><div class="evo-kids">${n.kids.map(k => evoHTML(k, here)).join('')}</div>` : '') +
         `</div>`;
 
@@ -156,13 +156,12 @@
 
     /* ---------- open / navigate ---------- */
     function open(id) {
-        id = ((id - 1 + data.length) % data.length) + 1;
         current = id;
         shiny = false;
         anim = false;
         lang = 'en';
         text = { en: '', ja: '', genusEn: '', genusJa: '' };
-        box.innerHTML = skeleton(data[id - 1]);
+        box.innerHTML = skeleton(window.Dex.mon(id));
         if (!dlg.open) {
             dlg.showModal();
             document.documentElement.classList.add('locked');
@@ -171,7 +170,7 @@
         history.replaceState(null, '', `#pokemon-${id}`);
         if (window.Dex.sound?.on) window.Dex.sound.cry(id, true);
         // warm the neighbours so ◀ ▶ feel instant
-        [id - 1, id + 1].forEach(n => { const k = ((n - 1 + data.length) % data.length) + 1; getPokemon(k).catch(() => {}); });
+        [window.Dex.step(id, -1), window.Dex.step(id, 1)].forEach(k => getPokemon(k).catch(() => {}));
         load(id);
     }
     window.Dex.openProfile = open;
@@ -180,7 +179,7 @@
         const nav = e.target.closest('[data-nav]');
         const go = e.target.closest('[data-goto]');
         const act = e.target.closest('[data-act]');
-        if (nav) open(current + +nav.dataset.nav);
+        if (nav) open(window.Dex.step(current, +nav.dataset.nav));
         else if (go) open(+go.dataset.goto);
         else if (act && act.dataset.act === 'shiny') {
             shiny = !shiny;
@@ -207,8 +206,8 @@
 
     document.addEventListener('keydown', e => {
         if (!dlg.open || e.altKey || e.ctrlKey || e.metaKey) return;
-        if (e.key === 'ArrowLeft') open(current - 1);
-        else if (e.key === 'ArrowRight') open(current + 1);
+        if (e.key === 'ArrowLeft') open(window.Dex.step(current, -1));
+        else if (e.key === 'ArrowRight') open(window.Dex.step(current, 1));
     });
 
     /* swipe left / right on touch screens */
@@ -218,7 +217,7 @@
         if (startX === null) return;
         const dx = e.clientX - startX;
         startX = null;
-        if (Math.abs(dx) > 70) open(current + (dx < 0 ? 1 : -1));
+        if (Math.abs(dx) > 70) open(window.Dex.step(current, dx < 0 ? 1 : -1));
     });
 
     /* close on backdrop click, restore the page state */
@@ -234,5 +233,5 @@
 
     /* deep link: index.html#pokemon-25 */
     const m = location.hash.match(/^#pokemon-(\d{1,3})$/);
-    if (m && +m[1] >= 1 && +m[1] <= data.length) open(+m[1]);
+    if (m && window.Dex.all.has(+m[1])) open(+m[1]);
 })();
