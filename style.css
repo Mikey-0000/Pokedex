@@ -883,3 +883,23 @@ nav a { flex: none; font-size: 14px; padding: 6px 10px; }
 .mv-stats li { border: 2px solid var(--ink); padding: 6px 10px; font-size: 13px; }
 .mv-stats b { font-family: var(--font-pixel); font-size: 8px; margin-right: 6px; color: var(--red); }
 .mv-learners { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+
+/* ---------- stat calculator ---------- */
+.calc-top { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; }
+.calc-top label { display: grid; gap: 6px; font-family: var(--font-pixel); font-size: 9px; }
+.calc-top select { min-width: 220px; font-size: 14px; }
+.calc-top input { width: 100px; min-width: 0; flex: none; }
+.calc-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+#calc-ev.over { color: #e5484d; }
+.calc-table { border: 3px solid var(--ink); background: var(--paper); padding: 10px; max-width: 760px; }
+.calc-row { display: grid; grid-template-columns: 90px 54px 76px 86px 1fr; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px dashed color-mix(in srgb, var(--ink) 30%, transparent); }
+.calc-row:last-child { border-bottom: 0; }
+.calc-row.head { font-family: var(--font-pixel); font-size: 8px; opacity: .8; }
+.calc-row input { min-width: 0; padding: 6px; border-width: 2px; width: 100%; }
+.calc-name { font-family: var(--font-pixel); font-size: 9px; }
+.calc-name.up { color: #3fb95f; } .calc-name.down { color: #e5484d; }
+.calc-final { position: relative; display: block; height: 28px; background: color-mix(in srgb, var(--ink) 10%, transparent); border: 2px solid var(--ink); }
+.calc-final i { position: absolute; left: 0; top: 0; bottom: 0; background: color-mix(in srgb, var(--brand) 55%, transparent); transition: width .3s; }
+.calc-final b { position: relative; z-index: 1; display: block; line-height: 24px; padding-left: 8px; font-family: var(--font-pixel); font-size: 11px; }
+.calc-note { margin-top: 12px; font-size: 12px; opacity: .75; max-width: 760px; }
+@media (max-width: 650px) { .calc-row { grid-template-columns: 62px 40px 58px 66px 1fr; gap: 6px; } }

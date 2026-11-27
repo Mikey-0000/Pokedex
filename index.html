@@ -43,6 +43,7 @@
         <script defer src="catch.js"></script>
         <script defer src="items.js"></script>
         <script defer src="moves.js"></script>
+        <script defer src="calc.js"></script>
         <script defer src="quiz.js"></script>
         <script defer src="fx.js"></script>
         <noscript><style>#boot { display: none; }</style></noscript>
@@ -295,6 +296,28 @@
                 <p id="it-status" role="status">Scroll here to open the bag…</p>
                 <div id="it-grid" class="it-grid"></div>
                 <p class="it-more"><button id="it-more" class="btn-sm" type="button" hidden>SHOW MORE</button></p>
+</section>
+            <section id="calc" data-group="tools" data-label="ステータス · CALC">                <div class="heading">
+                    <div>
+                        <h2>ステータス計算 / STAT CALCULATOR</h2>
+                        <small>NATURE · IVs · EVs · LEVEL</small>
+                    </div>
+                    <b id="calc-ev">EVs 0 / 510</b>
+                </div>
+                <div class="calc-top">
+                    <label>POKÉMON <select id="calc-mon"></select></label>
+                    <label>LEVEL <input id="calc-lv" type="number" min="1" max="100" value="50"></label>
+                    <label>NATURE <select id="calc-nature"></select></label>
+                </div>
+                <div class="calc-presets">
+                    <button type="button" class="btn-sm" data-preset="perfect">PERFECT IVs</button>
+                    <button type="button" class="btn-sm" data-preset="zero">ZERO IVs</button>
+                    <button type="button" class="btn-sm" data-preset="sweeper">SWEEPER EVs</button>
+                    <button type="button" class="btn-sm" data-preset="bulky">BULKY EVs</button>
+                    <button type="button" class="btn-sm" data-preset="reset">RESET EVs</button>
+                </div>
+                <div id="calc-table" class="calc-table" aria-live="polite"></div>
+                <p id="calc-note" class="calc-note"></p>
 </section>
             <section id="badges" data-group="trainer" data-label="バッジ · BADGES">
                 <div class="heading">
