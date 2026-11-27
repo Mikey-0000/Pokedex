@@ -1,9 +1,9 @@
 'use strict';
 /* Service worker: the app shell works offline; artwork and API responses are cached as you browse. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL = `dex-shell-${VERSION}`;
 const RUNTIME = `dex-runtime-${VERSION}`;
-const ASSETS = ['./', 'index.html', 'style.css', 'data.js', 'app.js', 'audio.js', 'splash.js', 'explore.js', 'profile.js', 'quiz.js', 'fx.js', 'icon.svg', 'manifest.webmanifest'];
+const ASSETS = ['./', 'index.html', 'style.css', 'data.js', 'app.js', 'audio.js', 'splash.js', 'explore.js', 'profile.js', 'types.js', 'team.js', 'potd.js', 'compare.js', 'share.js', 'badges.js', 'battle.js', 'catch.js', 'quiz.js', 'fx.js', 'icon.svg', 'manifest.webmanifest'];
 const REMOTE = ['raw.githubusercontent.com', 'pokeapi.co', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', e => {
