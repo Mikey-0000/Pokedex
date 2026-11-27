@@ -40,7 +40,7 @@
                 <p class="pf-no">NO. ${pad(p.id)}${p.legendary ? ' ✦ LEGENDARY' : ''}</p>
                 <button class="pf-nav" data-nav="1" aria-label="Next Pokémon">▶</button>
             </div>
-            <div class="pf-stage"><img id="portrait" width="475" height="475" src="${art(p.id)}" alt="${esc(p.name)}"></div>
+            <div class="pf-stage"><img id="portrait" width="475" height="475" crossorigin="anonymous" src="${art(p.id)}" alt="${esc(p.name)}"></div>
             <h2 class="pf-name"><span>${p.jp}</span> / ${esc(p.name)}</h2>
             <p class="pf-genus" id="pf-genus">&nbsp;</p>
             <div class="tags">${p.types.map(t => `<span class="tag t-${t}">${t.toUpperCase()}</span>`).join('')}</div>
@@ -88,7 +88,7 @@
     const tree = n => ({ id: idOf(n.species.url), kids: n.evolves_to.map(tree).filter(k => k.id <= 151) });
     const evoHTML = (n, here) =>
         `<div class="evo-node"><button type="button" class="evo-btn${n.id === here ? ' here' : ''}" data-goto="${n.id}" aria-label="View ${esc(data[n.id - 1].name)}">` +
-        `<img loading="lazy" width="64" height="64" src="${art(n.id)}" alt=""><span>${esc(data[n.id - 1].name)}</span></button>` +
+        `<img loading="lazy" width="64" height="64" crossorigin="anonymous" src="${art(n.id)}" alt=""><span>${esc(data[n.id - 1].name)}</span></button>` +
         (n.kids.length ? `<span class="evo-arrow" aria-hidden="true">›</span><div class="evo-kids">${n.kids.map(k => evoHTML(k, here)).join('')}</div>` : '') +
         `</div>`;
 

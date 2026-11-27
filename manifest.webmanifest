@@ -1,0 +1,13 @@
+{
+  "name": "ポケモン図鑑 — Pokémon Archive",
+  "short_name": "ポケモン図鑑",
+  "description": "A retro Kanto Pokédex with all 151 original Pokémon.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4efdf",
+  "theme_color": "#b62930",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

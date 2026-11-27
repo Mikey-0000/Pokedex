@@ -3,6 +3,7 @@
 (function () {
     const { $, data, store, esc, sound } = window.Dex;
     const img = $('quiz-img');
+    img.crossOrigin = 'anonymous';
     const msg = $('quiz-msg');
     const options = $('quiz-options');
     const next = $('quiz-next');

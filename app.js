@@ -58,7 +58,7 @@ function makeCard(p) {
         `<p class="no">NO. ${pad(p.id)}</p>` +
         ballButton(p, favs.has(p.id)) +
         `<button class="open" data-open="${p.id}" aria-label="Open ${esc(p.name)} profile">` +
-        `<span class="art-wrap"><img class="art" loading="lazy" decoding="async" width="475" height="475" src="${art(p.id)}" alt="${esc(p.name)}"></span>` +
+        `<span class="art-wrap"><img class="art" loading="lazy" decoding="async" crossorigin="anonymous" width="475" height="475" src="${art(p.id)}" alt="${esc(p.name)}"></span>` +
         `<span class="jp">${p.jp}</span><span class="en">${p.name.toUpperCase()}</span>` +
         `<span class="tags">${p.types.map(t => `<span class="tag t-${t}">${t.toUpperCase()}</span>`).join('')}</span>` +
         `</button>`;
@@ -177,3 +177,8 @@ renderFavs();
     }, { rootMargin: '-40% 0px -55% 0px' });
     byId.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
 })();
+
+/* ---------- offline support ---------- */
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { /* optional */ }));
+}
