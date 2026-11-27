@@ -1,0 +1,184 @@
+'use strict';
+/* ==========================================================================
+   Profile pop-up: Pokédex entry, cry, shiny, animated base stats, evolution
+   chain, prev/next navigation (buttons, arrow keys, swipe) and deep links
+   (#pokemon-25). Data comes from PokéAPI and is cached for the session.
+   ========================================================================== */
+(function () {
+    const { $, pad, esc, art, data, fetchJSON, cache, toast } = window.Dex;
+    const dlg = $('profile');
+    const box = $('details');
+    const API = 'https://pokeapi.co/api/v2/';
+    const STAT_LABEL = { hp: 'HP', attack: 'ATK', defense: 'DEF', 'special-attack': 'SP.ATK', 'special-defense': 'SP.DEF', speed: 'SPD' };
+    const VERSION_ORDER = ['red', 'blue', 'yellow', 'gold', 'silver', 'crystal'];
+
+    cache.species = new Map();
+    cache.evolution = new Map();
+
+    /* de-duplicated, cached requests (a failed request is not cached) */
+    function memo(map, key, url) {
+        if (!map.has(key)) {
+            const promise = fetchJSON(url).catch(err => { map.delete(key); throw err; });
+            map.set(key, promise);
+        }
+        return map.get(key);
+    }
+    const getPokemon = id => memo(cache.pokemon, id, `${API}pokemon/${id}`);
+    const getSpecies = id => memo(cache.species, id, `${API}pokemon-species/${id}`);
+
+    let current = 0;
+    let shiny = false;
+    const live = id => current === id && dlg.open;
+
+    /* ---------- skeleton (renders instantly, data fills in) ---------- */
+    function skeleton(p) {
+        const on = window.Dex.favs.has(p.id);
+        return `
+        <div class="pf" style="--tc:${TYPE_COLORS[p.types[0]]};--tc2:${TYPE_COLORS[p.types[1] || p.types[0]]}">
+            <div class="pf-top">
+                <button class="pf-nav" data-nav="-1" aria-label="Previous Pokémon">◀</button>
+                <p class="pf-no">NO. ${pad(p.id)}${p.legendary ? ' ✦ LEGENDARY' : ''}</p>
+                <button class="pf-nav" data-nav="1" aria-label="Next Pokémon">▶</button>
+            </div>
+            <div class="pf-stage"><img id="portrait" width="475" height="475" src="${art(p.id)}" alt="${esc(p.name)}"></div>
+            <h2 class="pf-name"><span>${p.jp}</span> / ${esc(p.name)}</h2>
+            <p class="pf-genus" id="pf-genus">&nbsp;</p>
+            <div class="tags">${p.types.map(t => `<span class="tag t-${t}">${t.toUpperCase()}</span>`).join('')}</div>
+            <div class="pf-actions">
+                <button type="button" data-act="shiny" aria-pressed="false">✦ SHINY / 色違い</button>
+                <button type="button" data-act="cry">♪ CRY</button>
+                <button class="ball ${on ? 'active' : ''}" data-save="${p.id}" aria-pressed="${on}" aria-label="${on ? 'Remove' : 'Add'} ${esc(p.name)} ${on ? 'from' : 'to'} favourites" title="Favourite"></button>
+            </div>
+            <p class="pf-flavor" id="pf-flavor">Loading Pokédex entry…</p>
+            <div id="pf-meta"></div>
+            <h3 class="pf-h">BASE STATS / 種族値</h3>
+            <div id="pf-stats"><p class="pf-wait">Loading statistics…</p></div>
+            <h3 class="pf-h">EVOLUTION / 進化</h3>
+            <div id="pf-evo"><p class="pf-wait">Loading evolution chain…</p></div>
+        </div>`;
+    }
+
+    /* ---------- fill-in sections ---------- */
+    function paintStats(d) {
+        const total = d.stats.reduce((sum, s) => sum + s.base_stat, 0);
+        $('pf-meta').innerHTML =
+            `<ul class="pf-facts"><li><b>HEIGHT</b> ${(d.height / 10).toFixed(1)} m</li><li><b>WEIGHT</b> ${(d.weight / 10).toFixed(1)} kg</li>` +
+            `<li><b>ABILITIES</b> ${d.abilities.map(a => `<span class="ability">${esc(a.ability.name.replace(/-/g, ' '))}${a.is_hidden ? ' ✦' : ''}</span>`).join(', ')}</li></ul>`;
+        $('pf-stats').innerHTML = d.stats.map(s => {
+            const v = s.base_stat;
+            const label = STAT_LABEL[s.stat.name] || s.stat.name;
+            const pct = Math.min(100, (v / 180) * 100).toFixed(1);
+            const hue = Math.round(Math.min(v, 150) / 150 * 120);
+            return `<div class="stat"><span>${label}</span><div class="bar" role="img" aria-label="${label} ${v}"><i style="--w:${pct}%;--h:${hue}"></i></div><span>${v}</span></div>`;
+        }).join('') + `<div class="stat total"><span>TOTAL</span><b>${total}</b></div>`;
+    }
+
+    function paintSpecies(s) {
+        const en = s.genera.find(g => g.language.name === 'en');
+        $('pf-genus').textContent = en ? en.genus : '';
+        const entries = s.flavor_text_entries.filter(f => f.language.name === 'en');
+        entries.sort((a, b) => {
+            const ia = VERSION_ORDER.indexOf(a.version.name), ib = VERSION_ORDER.indexOf(b.version.name);
+            return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+        });
+        $('pf-flavor').textContent = entries.length ? entries[0].flavor_text.replace(/[\n\f\r]+/g, ' ') : 'No entry recorded.';
+    }
+
+    const idOf = url => +url.match(/\/pokemon-species\/(\d+)\//)[1];
+    const tree = n => ({ id: idOf(n.species.url), kids: n.evolves_to.map(tree).filter(k => k.id <= 151) });
+    const evoHTML = (n, here) =>
+        `<div class="evo-node"><button type="button" class="evo-btn${n.id === here ? ' here' : ''}" data-goto="${n.id}" aria-label="View ${esc(data[n.id - 1].name)}">` +
+        `<img loading="lazy" width="64" height="64" src="${art(n.id)}" alt=""><span>${esc(data[n.id - 1].name)}</span></button>` +
+        (n.kids.length ? `<span class="evo-arrow" aria-hidden="true">›</span><div class="evo-kids">${n.kids.map(k => evoHTML(k, here)).join('')}</div>` : '') +
+        `</div>`;
+
+    async function paintEvolution(id, species) {
+        const url = species.evolution_chain.url;
+        const chain = await memo(cache.evolution, url, url);
+        if (!live(id)) return;
+        const root = tree(chain.chain);
+        $('pf-evo').innerHTML = root.kids.length
+            ? `<div class="evo">${evoHTML(root, id)}</div>`
+            : '<p class="pf-wait">This Pokémon does not evolve.</p>';
+    }
+
+    async function load(id) {
+        const [pk, sp] = await Promise.allSettled([getPokemon(id), getSpecies(id)]);
+        if (!live(id)) return;
+        if (pk.status === 'fulfilled') paintStats(pk.value);
+        else $('pf-stats').innerHTML = '<p class="pf-wait">Statistics unavailable. Check your internet connection.</p>';
+        if (sp.status === 'fulfilled') {
+            paintSpecies(sp.value);
+            paintEvolution(id, sp.value).catch(() => { if (live(id)) $('pf-evo').innerHTML = '<p class="pf-wait">Evolution data unavailable.</p>'; });
+        } else {
+            $('pf-flavor').textContent = 'Pokédex entry unavailable offline.';
+            $('pf-evo').innerHTML = '<p class="pf-wait">Evolution data unavailable.</p>';
+        }
+    }
+
+    /* ---------- open / navigate ---------- */
+    function open(id) {
+        id = ((id - 1 + data.length) % data.length) + 1;
+        current = id;
+        shiny = false;
+        box.innerHTML = skeleton(data[id - 1]);
+        if (!dlg.open) {
+            dlg.showModal();
+            document.documentElement.classList.add('locked');
+        }
+        dlg.scrollTop = 0;
+        history.replaceState(null, '', `#pokemon-${id}`);
+        if (window.Dex.sound?.on) window.Dex.sound.cry(id, true);
+        // warm the neighbours so ◀ ▶ feel instant
+        [id - 1, id + 1].forEach(n => { const k = ((n - 1 + data.length) % data.length) + 1; getPokemon(k).catch(() => {}); });
+        load(id);
+    }
+    window.Dex.openProfile = open;
+
+    box.addEventListener('click', e => {
+        const nav = e.target.closest('[data-nav]');
+        const go = e.target.closest('[data-goto]');
+        const act = e.target.closest('[data-act]');
+        if (nav) open(current + +nav.dataset.nav);
+        else if (go) open(+go.dataset.goto);
+        else if (act && act.dataset.act === 'shiny') {
+            shiny = !shiny;
+            $('portrait').src = art(current, shiny);
+            act.setAttribute('aria-pressed', shiny);
+            act.classList.toggle('on', shiny);
+            $('portrait').parentElement.classList.toggle('shiny', shiny);
+            if (shiny) { window.Dex.sound?.play('ok'); toast('✦ Shiny colours!'); }
+        } else if (act && act.dataset.act === 'cry') window.Dex.sound.cry(current);
+    });
+
+    document.addEventListener('keydown', e => {
+        if (!dlg.open || e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.key === 'ArrowLeft') open(current - 1);
+        else if (e.key === 'ArrowRight') open(current + 1);
+    });
+
+    /* swipe left / right on touch screens */
+    let startX = null;
+    dlg.addEventListener('pointerdown', e => { startX = e.pointerType === 'touch' ? e.clientX : null; });
+    dlg.addEventListener('pointerup', e => {
+        if (startX === null) return;
+        const dx = e.clientX - startX;
+        startX = null;
+        if (Math.abs(dx) > 70) open(current + (dx < 0 ? 1 : -1));
+    });
+
+    /* close on backdrop click, restore the page state */
+    dlg.addEventListener('click', e => {
+        if (e.target !== dlg) return;
+        const r = dlg.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+    });
+    dlg.addEventListener('close', () => {
+        document.documentElement.classList.remove('locked');
+        history.replaceState(null, '', location.pathname + location.search + '#pokedex');
+    });
+
+    /* deep link: index.html#pokemon-25 */
+    const m = location.hash.match(/^#pokemon-(\d{1,3})$/);
+    if (m && +m[1] >= 1 && +m[1] <= data.length) open(+m[1]);
+})();

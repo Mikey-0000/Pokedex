@@ -119,32 +119,14 @@ Dex.toggleFav = function toggleFav(id) {
     return on;
 };
 
-/* ---------- profile (basic version; upgraded in profile.js) ---------- */
+/* ---------- shared API helpers (the profile pop-up lives in profile.js) ---------- */
 const cache = { pokemon: new Map() };
 Dex.cache = cache;
-let current = 0;
 
 Dex.fetchJSON = async function fetchJSON(url) {
     const r = await fetch(url, { signal: AbortSignal.timeout(10000) });
     if (!r.ok) throw new Error(r.status);
     return r.json();
-};
-
-Dex.openProfile = async function openProfile(id) {
-    current = id;
-    const p = DATA[id - 1];
-    $('details').innerHTML = `<p>NO. ${pad(id)}</p><h2>${p.jp} / ${p.name}</h2><img id="portrait" src="${art(id)}" alt="${esc(p.name)}"><button id="shiny">SHINY / 色違い</button><p id="stats">Loading statistics…</p>`;
-    if (!$('profile').open) $('profile').showModal();
-    let shiny = false;
-    $('shiny').onclick = () => { $('portrait').src = art(id, shiny = !shiny); };
-    try {
-        let d = cache.pokemon.get(id);
-        if (!d) { d = await Dex.fetchJSON(`https://pokeapi.co/api/v2/pokemon/${id}`); cache.pokemon.set(id, d); }
-        if (current !== id || !$('profile').open) return;
-        $('stats').outerHTML = `<div id="stats"><p>Height: ${d.height / 10} m · Weight: ${d.weight / 10} kg</p><p>Abilities: ${d.abilities.map(a => esc(a.ability.name)).join(', ')}</p>${d.stats.map(s => `<div class="stat"><span>${esc(s.stat.name)}</span><progress max="255" value="${s.base_stat}"></progress><span>${s.base_stat}</span></div>`).join('')}</div>`;
-    } catch {
-        if (current === id && $('stats')) $('stats').textContent = 'Statistics unavailable. Check your internet connection.';
-    }
 };
 
 /* ---------- events ---------- */

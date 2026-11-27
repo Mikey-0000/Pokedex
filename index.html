@@ -15,7 +15,7 @@
                 var t = localStorage.getItem('archive-theme');
                 if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day';
                 document.documentElement.dataset.theme = t;
-                if (sessionStorage.getItem('boot')) document.documentElement.classList.add('no-boot');
+                if (sessionStorage.getItem('boot') || /^#pokemon-\d+$/.test(location.hash)) document.documentElement.classList.add('no-boot');
             } catch (e) {}
         </script>
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,6 +27,7 @@
         <script defer src="app.js"></script>
         <script defer src="audio.js"></script>
         <script defer src="explore.js"></script>
+        <script defer src="profile.js"></script>
         <script defer src="splash.js"></script>
         <noscript><style>#boot { display: none; }</style></noscript>
     </head>
