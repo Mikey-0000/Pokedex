@@ -42,6 +42,7 @@
         <script defer src="battle.js"></script>
         <script defer src="catch.js"></script>
         <script defer src="cries.js"></script>
+        <script defer src="hunt.js"></script>
         <script defer src="items.js"></script>
         <script defer src="moves.js"></script>
         <script defer src="calc.js"></script>
@@ -240,6 +241,27 @@
                     </div>
                 </div>
             </section>
+            <section id="hunt" data-group="play" data-label="色違い · SHINY HUNT">                <div class="heading">
+                    <div>
+                        <h2>色違いハンター / SHINY HUNT</h2>
+                        <small>COUNT ENCOUNTERS · KNOW YOUR ODDS</small>
+                    </div>
+                    <b id="hunt-total">0 HUNTS</b>
+                </div>
+                <div class="hunt-new">
+                    <label>TARGET <select id="h-mon"></select></label>
+                    <label>METHOD <select id="h-method">
+                        <option value="8192">Full odds · Gen II–V (1/8192)</option>
+                        <option value="4096" selected>Full odds · Gen VI+ (1/4096)</option>
+                        <option value="1365">Shiny Charm (≈1/1365)</option>
+                        <option value="683">Masuda method (≈1/683)</option>
+                        <option value="512">Masuda + Shiny Charm (≈1/512)</option>
+                    </select></label>
+                    <button id="h-add" class="btn-sm" type="button">＋ START HUNT</button>
+                </div>
+                <p class="hunt-keys">Tip: while this section is on screen, press <kbd>+</kbd> to count an encounter and <kbd>−</kbd> to undo one.</p>
+                <div id="hunt-list" class="hunt-list"></div>
+</section>
             <section id="cries" data-group="play" data-label="なきごえ · CRIES">                <div class="heading">
                     <div>
                         <h2>なきごえ / CRY SOUNDBOARD</h2>

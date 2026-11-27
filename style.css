@@ -920,3 +920,26 @@ nav a { flex: none; font-size: 14px; padding: 6px 10px; }
 .eq.on i { animation: eq .6s ease-in-out infinite alternate; }
 .eq.on i:nth-child(2) { animation-delay: .15s; } .eq.on i:nth-child(3) { animation-delay: .3s; } .eq.on i:nth-child(4) { animation-delay: .45s; }
 @keyframes eq { to { height: 22px; } }
+
+/* ---------- shiny hunt ---------- */
+.hunt-new { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; }
+.hunt-new label { display: grid; gap: 6px; font-family: var(--font-pixel); font-size: 9px; }
+.hunt-new select { min-width: 220px; font-size: 14px; }
+.hunt-keys { margin: 12px 0 18px; font-size: 13px; opacity: .8; }
+kbd { font-family: var(--font-pixel); font-size: 9px; background: var(--ink); color: var(--cream); padding: 3px 6px; }
+.hunt-list { display: grid; gap: 14px; }
+.hunt { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; border: 3px solid var(--ink); background: var(--paper); padding: 14px 18px; box-shadow: 5px 5px 0 var(--ink); }
+.hunt.found { border-color: #c9a227; background: color-mix(in srgb, #ffd34e 22%, var(--paper)); animation: glint 2.8s ease-in-out infinite; }
+.hunt img { width: 120px; height: 120px; object-fit: contain; flex: none; filter: drop-shadow(0 5px 4px #0003); }
+.hunt-main { flex: 1; min-width: 240px; }
+.hunt h3 { font-family: var(--font-pixel); font-size: 12px; }
+.hunt-count { font-family: var(--font-pixel); font-size: clamp(30px, 6vw, 54px); color: var(--red); margin: 6px 0; line-height: 1.1; }
+.hunt-odds { font-size: 13px; opacity: .85; margin-bottom: 6px; }
+.hunt-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.hunt-plus { font-family: var(--font-pixel); font-size: 12px; padding: 16px 22px; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.hunt-plus:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.found-btn { background: #c9a227; color: #242424; }
+.hunt-del { margin-top: 8px; background: none; color: var(--ink); opacity: .6; padding: 4px 0; font-size: 12px; text-decoration: underline; }
+.hunt-del.armed { color: #e5484d; opacity: 1; }
+.sparkle { position: fixed; z-index: 350; color: #ffd34e; pointer-events: none; text-shadow: 0 0 10px #fff; animation: sparkle 1.6s ease-out forwards; }
+@keyframes sparkle { 0% { opacity: 0; transform: scale(.2) rotate(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-80px) scale(1.4) rotate(180deg); } }
