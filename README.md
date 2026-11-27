@@ -18,6 +18,15 @@ A retro, Japanese-inspired **Kanto Pokédex** for the original 151 Pokémon. Pla
 | ⚡ **Pikachu Thunderbolt** | Tap Pikachu on the home screen |
 | 🔊 **8-bit sound** | Off by default; toggle in the header |
 | 📱 **PWA** | Installable and works offline once visited |
+| 🧑‍🤝‍🧑 **Party builder** | Pick six, see shared weaknesses and which types you hit super effectively; save a party card |
+| 🌗 **Type chart** | Attack / defend modes and the full 18 × 18 matrix |
+| 🌅 **Pokémon of the Day** | Same Pokémon for everyone each day, with a countdown |
+| ⚔️ **Compare** | Two Pokémon side by side with mirrored stat bars |
+| 🥊 **Battle simulator** | Level 50 battles with real base stats, STAB, crits and type matchups |
+| 🎯 **Catch game** | Time the needle, throw a ball, fill your persistent Box |
+| 🏅 **Gym badges** | Eight achievements across the whole site |
+| 🎧 **Quiz modes** | Silhouette, Name that Cry, and a Wordle-style Daily 5 you can copy and share |
+| 🖼️ **Profile extras** | Japanese Pokédex text, Gen I moves, animated retro sprites, ⬇ trading-card export |
 | 🕹️ **Secret** | Try the classic cheat code… |
 
 ## Project structure
@@ -31,7 +40,15 @@ audio.js              Web Audio sound effects + cries
 splash.js             Poké Ball boot screen
 explore.js            type chips, sorting, random encounter, card tilt
 profile.js            Pokédex entry pop-up
-quiz.js               Who's that Pokémon?
+types.js              type effectiveness engine + chart
+team.js               party builder & coverage analysis
+potd.js               Pokémon of the Day
+compare.js            side-by-side comparison
+share.js              canvas trading-card export
+badges.js             gym badge achievements
+battle.js             battle simulator
+catch.js              catch mini-game & Box
+quiz.js               silhouette / cry / daily quiz
 fx.js                 Thunderbolt, parallax, progress bar, easter egg
 sw.js                 service worker (offline)
 .github/workflows/    CI + GitHub Pages deployment
