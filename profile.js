@@ -53,6 +53,7 @@
                 <button type="button" data-act="anim" aria-pressed="false" title="Animated retro sprite">▶ ANIMATE</button>
                 <button type="button" data-act="cry">♪ CRY</button>
                 <button type="button" data-compare="${p.id}">⚔ COMPARE</button>
+                <button type="button" data-map="${p.id}" title="See where it lives on the Kanto map">◎ WHERE TO FIND</button>
                 <button type="button" data-share="${p.id}" title="Download a trading card image">⬇ SAVE CARD</button>
                 <button type="button" class="pf-party${window.Dex.party?.has(p.id) ? ' on' : ''}" data-party="${p.id}">${window.Dex.party ? window.Dex.party.label(p.id) : '+ PARTY'}</button>
                 <button class="ball ${on ? 'active' : ''}" data-save="${p.id}" aria-pressed="${on}" aria-label="${on ? 'Remove' : 'Add'} ${esc(p.name)} ${on ? 'from' : 'to'} favourites" title="Favourite"></button>

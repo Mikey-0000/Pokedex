@@ -968,3 +968,29 @@ kbd { font-family: var(--font-pixel); font-size: 9px; background: var(--ink); co
 .tr-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .tr-hint { font-size: 13px; opacity: .75; }
 @media (max-width: 800px) { .trainer { grid-template-columns: 1fr; } }
+
+/* ---------- region map ---------- */
+.map-pick { display: flex; align-items: center; gap: 8px; font-family: var(--font-pixel); font-size: 9px; }
+.map-pick select { max-width: 220px; font-size: 13px; padding: 8px; }
+.map-wrap { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.map-svg { border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); background: #7cc3f2; line-height: 0; }
+.map-svg svg { width: 100%; height: auto; display: block; }
+.sea { fill: #6fb7ea; } [data-theme="night"] .sea { fill: #17325c; }
+.land { fill: #9fd37a; stroke: #3d7a2c; stroke-width: 6; stroke-linejoin: round; } [data-theme="night"] .land { fill: #2d6b46; stroke: #1c4a2f; }
+.map-link { stroke: #fff9; stroke-width: 4; stroke-dasharray: 2 9; stroke-linecap: round; }
+.mk { cursor: pointer; outline: none; }
+.mk rect, .mk path, .mk circle { fill: #f4efdf; stroke: #242424; stroke-width: 3; opacity: .85; transition: transform .15s; }
+.mk.town rect { fill: #ffdb63; } .mk.dungeon path { fill: #c9b79c; }
+.mk text { font-family: var(--font-pixel); text-anchor: middle; pointer-events: none; }
+.mk .num { font-size: 10px; fill: #242424; } .mk .lbl { font-size: 11px; fill: #1d2a14; paint-order: stroke; stroke: #fff8; stroke-width: 3px; }
+[data-theme="night"] .mk .lbl { fill: #fff; stroke: #0008; }
+.mk:hover rect, .mk:hover path, .mk:hover circle, .mk:focus-visible rect, .mk:focus-visible path, .mk:focus-visible circle { opacity: 1; stroke: var(--brand); stroke-width: 5; }
+.mk.hit rect, .mk.hit path, .mk.hit circle { fill: #ff4d4d; opacity: 1; animation: ping 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.mk.hit .num { fill: #fff; }
+@keyframes ping { 50% { transform: scale(1.35); } }
+.map-info { border: 3px solid var(--ink); background: var(--paper); padding: 16px 18px; min-height: 160px; line-height: 1.5; }
+.map-info h3 { color: var(--red); margin-bottom: 6px; font-size: 20px; }
+.map-list { font-size: 13px; opacity: .85; margin-top: 8px; }
+.map-rows { margin: 8px 0 12px; padding-left: 18px; font-size: 14px; text-transform: capitalize; }
+.map-note { margin-top: 10px; font-size: 12px; opacity: .7; }
+@media (max-width: 800px) { .map-wrap { grid-template-columns: 1fr; } }

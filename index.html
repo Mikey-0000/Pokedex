@@ -46,6 +46,7 @@
         <script defer src="hunt.js"></script>
         <script defer src="items.js"></script>
         <script defer src="moves.js"></script>
+        <script defer src="map.js"></script>
         <script defer src="calc.js"></script>
         <script defer src="quiz.js"></script>
         <script defer src="fx.js"></script>
@@ -360,6 +361,19 @@
                 </div>
                 <div id="calc-table" class="calc-table" aria-live="polite"></div>
                 <p id="calc-note" class="calc-note"></p>
+</section>
+            <section id="map" data-group="tools" data-label="ちず · MAP">                <div class="heading">
+                    <div>
+                        <h2>カントー地図 / KANTO MAP</h2>
+                        <small>WHERE TO FIND EACH POKÉMON · RED · BLUE · YELLOW</small>
+                    </div>
+                    <label class="map-pick">POKÉMON <select id="map-mon" aria-label="Choose a Pokémon"></select></label>
+                </div>
+                <div class="map-wrap">
+                    <div id="map-svg" class="map-svg"></div>
+                    <div id="map-info" class="map-info" aria-live="polite">Pick a Pokémon to light up where it lives. Tap any marker for details.</div>
+                </div>
+                <p class="map-note">Schematic map — not to scale. Wild-encounter data comes from PokéAPI.</p>
 </section>
             <section id="trainer" data-group="trainer" data-label="トレーナー · TRAINER">                <div class="heading">
                     <div>
