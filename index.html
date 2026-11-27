@@ -41,6 +41,7 @@
         <script defer src="badges.js"></script>
         <script defer src="battle.js"></script>
         <script defer src="catch.js"></script>
+        <script defer src="trainer.js"></script>
         <script defer src="cries.js"></script>
         <script defer src="hunt.js"></script>
         <script defer src="items.js"></script>
@@ -359,6 +360,28 @@
                 </div>
                 <div id="calc-table" class="calc-table" aria-live="polite"></div>
                 <p id="calc-note" class="calc-note"></p>
+</section>
+            <section id="trainer" data-group="trainer" data-label="トレーナー · TRAINER">                <div class="heading">
+                    <div>
+                        <h2>トレーナーカード / TRAINER CARD</h2>
+                        <small>YOUR WHOLE ADVENTURE ON ONE CARD</small>
+                    </div>
+                    <b id="tr-id">ID No. —</b>
+                </div>
+                <div class="trainer">
+                    <div id="tr-card" class="tr-card" aria-live="polite"></div>
+                    <div class="tr-edit">
+                        <label>TRAINER NAME <input id="tr-name" type="text" maxlength="16" placeholder="Red" autocomplete="off"></label>
+                        <label>AVATAR <select id="tr-avatar"></select></label>
+                        <div class="tr-actions">
+                            <button id="tr-save-card" class="btn-sm" type="button">⬇ SAVE CARD IMAGE</button>
+                            <button id="tr-export" class="btn-sm" type="button">⬇ EXPORT SAVE</button>
+                            <button id="tr-import" class="btn-sm" type="button">⬆ IMPORT SAVE</button>
+                            <input id="tr-file" type="file" accept="application/json,.json" hidden>
+                        </div>
+                        <p class="tr-hint">Your progress lives in this browser. Export a save file to move it to another device or keep a backup.</p>
+                    </div>
+                </div>
 </section>
             <section id="badges" data-group="trainer" data-label="バッジ · BADGES">
                 <div class="heading">

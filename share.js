@@ -102,12 +102,53 @@
         return c;
     }
 
+    async function trainerCard(t) {
+        await fonts();
+        const ids = t.party.slice(0, 6);
+        const [avatar, ...party] = await Promise.all([loadImg(art(t.avatar)).catch(() => null), ...ids.map(id => loadImg(art(id)).catch(() => null))]);
+        const c = Object.assign(document.createElement('canvas'), { width: 960, height: 600 });
+        const ctx = c.getContext('2d');
+        const brand = getComputedStyle(document.documentElement).getPropertyValue('--brand').trim() || '#b62930';
+        ctx.fillStyle = brand; ctx.fillRect(0, 0, 960, 600);
+        round(ctx, 22, 22, 916, 556, 16); ctx.fillStyle = '#fbf8ec'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = '#242424'; ctx.stroke();
+        ctx.fillStyle = brand; ctx.font = `bold 30px ${JP}`; ctx.textBaseline = 'alphabetic'; ctx.fillText('トレーナーカード', 52, 78);
+        ctx.fillStyle = '#242424'; ctx.font = `12px ${PIX}`; ctx.fillText('TRAINER CARD', 300, 74);
+        ctx.textAlign = 'right'; ctx.fillText(`ID No. ${t.trainerId}`, 908, 74); ctx.textAlign = 'left';
+        medallion(ctx, 170, 250, 110, TYPE_COLORS.electric);
+        if (avatar) ctx.drawImage(avatar, 70, 150, 200, 200);
+        ctx.fillStyle = '#242424'; ctx.font = `bold 34px ${JP}`; ctx.fillText(t.name || 'トレーナー', 52, 420);
+        ctx.font = `10px ${PIX}`; ctx.fillStyle = '#242424aa'; ctx.fillText(`JOINED ${t.joined}`, 52, 448);
+        /* badges */
+        window.Dex.BADGES.forEach((b, i) => {
+            const cx = 400 + (i % 4) * 88, cy = 150 + Math.floor(i / 4) * 96, on = t.badges.includes(b.id);
+            ctx.beginPath();
+            for (let k = 0; k < 6; k++) { const a = Math.PI / 3 * k - Math.PI / 2; ctx[k ? 'lineTo' : 'moveTo'](cx + 36 * Math.cos(a), cy + 36 * Math.sin(a)); }
+            ctx.closePath(); ctx.fillStyle = on ? b.color : '#cfcabb'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#242424'; ctx.stroke();
+            ctx.fillStyle = on ? '#fff' : '#8a8576'; ctx.font = `24px ${JP}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(on ? b.glyph : '?', cx, cy + 2);
+        });
+        ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+        /* stats */
+        const rows = [['BADGES', `${t.badges.length} / 8`], ['FAVOURITES', t.favs], ['BOX', t.box], ['QUIZ BEST', t.quiz], ['BATTLES', `${t.wins}W ${t.losses}L`], ['SHINIES', t.shinies]];
+        rows.forEach(([k, v], i) => {
+            const x = 400 + (i % 2) * 260, y = 318 + Math.floor(i / 2) * 36;
+            ctx.fillStyle = '#242424'; ctx.font = `10px ${PIX}`; ctx.fillText(k, x, y);
+            ctx.fillStyle = brand; ctx.font = `14px ${PIX}`; ctx.fillText(String(v), x + 130, y);
+        });
+        /* party */
+        ctx.fillStyle = '#242424'; ctx.font = `10px ${PIX}`; ctx.fillText('PARTY', 52, 500);
+        party.forEach((img, i) => { if (img) ctx.drawImage(img, 130 + i * 108, 440, 100, 100); });
+        ctx.textAlign = 'right'; ctx.fillStyle = '#242424aa'; ctx.font = `9px ${PIX}`; ctx.fillText('MIKEY-0000.GITHUB.IO/POKEDEX', 908, 560);
+        return c;
+    }
+
     async function run(task, name) {
         toast('Drawing your card…');
         try { await save(await task(), name); toast('Card saved! 📥'); window.Dex.sound?.play('ok'); }
         catch { toast('Could not draw the card — artwork needs an internet connection.'); }
     }
     window.Dex.saveCard = id => run(() => pokemonCard(id), `pokemon-${pad(id)}-${window.Dex.mon(id).name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`);
+    window.Dex.saveTrainerCard = t => run(() => trainerCard(t), 'my-trainer-card.png');
     window.Dex.saveTeamCard = ids => run(() => teamCard(ids), 'my-pokemon-party.png');
 
     document.addEventListener('click', e => {

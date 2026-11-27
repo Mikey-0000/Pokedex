@@ -32,9 +32,12 @@
         toast(`🏅 BADGE EARNED: ${b.en}! — ${b.desc}`, 4200);
         window.Dex.sound?.force('ok');
         paint();
+        document.dispatchEvent(new CustomEvent('dex:badge'));
         if (earned.size === BADGES.length) setTimeout(() => toast('🏆 ポケモンマスター! You collected all 8 badges!', 5000), 4400);
     }
     window.Dex.award = award;
+    window.Dex.BADGES = BADGES;
+    window.Dex.badgesEarned = () => earned;
 
     const on = (name, fn) => document.addEventListener(name, e => fn(e.detail || {}));
     on('dex:fav', d => { if (d.on) { if (favs.size >= 1) award('boulder'); if (favs.size >= 10) award('cascade'); } });
