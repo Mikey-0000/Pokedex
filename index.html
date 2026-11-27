@@ -31,6 +31,7 @@
         <script defer src="audio.js"></script>
         <script defer src="explore.js"></script>
         <script defer src="profile.js"></script>
+        <script defer src="compare.js"></script>
         <script defer src="types.js"></script>
         <script defer src="team.js"></script>
         <script defer src="potd.js"></script>
@@ -114,6 +115,7 @@
                         <option value="kana">名前 あ → ん</option>
                     </select>
                     <button id="random" class="btn-sm" type="button">野生 WILD ENCOUNTER!</button>
+                    <button id="compare-open" class="btn-sm" type="button">⚔ COMPARE</button>
                 </div>
                 <div id="chips" class="chips" role="group" aria-label="Filter by type"></div>
                 <p id="status" role="status">Loading archive…</p>
@@ -199,6 +201,10 @@
             </p>
         </footer>
         <button id="to-top" class="to-top" type="button" aria-label="Back to top" hidden></button>
+        <dialog id="compare" aria-label="Compare Pokémon">
+            <button id="compare-close" type="button" aria-label="Close comparison">×</button>
+            <div id="compare-body"></div>
+        </dialog>
         <dialog id="profile" aria-label="Pokémon profile">
             <button id="close" aria-label="Close profile">×</button>
             <div id="details"></div>
