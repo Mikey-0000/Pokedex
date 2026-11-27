@@ -35,6 +35,7 @@
         <script defer src="share.js"></script>
         <script defer src="badges.js"></script>
         <script defer src="battle.js"></script>
+        <script defer src="catch.js"></script>
         <script defer src="types.js"></script>
         <script defer src="team.js"></script>
         <script defer src="potd.js"></script>
@@ -74,6 +75,7 @@
             <a href="#team">パーティ<small>PARTY</small></a>
             <a href="#types">相性<small>TYPES</small></a>
             <a href="#battle">バトル<small>BATTLE</small></a>
+            <a href="#catch">ほかく<small>CATCH</small></a>
             <a href="#quiz">クイズ<small>QUIZ</small></a>
             <a href="#badges">バッジ<small>BADGES</small></a>
             <a href="#about">情報<small>ABOUT</small></a>
@@ -194,6 +196,32 @@
                     <div id="b-log" class="b-log" aria-live="polite"></div>
                     <div id="b-moves" class="b-moves"></div>
                 </div>
+            </section>
+            <section id="catch">
+                <div class="heading">
+                    <div>
+                        <h2>ほかく / CATCH</h2>
+                        <small>STOP THE NEEDLE IN THE GREEN ZONE · PRESS SPACE TO THROW</small>
+                    </div>
+                    <b id="box-count">BOX 0 / 151</b>
+                </div>
+                <div class="catch">
+                    <div class="c-stage" id="c-stage">
+                        <img id="c-img" crossorigin="anonymous" width="475" height="475" alt="">
+                        <div id="c-ball" class="c-ball" hidden></div>
+                        <p id="c-msg" role="status">Scroll here to meet a wild Pokémon.</p>
+                    </div>
+                    <div class="c-side">
+                        <p id="c-balls" class="c-balls"></p>
+                        <div class="meter" aria-hidden="true"><i id="zone" class="zone"></i><i id="needle" class="needle"></i></div>
+                        <div class="c-actions">
+                            <button id="c-throw" class="button" type="button">THROW BALL!</button>
+                            <button id="c-skip" class="btn-sm" type="button">FIND ANOTHER</button>
+                        </div>
+                    </div>
+                </div>
+                <h3 class="sub">YOUR BOX / ボックス</h3>
+                <div id="box" class="box"></div>
             </section>
             <section id="quiz">
                 <div class="heading">
