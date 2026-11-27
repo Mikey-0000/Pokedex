@@ -28,6 +28,7 @@
         <script defer src="audio.js"></script>
         <script defer src="explore.js"></script>
         <script defer src="profile.js"></script>
+        <script defer src="quiz.js"></script>
         <script defer src="splash.js"></script>
         <noscript><style>#boot { display: none; }</style></noscript>
     </head>
@@ -58,6 +59,7 @@
             <a href="#home">ホーム<small>HOME</small></a>
             <a href="#pokedex">図鑑<small>POKÉDEX</small></a>
             <a href="#favourites">お気に入り<small>FAVOURITES</small></a>
+            <a href="#quiz">クイズ<small>QUIZ</small></a>
             <a href="#about">情報<small>ABOUT</small></a>
         </nav>
         <main>
@@ -109,6 +111,29 @@
                     <b id="fav-count">0 CAUGHT</b>
                 </div>
                 <div id="saved" class="grid"></div>
+            </section>
+            <section id="quiz">
+                <div class="heading">
+                    <div>
+                        <h2>このポケモンだーれだ？ / WHO'S THAT?</h2>
+                        <small>GUESS FROM THE SILHOUETTE</small>
+                    </div>
+                    <b id="quiz-score">SCORE 0 · STREAK 0 · BEST 0</b>
+                </div>
+                <div class="quiz">
+                    <div class="quiz-screen">
+                        <img id="quiz-img" width="475" height="475" alt="Silhouette of a mystery Pokémon">
+                        <p id="quiz-msg" role="status">WHO'S THAT POKÉMON?</p>
+                    </div>
+                    <div class="quiz-side">
+                        <div id="quiz-options" class="quiz-options"></div>
+                        <div class="quiz-actions">
+                            <button id="quiz-hint" type="button">HINT (−2 PTS)</button>
+                            <button id="quiz-next" type="button" hidden>NEXT →</button>
+                        </div>
+                        <p class="quiz-keys">Press 1–4 to answer · Enter for next round · 3 pts per catch, 1 pt with a hint</p>
+                    </div>
+                </div>
             </section>
             <section id="about">
                 <div class="heading">
