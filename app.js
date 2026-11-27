@@ -168,3 +168,33 @@ $('type').addEventListener('change', e => { state.type = e.target.value; render(
 
 render();
 renderFavs();
+
+/* ---------- day / night theme ---------- */
+(function theme() {
+    const btn = $('theme');
+    const apply = t => {
+        document.documentElement.dataset.theme = t;
+        btn.textContent = t === 'night' ? '☀ DAY' : '☾ NIGHT';
+        btn.setAttribute('aria-pressed', t === 'night');
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'night' ? '#0a0c12' : '#b62930');
+    };
+    apply(document.documentElement.dataset.theme);
+    btn.addEventListener('click', () => {
+        const t = document.documentElement.dataset.theme === 'night' ? 'day' : 'night';
+        try { localStorage.setItem('archive-theme', t); } catch { /* ignore */ }
+        apply(t);
+    });
+})();
+
+/* ---------- highlight the nav link of the section in view ---------- */
+(function navSpy() {
+    const links = [...document.querySelectorAll('nav a')];
+    const byId = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+    const io = new IntersectionObserver(entries => {
+        for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            links.forEach(a => a.classList.toggle('active', a === byId.get(e.target.id)));
+        }
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    byId.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+})();

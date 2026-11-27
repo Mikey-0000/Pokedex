@@ -1,22 +1,47 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="day">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width,initial-scale=1">
         <title>Pokémon Archive | ポケモン図鑑</title>
+        <meta name="description" content="A retro Japanese-inspired Kanto Pokédex: search, filter, collect favourites and explore all 151 original Pokémon.">
+        <meta name="theme-color" content="#b62930">
+        <meta property="og:title" content="ポケモン図鑑 — Pokémon Archive">
+        <meta property="og:description" content="Rediscover the original 151 Pokémon in a retro Pokédex.">
+        <meta property="og:image" content="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png">
+        <script>
+            /* set the theme before first paint to avoid a flash */
+            try {
+                var t = localStorage.getItem('archive-theme');
+                if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day';
+                document.documentElement.dataset.theme = t;
+            } catch (e) {}
+        </script>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap">
         <link rel="stylesheet" href="style.css">
         <script defer src="data.js"></script>
         <script defer src="app.js"></script>
     </head>
     <body>
-        <header>
-            <div>
+        <a class="skip" href="#pokedex">Skip to Pokédex</a>
+        <header class="top">
+            <div class="lens" aria-hidden="true">
+                <span class="lens-big"></span>
+                <span class="leds"><i class="led r"></i><i class="led y"></i><i class="led g"></i></span>
+            </div>
+            <div class="brand">
                 <h1>ポケモン図鑑</h1>
                 <small>POKÉMON ARCHIVE — 1996</small>
             </div>
-            <b>VOL. 01 / KANTO</b>
+            <div class="top-actions">
+                <button id="theme" class="ghost" type="button" aria-pressed="false" title="Toggle day / night mode">☾ NIGHT</button>
+                <b class="vol">VOL. 01 / KANTO</b>
+            </div>
         </header>
-        <nav>
+        <nav aria-label="Sections">
             <a href="#home">ホーム<small>HOME</small></a>
             <a href="#pokedex">図鑑<small>POKÉDEX</small></a>
             <a href="#favourites">お気に入り<small>FAVOURITES</small></a>
@@ -24,14 +49,24 @@
         </nav>
         <main>
             <section id="home" class="hero">
-                <div>
+                <div class="hero-copy">
                     <b class="red">1996 — カントー地方</b>
                     <h2>ポケットモンスター</h2>
                     <h3>GOTTA CATCH<br>'EM ALL.</h3>
                     <p>Rediscover the original 151 Pokémon.</p>
-                    <a class="button" href="#pokedex">図鑑を見る — EXPLORE →</a>
+                    <div class="hero-actions">
+                        <a class="button" href="#pokedex">図鑑を見る — EXPLORE →</a>
+                    </div>
+                    <ul class="hero-stats">
+                        <li><b>151</b> POKÉMON</li>
+                        <li><b>I</b> GENERATION</li>
+                        <li><b>1</b> REGION</li>
+                    </ul>
                 </div>
-                <img src="images/pikachu.png" alt="Vintage Pikachu illustration">
+                <div class="hero-art">
+                    <span class="halo" aria-hidden="true"></span>
+                    <img id="hero-pika" width="475" height="475" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" onerror="this.onerror=null;this.src='images/pikachu.png'" alt="Pikachu">
+                </div>
             </section>
             <section id="pokedex">
                 <div class="heading">
@@ -42,19 +77,18 @@
                     <b>001 — 151</b>
                 </div>
                 <div class="filters">
-                    <input id="search" type="search" placeholder="Search name or number…" aria-label="Search Pokémon">
+                    <input id="search" type="search" placeholder="Search name or number…" aria-label="Search Pokémon" autocomplete="off">
                     <select id="type" aria-label="Filter type"><option value="">ALL TYPES</option></select>
                 </div>
                 <p id="status" role="status">Loading archive…</p>
-                <div id="grid" class="grid">
-                </div>
+                <div id="grid" class="grid"></div>
             </section>
             <section id="favourites">
                 <div class="heading">
                     <h2>お気に入り / FAVOURITES</h2>
+                    <b id="fav-count">0 CAUGHT</b>
                 </div>
-                <div id="saved" class="grid">
-                </div>
+                <div id="saved" class="grid"></div>
             </section>
             <section id="about">
                 <div class="heading">
@@ -66,16 +100,13 @@
         <footer>
             ポケモン図鑑 — KANTO / GENERATION I / 1996
             <p class="developer-credit">
-    Designed & Developed by
-    <a href="https://github.com/Mikey-0000" target="_blank" rel="noopener noreferrer">
-        @Mikey0000
-    </a>
-</p>
+                Designed &amp; Developed by
+                <a href="https://github.com/Mikey-0000" target="_blank" rel="noopener noreferrer">@Mikey0000</a>
+            </p>
         </footer>
-        <dialog id="profile">
+        <dialog id="profile" aria-label="Pokémon profile">
             <button id="close" aria-label="Close profile">×</button>
-            <div id="details">
-            </div>
+            <div id="details"></div>
         </dialog>
     </body>
 </html>
