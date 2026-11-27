@@ -20,19 +20,28 @@
         } catch { box.innerHTML = '<h4>TODAY\'S TOP TRAINERS</h4><p>Leaderboard offline.</p>'; }
     }
 
-    document.addEventListener('dex:daily', async e => {
+    async function post(day, marks, name) {
+        const r = await fetch(`${api}/scores`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ day, name, marks, client }) });
+        if (!r.ok) throw new Error('rejected');
+    }
+
+    function form(day, marks) {
+        box.hidden = false;
+        const saved = (store.get('archive-trainer', null) || {}).name || '';
+        box.innerHTML = `<h4>POST YOUR SCORE</h4><form id="lb-form" class="lb-form"><input id="lb-name" maxlength="14" minlength="2" required placeholder="Trainer name" value="${esc(saved)}" aria-label="Trainer name"><button type="submit" class="btn-sm">POST</button><button type="button" class="btn-sm" id="lb-skip">SKIP</button></form><p id="lb-msg" role="status"></p>`;
+        $('lb-skip').onclick = () => show(day);
+        $('lb-form').onsubmit = async e => {
+            e.preventDefault();
+            const msg = $('lb-msg'); msg.textContent = 'Posting…';
+            try { await post(day, marks, $('lb-name').value.trim()); store.set('archive-lb-sent', { day }); toast('Score posted!'); show(day); }
+            catch { msg.textContent = 'Could not post — use 2–14 letters or numbers, and check your connection.'; }
+        };
+    }
+
+    document.addEventListener('dex:daily', e => {
         const { day, marks } = e.detail;
         const m = marks.map(x => (x ? '1' : '0')).join('');
         const sent = store.get('archive-lb-sent', null);
-        if (!sent || sent.day !== day) {
-            const name = (prompt('Post your score to today\'s leaderboard? Enter a name (2–14 letters), or Cancel to skip.', store.get('archive-trainer', {}).name || '') || '').trim();
-            if (name) {
-                try {
-                    const r = await fetch(`${api}/scores`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ day, name, marks: m, client }) });
-                    if (r.ok) { store.set('archive-lb-sent', { day }); toast('Score posted!'); } else toast('Name not accepted — try letters and numbers only.');
-                } catch { toast('Could not reach the leaderboard.'); }
-            }
-        }
-        show(day);
+        if (sent && sent.day === day) show(day); else form(day, m);
     });
 })();

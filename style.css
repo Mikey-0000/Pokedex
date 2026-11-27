@@ -1000,3 +1000,5 @@ kbd { font-family: var(--font-pixel); font-size: 9px; background: var(--ink); co
 .quiz-board h4 { font-family: var(--font-pixel); font-size: 10px; margin-bottom: 8px; color: var(--red); }
 .quiz-board ol { margin: 0; padding-left: 22px; } .quiz-board li { display: flex; gap: 10px; align-items: baseline; padding: 2px 0; }
 .quiz-board li span { flex: 1; } .quiz-board small { font-size: 10px; letter-spacing: 1px; }
+.lb-form { display: flex; gap: 8px; flex-wrap: wrap; } .lb-form input { flex: 1; min-width: 140px; padding: 8px; font: inherit; border: 3px solid var(--ink); background: #fff; color: #242424; }
+#lb-msg { margin-top: 6px; font-size: 13px; }
