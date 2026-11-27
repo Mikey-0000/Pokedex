@@ -31,6 +31,7 @@
         <script defer src="audio.js"></script>
         <script defer src="splash.js"></script>
         <script defer src="explore.js"></script>
+        <script defer src="generations.js"></script>
         <script defer src="profile.js"></script>
         <script defer src="types.js"></script>
         <script defer src="team.js"></script>
@@ -60,12 +61,12 @@
             </div>
             <div class="brand">
                 <h1>ポケモン図鑑</h1>
-                <small>POKÉMON ARCHIVE — 1996</small>
+                <small id="brand-sub">POKÉMON ARCHIVE — 1996</small>
             </div>
             <div class="top-actions">
                 <button id="sound" class="ghost" type="button" aria-pressed="false" title="Toggle retro sound effects">♪ SOUND: OFF</button>
                 <button id="theme" class="ghost" type="button" aria-pressed="false" title="Toggle day / night mode">☾ NIGHT</button>
-                <b class="vol">VOL. 01 / KANTO</b>
+                <b class="vol" id="vol">VOL. 01 / KANTO</b>
             </div>
         </header>
         <nav aria-label="Sections">
@@ -108,16 +109,18 @@
             <section id="pokedex">
                 <div class="heading">
                     <div>
-                        <h2>全国ポケモン図鑑</h2>
-                        <small>KANTO POKÉDEX</small>
+                        <h2 id="dex-title">全国ポケモン図鑑</h2>
+                        <small id="dex-sub">KANTO POKÉDEX</small>
                     </div>
-                    <b>001 — 151</b>
+                    <b id="dex-range">001 — 151</b>
                 </div>
+                <div id="gens" class="gens" role="group" aria-label="Choose a region"></div>
+                <p id="gen-note" class="gen-note" role="status"></p>
                 <div class="filters">
                     <input id="search" type="search" placeholder="Search name or number…" aria-label="Search Pokémon" autocomplete="off">
                     <select id="sort" aria-label="Sort Pokémon">
-                        <option value="num">No. 001 → 151</option>
-                        <option value="numDesc">No. 151 → 001</option>
+                        <option value="num">No. low → high</option>
+                        <option value="numDesc">No. high → low</option>
                         <option value="name">Name A → Z</option>
                         <option value="kana">名前 あ → ん</option>
                     </select>

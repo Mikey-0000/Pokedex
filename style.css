@@ -8,8 +8,8 @@
     --paper: #fbf8ec;
     --ink: #242424;
     --brand: #b62930;          /* constant red used for fills */
-    --red: #b62930;            /* red used for text on the page background */
-    --red-bright: #e3350d;
+    --red: var(--brand);       /* accent used for text on the page background */
+    --red-bright: color-mix(in srgb, var(--brand) 80%, #ff4000);
     --blue: #3b9bf0;
     --yellow: #ffdb63;
     --nav: #1d2030;
@@ -23,7 +23,7 @@
     --cream: #12141d;
     --paper: #1b1f2d;
     --ink: #f1ead4;
-    --red: #ff6b70;
+    --red: color-mix(in srgb, var(--brand) 50%, #fff);
     --nav: #0a0c12;
     color-scheme: dark;
 }
@@ -98,7 +98,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     align-items: center;
     gap: 20px;
     padding: 18px 5%;
-    background: linear-gradient(180deg, #d2323a, var(--brand) 55%, #8f1d23);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--brand) 82%, #fff), var(--brand) 55%, color-mix(in srgb, var(--brand) 72%, #000));
     color: var(--on-brand);
     border-bottom: 4px solid #1a1a1a;
 }
@@ -832,3 +832,21 @@ nav a { flex: none; font-size: 14px; padding: 6px 10px; }
 .quiz-done { text-align: center; font-family: var(--font-pixel); font-size: 12px; line-height: 2.2; padding: 24px 10px; border: 3px solid var(--ink); background: var(--paper); }
 .quiz-done span { font-size: 18px; letter-spacing: 3px; }
 .quiz-done small { font-family: var(--font-body); letter-spacing: 0; font-size: 13px; opacity: .8; }
+
+/* ---------- regions: each generation re-colours the Pokédex ---------- */
+[data-gen="2"] { --brand: #9a6b00; }
+[data-gen="3"] { --brand: #1f8a5b; }
+[data-gen="4"] { --brand: #3b5bb5; }
+[data-gen="5"] { --brand: #4a4a58; }
+[data-gen="6"] { --brand: #3a78c9; }
+[data-gen="7"] { --brand: #cf6a14; }
+[data-gen="8"] { --brand: #b0338a; }
+[data-gen="9"] { --brand: #7a3fc0; }
+.gens { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 18px; }
+.gen { display: grid; gap: 2px; justify-items: center; background: var(--paper); color: var(--ink); border: 3px solid var(--ink); padding: 8px 10px; box-shadow: 3px 3px 0 var(--ink); font-size: 11px; transition: transform .12s, box-shadow .12s; }
+.gen b { font-family: var(--font-pixel); font-size: 11px; color: var(--red); }
+.gen span { font-family: var(--font-pixel); font-size: 7px; }
+.gen:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+.gen[aria-pressed="true"] { background: var(--brand); color: #fff; transform: translate(2px, 2px); box-shadow: none; }
+.gen[aria-pressed="true"] b { color: #fff; }
+.gen-note { min-height: 1.4em; font-size: 13px; opacity: .8; }
