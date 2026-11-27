@@ -857,3 +857,16 @@ nav a { flex: none; font-size: 14px; padding: 6px 10px; }
 .subnav a { flex: none; color: var(--on-brand); text-decoration: none; font-family: var(--font-pixel); font-size: 9px; padding: 8px 10px; border: 2px solid transparent; opacity: .8; }
 .subnav a:hover { opacity: 1; color: var(--yellow); }
 .subnav a.active { opacity: 1; border-color: var(--yellow); background: #0004; }
+
+/* ---------- items & berries ---------- */
+.it-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+.it-btn { display: grid; justify-items: center; gap: 4px; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); padding: 8px 6px; font-size: 12px; text-align: center; transition: transform .1s; }
+.it-btn:hover { transform: translateY(-2px); background: var(--yellow); color: #242424; }
+.it-btn img { width: 48px; height: 48px; object-fit: contain; image-rendering: pixelated; }
+.it-btn img.missing, .it-detail img.missing { visibility: hidden; }
+.it-more { margin-top: 14px; text-align: center; }
+.it-detail { display: flex; gap: 18px; align-items: flex-start; border: 3px solid var(--ink); background: var(--paper); box-shadow: 5px 5px 0 var(--ink); padding: 16px 18px; margin-bottom: 16px; scroll-margin-top: 140px; }
+.it-detail[hidden] { display: none; }
+.it-detail img { image-rendering: pixelated; width: 96px; height: 96px; flex: none; }
+.it-detail h3 { font-size: 20px; margin-bottom: 6px; color: var(--red); }
+.it-detail p { line-height: 1.5; margin-bottom: 8px; }
