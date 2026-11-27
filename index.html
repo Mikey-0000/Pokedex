@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Pokémon Archive | ポケモン図鑑</title>
+        <link rel="stylesheet" href="style.css">
+        <script defer src="script.js"></script>
+    </head>
+    <body>
+        <header>
+            <div>
+                <h1>ポケモン図鑑</h1>
+                <small>POKÉMON ARCHIVE — 1996</small>
+            </div>
+            <b>VOL. 01 / KANTO</b>
+        </header>
+        <nav>
+            <a href="#home">ホーム<small>HOME</small></a>
+            <a href="#pokedex">図鑑<small>POKÉDEX</small></a>
+            <a href="#favourites">お気に入り<small>FAVOURITES</small></a>
+            <a href="#about">情報<small>ABOUT</small></a>
+        </nav>
+        <main>
+            <section id="home" class="hero">
+                <div>
+                    <b class="red">1996 — カントー地方</b>
+                    <h2>ポケットモンスター</h2>
+                    <h3>GOTTA CATCH<br>'EM ALL.</h3>
+                    <p>Rediscover the original 151 Pokémon.</p>
+                    <a class="button" href="#pokedex">図鑑を見る — EXPLORE →</a>
+                </div>
+                <img src="images/pikachu.png" alt="Vintage Pikachu illustration">
+            </section>
+            <section id="pokedex">
+                <div class="heading">
+                    <div>
+                        <h2>全国ポケモン図鑑</h2>
+                        <small>KANTO POKÉDEX</small>
+                    </div>
+                    <b>001 — 151</b>
+                </div>
+                <div class="filters">
+                    <input id="search" type="search" placeholder="Search name or number…" aria-label="Search Pokémon">
+                    <select id="type" aria-label="Filter type"><option value="">ALL TYPES</option></select>
+                </div>
+                <p id="status" role="status">Loading archive…</p>
+                <div id="grid" class="grid">
+                </div>
+            </section>
+            <section id="favourites">
+                <div class="heading">
+                    <h2>お気に入り / FAVOURITES</h2>
+                </div>
+                <div id="saved" class="grid">
+                </div>
+            </section>
+            <section id="about">
+                <div class="heading">
+                    <h2>このサイトについて / ABOUT</h2>
+                </div>
+                <p>A retro Japanese-inspired archive celebrating the original Kanto Pokémon. Unofficial fan project. Pokémon belongs to its respective rights holders. Data and modern artwork provided by PokéAPI.</p>
+            </section>
+        </main>
+        <footer>
+            ポケモン図鑑 — KANTO / GENERATION I / 1996
+            <p class="developer-credit">
+    Designed & Developed by
+    <a href="https://github.com/Mikey-0000" target="_blank" rel="noopener noreferrer">
+        @Mikey0000
+    </a>
+</p>
+        </footer>
+        <dialog id="profile">
+            <button id="close" aria-label="Close profile">×</button>
+            <div id="details">
+            </div>
+        </dialog>
+    </body>
+</html>
