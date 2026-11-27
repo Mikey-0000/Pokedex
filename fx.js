@@ -36,6 +36,7 @@
                 setTimeout(() => bolt.remove(), 650);
             }
         }
+        document.dispatchEvent(new CustomEvent('dex:zap', { detail: { zaps } }));
         const lines = ['PIKA PIKA!', 'PIKACHUUU!', 'PI-KA-CHU!', 'CHAAAA!'];
         const milestone = zaps % 10 === 0 ? `  ★ ${zaps} ZAPS — FULLY CHARGED!` : '';
         toast(`⚡ ${lines[zaps % lines.length]}  THUNDERBOLT × ${zaps}${milestone}`);
@@ -91,7 +92,7 @@
     document.addEventListener('keydown', e => {
         const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
         progress = key === code[progress] ? progress + 1 : (key === code[0] ? 1 : 0);
-        if (progress === code.length) { progress = 0; rain(); }
+        if (progress === code.length) { progress = 0; rain(); document.dispatchEvent(new CustomEvent('dex:code')); }
     });
 
     function rain() {

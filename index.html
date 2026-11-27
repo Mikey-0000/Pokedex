@@ -33,6 +33,7 @@
         <script defer src="profile.js"></script>
         <script defer src="compare.js"></script>
         <script defer src="share.js"></script>
+        <script defer src="badges.js"></script>
         <script defer src="types.js"></script>
         <script defer src="team.js"></script>
         <script defer src="potd.js"></script>
@@ -72,6 +73,7 @@
             <a href="#team">パーティ<small>PARTY</small></a>
             <a href="#types">相性<small>TYPES</small></a>
             <a href="#quiz">クイズ<small>QUIZ</small></a>
+            <a href="#badges">バッジ<small>BADGES</small></a>
             <a href="#about">情報<small>ABOUT</small></a>
         </nav>
         <main>
@@ -187,6 +189,17 @@
                         <p class="quiz-keys">Press 1–4 to answer · Enter for next round · 3 pts per catch, 1 pt with a hint</p>
                     </div>
                 </div>
+            </section>
+            <section id="badges">
+                <div class="heading">
+                    <div>
+                        <h2>ジムバッジ / GYM BADGES</h2>
+                        <small>EIGHT CHALLENGES · TRY EVERYTHING</small>
+                    </div>
+                    <b id="badge-count">0 / 8</b>
+                </div>
+                <ul id="badge-grid" class="badges"></ul>
+                <p id="badge-champ" class="champ" hidden>🏆 ポケモンマスター — POKÉMON MASTER! 🏆</p>
             </section>
             <section id="about">
                 <div class="heading">

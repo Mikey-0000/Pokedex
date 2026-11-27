@@ -712,3 +712,26 @@ dialog::backdrop { background: #000a; backdrop-filter: blur(3px); }
 .cmp-row.total { border-top: 2px dashed var(--ink); padding-top: 8px; font-family: var(--font-pixel); font-size: 12px; }
 .cmp-verdict { margin-top: 14px; text-align: center; font-size: 14px; }
 @media (max-width: 650px) { .cmp-head { grid-template-columns: 1fr 1fr; } .cmp-vs { display: none; } }
+
+/* ---------- gym badges ---------- */
+.badges { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; }
+.badge { border: 3px solid var(--ink); background: var(--paper); padding: 16px 10px; text-align: center; display: grid; gap: 6px; justify-items: center; filter: grayscale(1); opacity: .7; }
+.badge.earned { filter: none; opacity: 1; box-shadow: 5px 5px 0 var(--ink); }
+.badge-medal {
+    width: 64px; height: 64px; display: grid; place-items: center; font-size: 28px; color: #fff;
+    background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--b) 40%, #fff), var(--b) 70%);
+    border: 4px solid var(--ink); clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+    text-shadow: 1px 1px 0 #0006;
+}
+.badge.earned .badge-medal { animation: float 4s ease-in-out infinite; }
+.badge b { font-family: var(--font-pixel); font-size: 10px; }
+.badge-jp { font-size: 12px; opacity: .8; }
+.badge small { margin: 0; letter-spacing: 0; font-size: 12px; opacity: .75; }
+.champ { margin-top: 22px; text-align: center; padding: 16px; border: 3px solid #c9a227; background: color-mix(in srgb, #ffd34e 30%, var(--paper)); font-family: var(--font-pixel); font-size: 12px; animation: glint 2.8s ease-in-out infinite; }
+.champ[hidden] { display: none; }
+
+/* many nav links: scroll sideways instead of cramming */
+nav { overflow-x: auto; justify-content: safe center; scrollbar-width: thin; }
+nav a { flex: none; font-size: 14px; padding: 6px 10px; }
+@media (min-width: 1100px) { nav { justify-content: space-around; } }
+@media (max-width: 650px) { nav { flex-wrap: nowrap; justify-content: flex-start; } }
