@@ -163,9 +163,6 @@ $('search').addEventListener('input', e => {
     searchTimer = setTimeout(() => { state.q = e.target.value; render(); }, 90);
 });
 
-for (const t of [...new Set(DATA.flatMap(p => p.types))].sort()) $('type').add(new Option(t.toUpperCase(), t));
-$('type').addEventListener('change', e => { state.type = e.target.value; render(); });
-
 render();
 renderFavs();
 

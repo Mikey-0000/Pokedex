@@ -26,6 +26,7 @@
         <script defer src="data.js"></script>
         <script defer src="app.js"></script>
         <script defer src="audio.js"></script>
+        <script defer src="explore.js"></script>
         <script defer src="splash.js"></script>
         <noscript><style>#boot { display: none; }</style></noscript>
     </head>
@@ -89,8 +90,15 @@
                 </div>
                 <div class="filters">
                     <input id="search" type="search" placeholder="Search name or number…" aria-label="Search Pokémon" autocomplete="off">
-                    <select id="type" aria-label="Filter type"><option value="">ALL TYPES</option></select>
+                    <select id="sort" aria-label="Sort Pokémon">
+                        <option value="num">No. 001 → 151</option>
+                        <option value="numDesc">No. 151 → 001</option>
+                        <option value="name">Name A → Z</option>
+                        <option value="kana">名前 あ → ん</option>
+                    </select>
+                    <button id="random" class="btn-sm" type="button">野生 WILD ENCOUNTER!</button>
                 </div>
+                <div id="chips" class="chips" role="group" aria-label="Filter by type"></div>
                 <p id="status" role="status">Loading archive…</p>
                 <div id="grid" class="grid"></div>
             </section>

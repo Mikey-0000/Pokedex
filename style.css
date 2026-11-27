@@ -391,3 +391,41 @@ progress { width: 100%; accent-color: var(--brand); }
     80% { transform: rotate(8deg); }
 }
 @keyframes pulse { 50% { background: #ff6b6b; } }
+
+/* ---------- sort, random & type chips ---------- */
+.btn-sm {
+    font-family: var(--font-pixel); font-size: 10px;
+    border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+    transition: transform .12s, box-shadow .12s;
+}
+.btn-sm:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+.btn-sm:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.chip {
+    background: var(--c, var(--paper)); color: #fff; text-shadow: 1px 1px 0 #0006;
+    border: 2px solid var(--ink); padding: 8px 9px;
+    font-family: var(--font-pixel); font-size: 9px;
+    opacity: .72; box-shadow: 2px 2px 0 var(--ink);
+    transition: opacity .12s, transform .12s, box-shadow .12s;
+}
+.chip[data-type=""] { --c: var(--paper); color: var(--ink); text-shadow: none; }
+.chip.t-electric, .chip.t-ice, .chip.t-ground, .chip.t-steel, .chip.t-bug, .chip.t-fairy { color: #1a1a1a; text-shadow: none; }
+.chip:hover { opacity: 1; transform: translateY(-2px); }
+.chip.on { opacity: 1; transform: translate(2px, 2px); box-shadow: none; outline: 3px solid var(--yellow); outline-offset: 1px; }
+
+/* ---------- holographic cards ---------- */
+.card::before {
+    content: ''; position: absolute; inset: -3px; z-index: 3; pointer-events: none;
+    opacity: 0; transition: opacity .25s; mix-blend-mode: color-dodge;
+    background:
+        radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .6), transparent 42%),
+        conic-gradient(from var(--ang, 0deg) at var(--mx, 50%) var(--my, 50%), #ff7ad9, #7ad7ff, #7affb1, #fff27a, #ff7ad9);
+    background-blend-mode: soft-light;
+}
+.card.tilting { transition: transform .06s linear, box-shadow .15s; --lift: -4px; box-shadow: 6px 6px 0 var(--ink), 0 0 26px color-mix(in srgb, var(--tc) 60%, transparent); }
+.card.tilting::before { opacity: .32; }
+
+.card[data-rarity="legendary"] { border-color: #c9a227; animation: glint 2.8s ease-in-out infinite; }
+.card[data-rarity="legendary"] .no::after { content: " ✦ LEGENDARY"; color: #c9a227; }
+@keyframes glint { 50% { box-shadow: 0 0 0 2px #ffe27a, 0 0 20px 2px #ffd34e; } }
