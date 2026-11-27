@@ -231,6 +231,11 @@
                     </div>
                     <b id="quiz-score">SCORE 0 · STREAK 0 · BEST 0</b>
                 </div>
+                <div class="quiz-modes" role="group" aria-label="Quiz mode">
+                    <button type="button" data-mode="silhouette" aria-pressed="true">SILHOUETTE</button>
+                    <button type="button" data-mode="cry" aria-pressed="false">NAME THAT CRY</button>
+                    <button type="button" data-mode="daily" aria-pressed="false">DAILY 5</button>
+                </div>
                 <div class="quiz">
                     <div class="quiz-screen">
                         <img id="quiz-img" width="475" height="475" alt="Silhouette of a mystery Pokémon">
@@ -241,6 +246,8 @@
                         <div class="quiz-actions">
                             <button id="quiz-hint" type="button">HINT (−2 PTS)</button>
                             <button id="quiz-next" type="button" hidden>NEXT →</button>
+                            <button id="quiz-cry" type="button" hidden>♪ PLAY CRY AGAIN</button>
+                            <button id="quiz-share" type="button" hidden>COPY RESULT</button>
                         </div>
                         <p class="quiz-keys">Press 1–4 to answer · Enter for next round · 3 pts per catch, 1 pt with a hint</p>
                     </div>
