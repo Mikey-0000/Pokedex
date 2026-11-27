@@ -34,6 +34,7 @@
         <script defer src="compare.js"></script>
         <script defer src="share.js"></script>
         <script defer src="badges.js"></script>
+        <script defer src="battle.js"></script>
         <script defer src="types.js"></script>
         <script defer src="team.js"></script>
         <script defer src="potd.js"></script>
@@ -72,6 +73,7 @@
             <a href="#favourites">お気に入り<small>FAVOURITES</small></a>
             <a href="#team">パーティ<small>PARTY</small></a>
             <a href="#types">相性<small>TYPES</small></a>
+            <a href="#battle">バトル<small>BATTLE</small></a>
             <a href="#quiz">クイズ<small>QUIZ</small></a>
             <a href="#badges">バッジ<small>BADGES</small></a>
             <a href="#about">情報<small>ABOUT</small></a>
@@ -166,6 +168,32 @@
                     <summary>FULL 18 × 18 MATRIX</summary>
                     <div id="tc-matrix"></div>
                 </details>
+            </section>
+            <section id="battle">
+                <div class="heading">
+                    <div>
+                        <h2>バトル / BATTLE</h2>
+                        <small>LEVEL 50 · REAL BASE STATS · REAL TYPE MATCHUPS</small>
+                    </div>
+                    <b id="battle-record">W 0 · L 0</b>
+                </div>
+                <div id="battle-setup" class="b-setup">
+                    <label>YOUR POKÉMON <select id="b-me"></select></label>
+                    <label>OPPONENT <select id="b-foe"></select></label>
+                    <button id="b-start" class="btn-sm" type="button">戦う — FIGHT!</button>
+                </div>
+                <div id="arena" class="arena" hidden>
+                    <div class="b-mon foe" id="foe-box">
+                        <div class="b-info"><b id="foe-name"></b><span>Lv50</span><div class="hp"><i id="foe-hp"></i></div><small id="foe-hptxt"></small><div class="tags" id="foe-type"></div></div>
+                        <img id="foe-img" crossorigin="anonymous" width="475" height="475" alt="">
+                    </div>
+                    <div class="b-mon me" id="me-box">
+                        <img id="me-img" crossorigin="anonymous" width="475" height="475" alt="">
+                        <div class="b-info"><b id="me-name"></b><span>Lv50</span><div class="hp"><i id="me-hp"></i></div><small id="me-hptxt"></small><div class="tags" id="me-type"></div></div>
+                    </div>
+                    <div id="b-log" class="b-log" aria-live="polite"></div>
+                    <div id="b-moves" class="b-moves"></div>
+                </div>
             </section>
             <section id="quiz">
                 <div class="heading">
