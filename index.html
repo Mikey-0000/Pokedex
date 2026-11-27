@@ -42,6 +42,7 @@
         <script defer src="battle.js"></script>
         <script defer src="catch.js"></script>
         <script defer src="items.js"></script>
+        <script defer src="moves.js"></script>
         <script defer src="quiz.js"></script>
         <script defer src="fx.js"></script>
         <noscript><style>#boot { display: none; }</style></noscript>
@@ -255,6 +256,28 @@
                     <div id="tc-matrix"></div>
                 </details>
             </section>
+            <section id="moves" data-group="tools" data-label="わざ · MOVES">                <div class="heading">
+                    <div>
+                        <h2>わざ / MOVES</h2>
+                        <small>SEARCH EVERY MOVE · SEE WHO LEARNS IT</small>
+                    </div>
+                    <b id="mv-count"></b>
+                </div>
+                <div class="filters">
+                    <input id="mv-search" type="search" placeholder="Search moves…" aria-label="Search moves" autocomplete="off">
+                    <select id="mv-class" aria-label="Damage class">
+                        <option value="">ALL CLASSES</option>
+                        <option value="physical">PHYSICAL</option>
+                        <option value="special">SPECIAL</option>
+                        <option value="status">STATUS</option>
+                    </select>
+                </div>
+                <div id="mv-types" class="chips" role="group" aria-label="Filter moves by type"></div>
+                <div id="mv-detail" class="mv-detail" hidden></div>
+                <p id="mv-status" role="status">Scroll here to open the move list…</p>
+                <div id="mv-list" class="mv-list"></div>
+                <p class="it-more"><button id="mv-more" class="btn-sm" type="button" hidden>SHOW MORE</button></p>
+</section>
             <section id="items" data-group="tools" data-label="どうぐ · ITEMS">                <div class="heading">
                     <div>
                         <h2>どうぐ / ITEMS &amp; BERRIES</h2>
