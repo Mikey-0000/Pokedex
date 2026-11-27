@@ -1,0 +1,11 @@
+name = "pokedex-leaderboard"
+main = "index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://mikey-0000.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pokedex-leaderboard"
+database_id = "b9b1728b-3279-4b2d-acea-e42d8ee96537"

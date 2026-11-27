@@ -62,6 +62,7 @@
         const share = $('quiz-share');
         share.hidden = false;
         share.onclick = async () => { try { await navigator.clipboard.writeText(text); toast('Result copied — paste it anywhere!'); } catch { toast(text, 6000); } };
+        document.dispatchEvent(new CustomEvent('dex:daily', { detail: { day: dayKey(), marks: daily.marks } }));
         paint();
     }
 
