@@ -11,7 +11,7 @@ export default {
         const h = cors(allowed.includes('*') ? '*' : allowed.includes(origin) ? origin : allowed[0]);
         if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
         const url = new URL(req.url);
-        if (url.pathname !== '/scores') return json({ error: 'not found' }, 404, h);
+        if (url.pathname !== '/scores') return json({ ok: true, service: 'pokedex-leaderboard', try: '/scores?day=YYYY-M-D' }, 200, h);
 
         if (req.method === 'GET') {
             const day = url.searchParams.get('day') || '';

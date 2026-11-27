@@ -63,6 +63,10 @@ sw.js                 service worker (offline)
 .github/workflows/    CI + GitHub Pages deployment
 ```
 
+## Hosting
+
+The site is served from GitHub Pages and from Cloudflare Pages (https://pokedex-f39.pages.dev, auto-deployed from `main`). Both origins are allowed by the leaderboard Worker.
+
 ## Run locally
 
 Open `index.html` in a browser, or serve the folder:
