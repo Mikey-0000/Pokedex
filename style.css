@@ -354,3 +354,40 @@ progress { width: 100%; accent-color: var(--brand); }
         scroll-behavior: auto !important;
     }
 }
+
+/* ---------- boot splash ---------- */
+.no-boot #boot { display: none; }
+#boot { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; overflow: hidden; cursor: pointer; }
+.boot-half { position: absolute; left: 0; right: 0; height: 50%; transition: transform .85s cubic-bezier(.75, 0, .2, 1); }
+.boot-half.top { top: 0; background: linear-gradient(#d2323a, #a8232a); border-bottom: 10px solid #1a1a1a; }
+.boot-half.bottom { bottom: 0; background: #f4f4f4; border-top: 10px solid #1a1a1a; }
+#boot.open .top { transform: translateY(-101%); }
+#boot.open .bottom { transform: translateY(101%); }
+.boot-ball {
+    position: relative; z-index: 2; width: 120px; height: 120px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff, #e8e8e8);
+    border: 10px solid #1a1a1a;
+    box-shadow: 0 0 0 6px #f4f4f4, 0 0 40px 6px #fff8;
+    animation: wobble 1s ease-in-out infinite;
+    transition: transform .6s, opacity .6s;
+}
+.boot-ball::after {
+    content: ''; position: absolute; left: 50%; top: 50%; width: 34px; height: 34px;
+    border-radius: 50%; background: #fff; border: 8px solid #1a1a1a;
+    transform: translate(-50%, -50%); animation: pulse 1s steps(2) infinite;
+}
+#boot.open .boot-ball { transform: scale(7); opacity: 0; animation: none; }
+.boot-text {
+    position: absolute; bottom: 12%; z-index: 2; text-align: center;
+    font-family: var(--font-pixel); font-size: 14px; color: #242424; line-height: 1.8;
+}
+.boot-text small { font-size: 9px; animation: blink 1s steps(1) infinite; }
+#boot.open .boot-text { opacity: 0; transition: opacity .2s; }
+@keyframes wobble {
+    0%, 100% { transform: rotate(0); }
+    20% { transform: rotate(-22deg) translateX(-6px); }
+    40% { transform: rotate(18deg) translateX(6px); }
+    60% { transform: rotate(-12deg); }
+    80% { transform: rotate(8deg); }
+}
+@keyframes pulse { 50% { background: #ff6b6b; } }

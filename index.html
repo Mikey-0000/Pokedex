@@ -15,6 +15,7 @@
                 var t = localStorage.getItem('archive-theme');
                 if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day';
                 document.documentElement.dataset.theme = t;
+                if (sessionStorage.getItem('boot')) document.documentElement.classList.add('no-boot');
             } catch (e) {}
         </script>
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,8 +26,16 @@
         <script defer src="data.js"></script>
         <script defer src="app.js"></script>
         <script defer src="audio.js"></script>
+        <script defer src="splash.js"></script>
+        <noscript><style>#boot { display: none; }</style></noscript>
     </head>
     <body>
+        <div id="boot" aria-hidden="true">
+            <div class="boot-half top"></div>
+            <div class="boot-half bottom"></div>
+            <div class="boot-ball"></div>
+            <p class="boot-text">ポケモン図鑑<small>LOADING ARCHIVE…</small></p>
+        </div>
         <a class="skip" href="#pokedex">Skip to Pokédex</a>
         <header class="top">
             <div class="lens" aria-hidden="true">
