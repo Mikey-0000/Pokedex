@@ -431,13 +431,13 @@ dialog::backdrop { background: #000a; backdrop-filter: blur(3px); }
 @keyframes pop { from { transform: scale(.88); opacity: 0; } }
 
 #close {
-    position: sticky; top: 10px; float: right; margin: 10px 10px 0 0; z-index: 5;
+    position: sticky; top: 10px; display: block; margin: 10px 10px -48px auto; z-index: 5;
     width: 38px; height: 38px; padding: 0; font-size: 24px; line-height: 1;
     background: var(--paper); color: var(--ink); border: 3px solid var(--ink);
 }
 #close:hover { background: var(--yellow); color: #242424; }
 
-.pf { position: relative; padding: 0 clamp(16px, 4vw, 28px) 28px; margin-top: -48px; }
+.pf { position: relative; padding: 0 clamp(16px, 4vw, 28px) 28px; }
 .pf::before {
     content: ''; position: absolute; left: 0; right: 0; top: -0px; height: 190px; z-index: 0;
     background:
@@ -447,7 +447,7 @@ dialog::backdrop { background: #000a; backdrop-filter: blur(3px); }
 }
 .pf > * { position: relative; z-index: 1; }
 
-.pf-top { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; }
+.pf-top { display: flex; align-items: center; gap: 12px; padding-top: 14px; }
 .pf-no { font-family: var(--font-pixel); font-size: 11px; color: #fff; text-shadow: 2px 2px 0 #0007; }
 .pf-nav { width: 38px; height: 38px; padding: 0; background: var(--paper); color: var(--ink); border: 3px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); }
 .pf-nav:hover { background: var(--yellow); color: #242424; }
