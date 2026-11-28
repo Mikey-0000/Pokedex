@@ -1158,3 +1158,32 @@ kbd { font-family: var(--font-pixel); font-size: 9px; background: var(--ink); co
 @media (max-width: 800px) { .hero-art { width: min(88%, 360px); } }
 .hero-art { width: min(38%, 360px); } .dd-screen { aspect-ratio: 1 / .92; }
 @media (max-width: 800px) { .hero-art { width: min(86%, 340px); } }
+
+/* ---------- profile polish: type backgrounds, holo portrait, radar ---------- */
+.pf { background: linear-gradient(to bottom, transparent 190px, color-mix(in srgb, var(--tc) 9%, transparent) 190px 60%, color-mix(in srgb, var(--tc2) 7%, transparent)); }
+.pf::before { background:
+    radial-gradient(circle at 18% 30%, #ffffff55 0 3px, transparent 4px), radial-gradient(circle at 82% 55%, #ffffff44 0 4px, transparent 5px), radial-gradient(circle at 60% 18%, #ffffff44 0 2px, transparent 3px),
+    linear-gradient(115deg, transparent 40%, #ffffff33 50%, transparent 60%) 0 0 / 260% 100%,
+    repeating-linear-gradient(135deg, #fff2 0 12px, transparent 12px 24px), linear-gradient(120deg, var(--tc), var(--tc2)); animation: pfShine 6s ease-in-out infinite; }
+@keyframes pfShine { 0% { background-position: 0 0, 0 0, 0 0, 130% 0, 0 0, 0 0; } 60%, 100% { background-position: 0 0, 0 0, 0 0, -60% 0, 0 0, 0 0; } }
+.pf-stage { --rx: 0deg; --ry: 0deg; transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .25s ease-out; transform-style: preserve-3d; }
+.pf-stage.tilt { transition: transform .06s linear; }
+.pf-stage::before { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; mix-blend-mode: color-dodge; opacity: .35;
+    background: conic-gradient(from calc(var(--mx, 50%) * 3.6) at var(--mx, 50%) var(--my, 50%), #ff5ea8, #ffd84a, #5fe08a, #4ac8ff, #a77bff, #ff5ea8);
+    animation: holoIdle 7s ease-in-out infinite; }
+.pf-stage.tilt::before { opacity: .55; animation: none; }
+.pf-stage img { position: relative; z-index: 1; }
+@keyframes holoIdle { 50% { opacity: .5; filter: hue-rotate(60deg); } }
+.radar { display: block; width: min(300px, 100%); margin: 6px auto 0; overflow: visible; }
+.radar[hidden], .pf-bars[hidden] { display: none; }
+.rd-ring { fill: none; stroke: color-mix(in srgb, var(--ink) 25%, transparent); stroke-width: 1; } .rd-ring:last-child { stroke: var(--ink); stroke-width: 2; }
+.rd-spoke { stroke: color-mix(in srgb, var(--ink) 22%, transparent); stroke-width: 1; }
+.rd-shape { transform-origin: 130px 130px; transform: scale(.05); opacity: 0; transition: transform .9s cubic-bezier(.2, 1.3, .4, 1), opacity .4s; }
+.radar.go .rd-shape { transform: none; opacity: 1; }
+.rd-fill { fill: color-mix(in srgb, var(--tc) 55%, transparent); stroke: var(--tc); stroke-width: 3; stroke-linejoin: round; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--tc) 70%, transparent)); }
+.rd-dot { fill: #fff; stroke: var(--ink); stroke-width: 2; }
+.rd-lbl { font-family: var(--font-pixel); font-size: 8px; fill: var(--ink); } .rd-val { font-family: var(--font-pixel); font-size: 9px; fill: var(--red); }
+.pf-view { display: flex; justify-content: center; margin-top: 10px; }
+.pf-view button { font-family: var(--font-pixel); font-size: 8px; min-height: 36px; padding: 8px 14px; background: var(--paper); color: var(--ink); border: 3px solid var(--ink); margin-right: -3px; }
+.pf-view button[aria-pressed="true"] { background: var(--tc); color: #14141c; }
+@media (prefers-reduced-motion: reduce) { .pf::before, .pf-stage::before { animation: none !important; } .rd-shape { transition: none; transform: none; opacity: 1; } }

@@ -76,13 +76,31 @@
         $('pf-meta').innerHTML =
             `<ul class="pf-facts"><li><b>HEIGHT</b> ${(d.height / 10).toFixed(1)} m</li><li><b>WEIGHT</b> ${(d.weight / 10).toFixed(1)} kg</li>` +
             `<li><b>ABILITIES</b> ${d.abilities.map(a => `<span class="ability">${esc(a.ability.name.replace(/-/g, ' '))}${a.is_hidden ? ' ✦' : ''}</span>`).join(', ')}</li></ul>`;
-        $('pf-stats').innerHTML = d.stats.map(s => {
+        $('pf-stats').innerHTML = radar(d) + '<div class="pf-bars" hidden>' + d.stats.map(s => {
             const v = s.base_stat;
             const label = STAT_LABEL[s.stat.name] || s.stat.name;
             const pct = Math.min(100, (v / 180) * 100).toFixed(1);
             const hue = Math.round(Math.min(v, 150) / 150 * 120);
             return `<div class="stat"><span>${label}</span><div class="bar" role="img" aria-label="${label} ${v}"><i style="--w:${pct}%;--h:${hue}"></i></div><span>${v}</span></div>`;
-        }).join('') + `<div class="stat total"><span>TOTAL</span><b>${total}</b></div>`;
+        }).join('') + '</div>' + `<div class="stat total"><span>TOTAL</span><b>${total}</b></div>` +
+            `<div class="pf-view"><button type="button" data-view="radar" aria-pressed="true">RADAR</button><button type="button" data-view="bars" aria-pressed="false">BARS</button></div>`;
+        requestAnimationFrame(() => requestAnimationFrame(() => { const r = $('pf-stats').querySelector('.radar'); if (r) r.classList.add('go'); }));
+    }
+
+    /* hexagonal stat chart: HP at the top, then clockwise ATK, DEF, SPD, SP.DEF, SP.ATK */
+    function radar(d) {
+        const by = Object.fromEntries(d.stats.map(s => [s.stat.name, s.base_stat]));
+        const axes = [['hp', 'HP'], ['attack', 'ATK'], ['defense', 'DEF'], ['speed', 'SPD'], ['special-defense', 'SP.DEF'], ['special-attack', 'SP.ATK']];
+        const C = 130, R = 88, max = 180;
+        const pt = (k, f) => { const a = -Math.PI / 2 + (k * Math.PI) / 3; return [C + Math.cos(a) * R * f, C + Math.sin(a) * R * f]; };
+        const poly = f => axes.map((_, k) => pt(k, f).join(',')).join(' ');
+        const rings = [0.25, 0.5, 0.75, 1].map(f => `<polygon class="rd-ring" points="${poly(f)}"/>`).join('');
+        const spokes = axes.map((_, k) => { const [x, y] = pt(k, 1); return `<line class="rd-spoke" x1="${C}" y1="${C}" x2="${x}" y2="${y}"/>`; }).join('');
+        const shape = axes.map(([key], k) => pt(k, Math.min(1, (by[key] || 0) / max)).join(',')).join(' ');
+        const dots = axes.map(([key], k) => { const [x, y] = pt(k, Math.min(1, (by[key] || 0) / max)); return `<circle class="rd-dot" cx="${x}" cy="${y}" r="3.5"/>`; }).join('');
+        const labels = axes.map(([key, name], k) => { const [x, y] = pt(k, 1.27); return `<text class="rd-lbl" x="${x}" y="${y - 3}" text-anchor="middle">${name}</text><text class="rd-val" x="${x}" y="${y + 10}" text-anchor="middle">${by[key] || 0}</text>`; }).join('');
+        const sum = axes.map(([key, name]) => `${name} ${by[key] || 0}`).join(', ');
+        return `<svg class="radar" viewBox="0 0 260 260" role="img" aria-label="Base stats: ${sum}"><g>${rings}${spokes}</g><g class="rd-shape"><polygon class="rd-fill" points="${shape}"/>${dots}</g>${labels}</svg>`;
     }
 
     function paintMoves(d) {
@@ -176,7 +194,30 @@
     }
     window.Dex.openProfile = open;
 
+    /* holographic tilt on the portrait */
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches && !window.Dex.reduceMotion) {
+        box.addEventListener('pointermove', e => {
+            const st = e.target.closest && e.target.closest('.pf-stage');
+            if (!st) return;
+            const r = st.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+            st.style.setProperty('--ry', ((x - 0.5) * 22).toFixed(1) + 'deg');
+            st.style.setProperty('--rx', ((0.5 - y) * 22).toFixed(1) + 'deg');
+            st.style.setProperty('--mx', (x * 100).toFixed(0) + '%');
+            st.style.setProperty('--my', (y * 100).toFixed(0) + '%');
+            st.classList.add('tilt');
+        });
+        box.addEventListener('pointerout', e => { const st = e.target.closest && e.target.closest('.pf-stage'); if (st && !st.contains(e.relatedTarget)) { st.classList.remove('tilt'); st.style.removeProperty('--rx'); st.style.removeProperty('--ry'); } });
+    }
+
     box.addEventListener('click', e => {
+        const view = e.target.closest('[data-view]');
+        if (view) {
+            const bars = view.dataset.view === 'bars';
+            $('pf-stats').querySelector('.radar').hidden = bars;
+            $('pf-stats').querySelector('.pf-bars').hidden = !bars;
+            $('pf-stats').querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b === view));
+            return;
+        }
         const nav = e.target.closest('[data-nav]');
         const go = e.target.closest('[data-goto]');
         const act = e.target.closest('[data-act]');
