@@ -1329,3 +1329,6 @@ html.hc body { --muted: #000; } html.hc a, html.hc button { text-decoration-thic
 @keyframes evFall { to { transform: translateY(110vh) rotate(360deg); } }
 html[data-event="winter"] .top { box-shadow: 0 4px 0 #bfe3ff; } html[data-event="halloween"] .top { box-shadow: 0 4px 0 #ff7a18; }
 @media print { .ev-fall { display: none; } }
+
+#offline-bar { position: sticky; top: 0; z-index: 200; padding: 8px 12px; background: #242424; color: #ffdb63; font-family: var(--font-pixel); font-size: 9px; text-align: center; border-bottom: 3px solid #ffdb63; } #offline-bar[hidden] { display: none; }
+.st-note { margin: 0; font-size: 12px; opacity: .85; }
