@@ -49,7 +49,7 @@ with sync_playwright() as p:
     # trade + daycare + shortcuts
     check('trade panel present', pg.locator('#trade').count() == 1)
     check('daycare panel present', pg.locator('#daycare').count() == 1)
-    pg.keyboard.press('Escape'); pg.evaluate("document.activeElement.blur()")
+    pg.keyboard.press('Escape'); pg.evaluate("document.querySelectorAll('dialog[open]').forEach(d => d.close()); document.activeElement.blur()"); pg.wait_for_timeout(300)
     pg.keyboard.press('g'); pg.keyboard.press('q'); pg.wait_for_timeout(300)
     check('keyboard shortcut g q opens quiz', pg.evaluate("location.hash") == '#quiz')
     # newer features
