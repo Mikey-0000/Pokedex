@@ -44,6 +44,16 @@ A retro, Japanese-inspired **Kanto Pokédex** for the original 151 Pokémon. Pla
 | 🔗 **Team links** | Copy a link to your party; friends can load it in one click |
 | ⚔️ **Move & ability pages** | Click any move or ability in a profile to see what it does and who has it |
 | 🌍 **Languages** | Pokédex entries, genus and names in nine languages |
+| ⚙️ **Settings** | One panel for sound, music volume, theme, language, text size, motion, high contrast and catch-scene dimming |
+| 🔎 **Search filters** | Type chips, generation tabs, stat-range filter and a random pick from your filtered list |
+| ⭐ **Favourites** | Drag, arrow-button or sort by number, name, type or generation |
+| 🌱 **Evolution trees** | Family tree on every profile with the level, item or condition for each step |
+| 🧭 **Team analyser** | Shared weaknesses, type coverage and suggested Pokémon to add |
+| 🎯 **Daily challenges** | Three goals a day; stars unlock Neon and Galaxy card designs |
+| 💀 **Nuzlocke + items** | Natures and held items in battles; Nuzlocke Tower where fallen Pokémon are gone for good |
+| 🔄 **Trading** | Swap Box Pokémon with a friend using a 6-character code |
+| 🎄 **Seasonal events** | Halloween, Winter, Spring, Summer and Pokémon Day with featured types and a daily gift |
+| 📴 **Offline** | Offline banner and one-tap saving of a whole generation |
 | 🎵 **Music** | Looping 8-bit tracks that follow the section you are in (off by default) |
 | 🕹️ **Secret** | Try the classic cheat code… |
 
