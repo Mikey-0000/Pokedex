@@ -47,6 +47,7 @@
         <script defer src="badges.js"></script>
         <script defer src="battle.js"></script>
         <script defer src="catch.js"></script>
+        <script defer src="living.js"></script>
         <script defer src="trainer.js"></script>
         <script defer src="cries.js"></script>
         <script defer src="hunt.js"></script>
@@ -182,6 +183,22 @@
                 <div id="team-pick" class="pick"></div>
                 <div id="team-analysis"></div>
             </section>
+            <section id="living" data-group="collection" data-label="図鑑完成 · LIVING DEX">                <div class="heading">
+                    <div>
+                        <h2>図鑑完成 / LIVING DEX</h2>
+                        <small>TICK OFF EVERY POKÉMON YOU OWN · CATCHES FROM THE CATCH GAME COUNT TOO</small>
+                    </div>
+                    <b id="lv-total">0 / 1025</b>
+                </div>
+                <div class="lv-overall" aria-hidden="true"><i id="lv-bar"></i></div>
+                <div id="lv-gens" class="lv-gens" role="group" aria-label="Choose a region to track"></div>
+                <div class="lv-tools">
+                    <span id="lv-sub" role="status"></span>
+                    <button type="button" id="lv-all" class="btn-sm">MARK ALL IN REGION</button>
+                    <button type="button" id="lv-none" class="btn-sm">CLEAR REGION</button>
+                </div>
+                <div id="lv-grid" class="lv-grid"></div>
+</section>
             <section id="battle" data-group="play" data-label="バトル · BATTLE">
                 <div class="heading">
                     <div>

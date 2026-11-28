@@ -176,6 +176,7 @@
     /* ---------- open / navigate ---------- */
     function open(id) {
         current = id;
+        window.Dex.living?.see(id);
         shiny = false;
         anim = false;
         lang = 'en';

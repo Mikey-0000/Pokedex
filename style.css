@@ -1187,3 +1187,19 @@ kbd { font-family: var(--font-pixel); font-size: 9px; background: var(--ink); co
 .pf-view button { font-family: var(--font-pixel); font-size: 8px; min-height: 36px; padding: 8px 14px; background: var(--paper); color: var(--ink); border: 3px solid var(--ink); margin-right: -3px; }
 .pf-view button[aria-pressed="true"] { background: var(--tc); color: #14141c; }
 @media (prefers-reduced-motion: reduce) { .pf::before, .pf-stage::before { animation: none !important; } .rd-shape { transition: none; transform: none; opacity: 1; } }
+
+/* ---------- living dex ---------- */
+.lv-overall { height: 14px; border: 3px solid var(--ink); background: var(--paper); margin-bottom: 14px; } .lv-overall i { display: block; height: 100%; width: 0; background: repeating-linear-gradient(90deg, #3fb95f 0 8px, #5ad67d 8px 16px); transition: width .6s; }
+.lv-gens { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px; margin-bottom: 14px; }
+.lv-gen { position: relative; display: grid; gap: 2px; justify-items: center; padding: 8px 6px 12px; background: var(--paper); color: var(--ink); border: 3px solid var(--ink); font-family: var(--font-pixel); overflow: hidden; min-height: 64px; }
+.lv-gen b { font-size: 13px; color: var(--red); } .lv-gen span { font-size: 8px; } .lv-gen small { font-size: 8px; opacity: .75; }
+.lv-gen i { position: absolute; left: 0; bottom: 0; height: 5px; width: var(--p); background: #3fb95f; }
+.lv-gen.on { background: var(--brand); color: #fff; } .lv-gen.on b { color: #fff; } .lv-gen.done::after { content: '★'; position: absolute; right: 6px; top: 4px; color: #ffd84a; text-shadow: 0 0 6px #ffb800; }
+.lv-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; } .lv-tools span { flex: 1; font-family: var(--font-pixel); font-size: 10px; min-width: 200px; }
+.lv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 8px; content-visibility: auto; }
+.lv-cell { position: relative; display: grid; justify-items: center; padding: 4px 2px 4px; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); font-family: var(--font-pixel); font-size: 8px; }
+.lv-cell img { width: 64px; height: 64px; object-fit: contain; filter: brightness(0) opacity(.35); transition: filter .25s; }
+.lv-cell.seen img { filter: grayscale(1) opacity(.7); } .lv-cell.own img { filter: none; }
+.lv-cell.own { background: color-mix(in srgb, #3fb95f 22%, var(--paper)); border-color: #1f7a3a; }
+.lv-cell em { position: absolute; right: 3px; top: 2px; font-style: normal; color: #1f7a3a; font-size: 12px; }
+.lv-cell:hover { transform: translateY(-2px); box-shadow: 3px 3px 0 var(--ink); }
