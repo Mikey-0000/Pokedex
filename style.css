@@ -1020,3 +1020,12 @@ kbd { font-family: var(--font-pixel); font-size: 9px; background: var(--ink); co
     .map-hint-m { display: block; }
 }
 .map-hint-m { display: none; margin: 6px 0 0; font-size: 12px; opacity: .7; }
+
+/* ---------- contrast: dark text on light type colours, white only on dark ones ---------- */
+.tag, .chip[class*="t-"] { color: #14141c; text-shadow: none; }
+.tag.t-fighting, .tag.t-poison, .tag.t-ghost, .tag.t-dragon, .tag.t-dark,
+.chip.t-fighting, .chip.t-poison, .chip.t-ghost, .chip.t-dragon, .chip.t-dark { color: #fff; text-shadow: 1px 1px 0 #0006; }
+.m2 { color: #0d2a15; } .m0 { background: #c62c31; }
+.calc-name.up { color: #1b7a37; } .calc-name.down { color: #b3242a; }
+[data-theme="night"] .calc-name.up { color: #5fd486; } [data-theme="night"] .calc-name.down { color: #ff7a7f; }
+.tr-badges li:not(.on) { color: #4f4a3e; }
