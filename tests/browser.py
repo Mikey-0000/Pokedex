@@ -8,7 +8,7 @@ def api(r):
     if u.startswith('file:'): r.continue_(); return
     if 'pokeapi.co/api/v2/pokemon/' in u:
         i = int(u.rstrip('/').split('/')[-1])
-        r.fulfill(json=dict(id=i, types=[{'type': {'name': 'normal'}}], stats=[{'base_stat': 80, 'stat': {'name': n}} for n in STATS], moves=[], abilities=[], sprites={})); return
+        r.fulfill(json=dict(id=i, types=[{'type': {'name': 'normal'}}], stats=[{'base_stat': 40 + (i * 7 + k * 13) % 90, 'stat': {'name': n}} for k, n in enumerate(STATS)], moves=[], abilities=[], sprites={})); return
     r.abort()
 fails = []
 def check(name, ok):
