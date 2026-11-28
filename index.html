@@ -36,6 +36,7 @@
         <script defer src="app.js"></script>
         <script defer src="audio.js"></script>
         <script defer src="splash.js"></script>
+        <script defer src="stats.js"></script>
         <script defer src="explore.js"></script>
         <script defer src="generations.js"></script>
         <script defer src="profile.js"></script>
@@ -162,6 +163,13 @@
                     <button id="compare-open" class="btn-sm" type="button">⚔ COMPARE</button>
                 </div>
                 <div id="chips" class="chips" role="group" aria-label="Filter by type"></div>
+                <div class="statfilter" id="statfilter">
+                    <b>STAT RANGE</b>
+                    <select id="sf-stat" aria-label="Stat to filter on"><option value="">OFF</option><option value="bst">TOTAL</option><option value="hp">HP</option><option value="attack">ATTACK</option><option value="defense">DEFENSE</option><option value="special-attack">SP. ATK</option><option value="special-defense">SP. DEF</option><option value="speed">SPEED</option></select>
+                    <label>MIN <input id="sf-min" type="number" min="0" max="800" value="0" inputmode="numeric"></label>
+                    <label>MAX <input id="sf-max" type="number" min="0" max="800" value="800" inputmode="numeric"></label>
+                    <span id="sf-msg" role="status"></span>
+                </div>
                 <p id="status" role="status">Loading archive…</p>
                 <div id="grid" class="grid"></div>
             </section>
@@ -169,6 +177,9 @@
                 <div class="heading">
                     <h2>お気に入り / FAVOURITES</h2>
                     <b id="fav-count">0 CAUGHT</b>
+                </div>
+                <div class="filters fav-tools">
+                    <label>SORT <select id="fav-sort" aria-label="Sort favourites"><option value="custom">My order (drag or ◀ ▶)</option><option value="num">Number</option><option value="name">Name A → Z</option><option value="type">Type</option><option value="gen">Generation</option></select></label>
                 </div>
                 <div id="saved" class="grid"></div>
             </section>

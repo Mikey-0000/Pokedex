@@ -1296,3 +1296,12 @@ html.rm *, html.rm *::before, html.rm *::after { animation-duration: .001s !impo
 html.dim-catch .c-stage { filter: brightness(.78) saturate(.9); }
 html.hc { --ink: #000; --paper: #fff; } html.hc[data-theme="night"] { --ink: #fff; --paper: #000; }
 html.hc body { --muted: #000; } html.hc a, html.hc button { text-decoration-thickness: 2px; } html.hc .ghost, html.hc .btn-sm, html.hc .button { border-width: 4px; }
+
+/* ---------- stat filter + favourites tools ---------- */
+.statfilter { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 10px 0; font-family: var(--font-pixel); font-size: 8px; }
+.statfilter select, .statfilter input, .fav-tools select { min-height: 40px; font: inherit; font-size: 12px; background: var(--paper); color: var(--ink); border: 3px solid var(--ink); padding: 4px 8px; }
+.statfilter input { width: 84px; } .statfilter label { display: inline-flex; align-items: center; gap: 6px; } #sf-msg { font-size: 8px; opacity: .85; }
+.fav-tools label { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-pixel); font-size: 8px; }
+.card[data-fav] { position: relative; } .card.dragging { opacity: .4; } .card[draggable="true"] { cursor: grab; }
+.mv-fav { position: absolute; left: 6px; bottom: 6px; display: flex; gap: 4px; z-index: 3; }
+.mv-fav button { min-width: 40px; min-height: 40px; font-size: 14px; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); }

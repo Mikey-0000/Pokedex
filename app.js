@@ -110,6 +110,10 @@ const sorters = {
 
 function matches(p, q, type) {
     if (type && !p.types.includes(type)) return false;
+    if (state.stat && state.stat.k) {
+        const v = Dex.stats?.value(p.id, state.stat.k);
+        if (v == null || v < state.stat.min || v > state.stat.max) return false;
+    }
     if (!q) return true;
     if (/^\d+$/.test(q)) return pad(p.id).includes(q);
     return p.name.toLowerCase().includes(q) || p.jp.includes(q) || p.types.some(t => t.includes(q));
@@ -118,6 +122,7 @@ function matches(p, q, type) {
 function render() {
     const q = state.q.trim().toLowerCase().replace(/^(#|no\.?\s*)/, '');
     const list = view.filter(p => matches(p, q, state.type)).sort(sorters[state.sort] || sorters.num);
+    Dex.lastList = list;
     const grid = $('grid');
     if (list.length) grid.replaceChildren(...list.map(Dex.card));
     else grid.innerHTML = '<p class="empty">No Pokémon found — try “pika”, “fire” or “025”.</p>';
@@ -126,15 +131,48 @@ function render() {
 }
 Dex.render = render;
 
+const favOrder = () => { const o = store.get('archive-favorder', []); return Array.isArray(o) ? o : []; };
+const favSorters = {
+    num: (a, b) => a.id - b.id,
+    name: (a, b) => a.name.localeCompare(b.name),
+    type: (a, b) => a.types[0].localeCompare(b.types[0]) || a.id - b.id,
+    gen: (a, b) => Dex.genOf(a.id) - Dex.genOf(b.id) || a.id - b.id
+};
 function renderFavs() {
-    const list = Dex.sortedAll().filter(p => favs.has(p.id));
+    let list = Dex.sortedAll().filter(p => favs.has(p.id));
+    const mode = store.get('archive-favsort', 'custom');
+    if (mode === 'custom') { const o = favOrder(); const pos = id => { const i = o.indexOf(id); return i < 0 ? 1e6 + id : i; }; list.sort((x, y) => pos(x.id) - pos(y.id)); }
+    else list.sort(favSorters[mode] || favSorters.num);
+    Dex.favList = list.map(p => p.id);
     const saved = $('saved');
-    if (list.length) saved.replaceChildren(...list.map(makeCard));
+    if (list.length) saved.replaceChildren(...list.map(p => { const c = makeCard(p); c.draggable = mode === 'custom'; c.dataset.fav = p.id; if (mode === 'custom') c.insertAdjacentHTML('beforeend', `<span class="mv-fav"><button type="button" data-fmove="-1" aria-label="Move ${esc(p.name)} earlier">◀</button><button type="button" data-fmove="1" aria-label="Move ${esc(p.name)} later">▶</button></span>`); return c; }));
     else saved.innerHTML = '<p class="empty">No favourites yet — tap ★ on any Pokémon to catch it here.</p>';
     const count = $('fav-count');
     if (count) count.textContent = `${list.length} CAUGHT`;
 }
 Dex.renderFavs = renderFavs;
+Dex.genOf = id => id <= 151 ? 1 : id <= 251 ? 2 : id <= 386 ? 3 : id <= 493 ? 4 : id <= 649 ? 5 : id <= 721 ? 6 : id <= 809 ? 7 : id <= 905 ? 8 : 9;
+{
+    const saved = $('saved');
+    const saveOrder = ids => { store.set('archive-favorder', ids); renderFavs(); };
+    saved.addEventListener('click', e => {
+        const b = e.target.closest('[data-fmove]'); if (!b) return;
+        e.stopPropagation();
+        const id = +b.closest('[data-fav]').dataset.fav, ids = [...Dex.favList], i = ids.indexOf(id), j = i + +b.dataset.fmove;
+        if (j < 0 || j >= ids.length) return;
+        [ids[i], ids[j]] = [ids[j], ids[i]]; saveOrder(ids);
+        saved.querySelector(`[data-fav="${id}"] [data-fmove="${b.dataset.fmove}"]`)?.focus();
+    }, true);
+    let dragId = 0;
+    saved.addEventListener('dragstart', e => { const c = e.target.closest?.('[data-fav]'); if (c) { dragId = +c.dataset.fav; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(dragId)); c.classList.add('dragging'); } });
+    saved.addEventListener('dragend', e => e.target.closest?.('[data-fav]')?.classList.remove('dragging'));
+    saved.addEventListener('dragover', e => { if (dragId) e.preventDefault(); });
+    saved.addEventListener('drop', e => {
+        const t = e.target.closest('[data-fav]'); if (!t || !dragId) return; e.preventDefault();
+        const ids = Dex.favList.filter(x => x !== dragId), at = ids.indexOf(+t.dataset.fav);
+        ids.splice(at, 0, dragId); dragId = 0; saveOrder(ids);
+    });
+}
 
 Dex.toggleFav = function toggleFav(id) {
     const on = !favs.has(id);

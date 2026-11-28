@@ -29,12 +29,17 @@
         if (chip) setType(chip.dataset.type === state.type ? '' : chip.dataset.type);
     });
 
+    /* ---- favourites sort ---- */
+    const fs = $('fav-sort'); fs.value = window.Dex.store.get('archive-favsort', 'custom');
+    fs.addEventListener('change', () => { window.Dex.store.set('archive-favsort', fs.value); window.Dex.renderFavs(); });
+
     /* ---- sort ---- */
     $('sort').addEventListener('change', e => { state.sort = e.target.value; render(); });
 
     /* ---- wild encounter ---- */
     $('random').addEventListener('click', () => {
-        const p = data[Math.floor(Math.random() * data.length)];
+        const pool = window.Dex.lastList?.length ? window.Dex.lastList : data;
+        const p = pool[Math.floor(Math.random() * pool.length)];
         toast(`A wild ${p.name.toUpperCase()} appeared!`);
         window.Dex.sound?.play('ball');
         window.Dex.openProfile(p.id);
