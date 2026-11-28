@@ -12,6 +12,23 @@
     };
     const NAT = { Hardy: [], Lonely: ['atk', 'def'], Brave: ['atk', 'spe'], Adamant: ['atk', 'spa'], Naughty: ['atk', 'spd'], Bold: ['def', 'atk'], Relaxed: ['def', 'spe'], Impish: ['def', 'spa'], Lax: ['def', 'spd'], Timid: ['spe', 'atk'], Hasty: ['spe', 'def'], Jolly: ['spe', 'spa'], Naive: ['spe', 'spd'], Modest: ['spa', 'atk'], Mild: ['spa', 'def'], Quiet: ['spa', 'spe'], Rash: ['spa', 'spd'], Calm: ['spd', 'atk'], Gentle: ['spd', 'def'], Sassy: ['spd', 'spe'], Careful: ['spd', 'spa'] };
     const ITEMS = { none: ['No item', ''], leftovers: ['Leftovers', 'Restores 1/16 HP each turn'], lifeorb: ['Life Orb', '+30% damage, 10% recoil'], band: ['Choice Band', '+50% physical attack'], specs: ['Choice Specs', '+50% special attack'], scarf: ['Choice Scarf', '+50% speed'], sash: ['Focus Sash', 'Survives one KO from full HP'], sitrus: ['Sitrus Berry', 'Heals 25% once below half HP'] };
+    const WEATHERS = { clear: ['Clear skies', ''], rain: ['Rain', 'Water ×1.5, Fire ×0.5'], sun: ['Harsh sun', 'Fire ×1.5, Water ×0.5'], sand: ['Sandstorm', 'Chips non-Rock/Ground/Steel'], hail: ['Hail', 'Chips non-Ice'] };
+    const ABIL = { intimidate: 'Lowers the foe\'s Attack on entry', levitate: 'Immune to Ground', 'thick-fat': 'Halves Fire and Ice damage', blaze: 'Fire ×1.5 when low HP', torrent: 'Water ×1.5 when low HP', overgrow: 'Grass ×1.5 when low HP', swarm: 'Bug ×1.5 when low HP', 'huge-power': 'Doubles Attack', 'pure-power': 'Doubles Attack', sturdy: 'Survives one KO from full HP', 'flash-fire': 'Immune to Fire', 'water-absorb': 'Immune to Water, heals', 'volt-absorb': 'Immune to Electric, heals', drizzle: 'Summons rain', drought: 'Summons harsh sun', 'sand-stream': 'Summons a sandstorm', 'snow-warning': 'Summons hail' };
+    const PINCH = { blaze: 'fire', torrent: 'water', overgrow: 'grass', swarm: 'bug' };
+    const GYMS = [
+        { id: 'boulder', leader: 'Brock', city: 'Pewter City', type: 'rock', team: [74, 95] },
+        { id: 'cascade', leader: 'Misty', city: 'Cerulean City', type: 'water', team: [120, 121] },
+        { id: 'thunder', leader: 'Lt. Surge', city: 'Vermilion City', type: 'electric', team: [100, 25, 26] },
+        { id: 'rainbow', leader: 'Erika', city: 'Celadon City', type: 'grass', team: [71, 114, 45] },
+        { id: 'soul', leader: 'Koga', city: 'Fuchsia City', type: 'poison', team: [109, 89, 109, 110] },
+        { id: 'marsh', leader: 'Sabrina', city: 'Saffron City', type: 'psychic', team: [64, 122, 49, 65] },
+        { id: 'volcano', leader: 'Blaine', city: 'Cinnabar Island', type: 'fire', team: [58, 77, 78, 59] },
+        { id: 'earth', leader: 'Giovanni', city: 'Viridian City', type: 'ground', team: [111, 51, 31, 34, 112] }
+    ];
+    let weather = 'clear';
+    const sets = () => store.get('archive-moveset', {}) || {};
+    const setFor = id => (sets()[id] || null);
+    let gyms = (store.get('archive-gyms', []) || []);
     const rand = a => a[Math.floor(Math.random() * a.length)];
     const wait = ms => new Promise(r => setTimeout(r, window.Dex.reduceMotion ? Math.min(ms, 150) : ms));
     let rec = store.get('archive-battle', { w: 0, l: 0 });
@@ -39,6 +56,8 @@
         const st = v => Math.floor(2 * v * LV / 100) + 5;
         const p = window.Dex.mon(id);
         const m = { id, p, maxhp: Math.floor(2 * b.hp * LV / 100) + LV + 10, atk: st(b.attack), def: st(b.defense), spa: st(b['special-attack']), spd: st(b['special-defense']), spe: st(b.speed), heals: 3 };
+        m.ability = (d.abilities || []).map(a => a.ability.name).find(n => ABIL[n]) || '';
+        if (m.ability === 'huge-power' || m.ability === 'pure-power') m.atk *= 2;
         m.nature = opt.nature || 'Hardy'; m.item = opt.item || 'none'; m.used = false;
         const [up, down] = NAT[m.nature] || [];
         if (up) { m[up] = Math.floor(m[up] * 1.1); m[down] = Math.floor(m[down] * 0.9); }
@@ -47,6 +66,7 @@
         m.hp = m.maxhp;
         const cat = m.spa > m.atk ? 'special' : 'physical';
         const [t1, t2 = t1] = p.types;
+        if (opt.moves && opt.moves.length) { m.moves = [...opt.moves.map(x => ({ ...x })), { name: 'Recover', heal: true }]; return m; }
         m.moves = [
             { name: TM[t1][0], type: t1, power: 90, acc: 90, cat },
             { name: TM[t2][1], type: t2, power: 65, acc: 100, cat },
@@ -60,10 +80,16 @@
         let A = mv.cat === 'special' ? att.spa : att.atk;
         if ((att.item === 'band' && mv.cat === 'physical') || (att.item === 'specs' && mv.cat === 'special')) A = Math.floor(A * 1.5);
         const D = mv.cat === 'special' ? def.spd : def.def;
-        const eff = window.Dex.types.mult(mv.type, def.p.types);
+        let eff = window.Dex.types.mult(mv.type, def.p.types);
+        if ((def.ability === 'levitate' && mv.type === 'ground') || (def.ability === 'flash-fire' && mv.type === 'fire') || (def.ability === 'water-absorb' && mv.type === 'water') || (def.ability === 'volt-absorb' && mv.type === 'electric')) eff = 0;
+        let pw = mv.power;
+        if (PINCH[att.ability] === mv.type && att.hp < att.maxhp / 3) pw *= 1.5;
+        if (def.ability === 'thick-fat' && (mv.type === 'fire' || mv.type === 'ice')) pw *= 0.5;
+        if (weather === 'rain') pw *= mv.type === 'water' ? 1.5 : mv.type === 'fire' ? 0.5 : 1;
+        if (weather === 'sun') pw *= mv.type === 'fire' ? 1.5 : mv.type === 'water' ? 0.5 : 1;
         const stab = att.p.types.includes(mv.type) ? 1.5 : 1;
         const crit = Math.random() < 1 / 16;
-        const base = (((2 * LV / 5 + 2) * mv.power * A / D) / 50 + 2);
+        const base = (((2 * LV / 5 + 2) * pw * A / D) / 50 + 2);
         const n = eff === 0 ? 0 : Math.max(1, Math.floor(base * stab * eff * (att.item === 'lifeorb' ? 1.3 : 1) * (crit ? 1.5 : 1) * (0.85 + Math.random() * 0.15)));
         return { n, eff, crit };
     }
@@ -81,12 +107,22 @@
         const bar = $(`${s}-hp`);
         bar.style.width = pct + '%';
         bar.className = pct < 20 ? 'low' : pct < 50 ? 'mid' : '';
-        $(`${s}-hptxt`).textContent = `HP ${m.hp} / ${m.maxhp} · ${m.nature.toUpperCase()}${m.item !== 'none' ? ' · ' + ITEMS[m.item][0].toUpperCase() : ''}`;
+        $(`${s}-hptxt`).textContent = `HP ${m.hp} / ${m.maxhp} · ${m.nature.toUpperCase()}${m.item !== 'none' ? ' · ' + ITEMS[m.item][0].toUpperCase() : ''}${m.ability ? ' · ' + m.ability.replace(/-/g, ' ').toUpperCase() : ''}`;
+    }
+    function setWeather(w, why) {
+        weather = w; const el = $('b-wx'); el.hidden = w === 'clear';
+        el.textContent = `${w === 'rain' ? '🌧' : w === 'sun' ? '☀' : w === 'sand' ? '🌪' : '❄'} ${WEATHERS[w][0].toUpperCase()} — ${WEATHERS[w][1]}`;
+        $('arena').dataset.wx = w; if (why) log(why);
+    }
+    function enter(m, other) {
+        if (m.ability === 'intimidate') { other.atk = Math.max(1, Math.floor(other.atk * 0.75)); log(`${nameOf(m)}'s Intimidate lowered ${nameOf(other)}'s Attack!`); }
+        const w = { drizzle: 'rain', drought: 'sun', 'sand-stream': 'sand', 'snow-warning': 'hail' }[m.ability];
+        if (w && weather !== w) setWeather(w, `${nameOf(m)} summoned ${WEATHERS[w][0].toLowerCase()}!`);
     }
     function paintSide(m) {
         const s = sideOf(m);
         $(`${s}-name`).textContent = nameOf(m);
-        $(`${s}-name`).title = `${m.nature} nature · ${ITEMS[m.item][0]}`;
+        $(`${s}-name`).title = `${m.nature} nature · ${ITEMS[m.item][0]}${m.ability ? ' · ' + m.ability.replace(/-/g, ' ') + ': ' + ABIL[m.ability] : ''}`;
         $(`${s}-hptxt`).dataset.hold = `${m.nature} · ${ITEMS[m.item][0]}`;
         $(`${s}-img`).src = art(m.id);
         $(`${s}-img`).alt = m.p.name;
@@ -102,9 +138,10 @@
     }
 
     function ai() {
-        if (foe.hp < foe.maxhp * 0.3 && foe.heals > 0 && Math.random() < 0.6) return foe.moves[3];
-        const scored = foe.moves.slice(0, 3).map(mv => ({ mv, v: mv.power * window.Dex.types.mult(mv.type, me.p.types) * (foe.p.types.includes(mv.type) ? 1.5 : 1) * mv.acc / 100 }));
-        if (Math.random() < 0.2) return scored[Math.floor(Math.random() * 3)].mv;
+        const heal = foe.moves.find(x => x.heal), atk = foe.moves.filter(x => !x.heal);
+        if (heal && foe.hp < foe.maxhp * 0.3 && foe.heals > 0 && Math.random() < 0.6) return heal;
+        const scored = atk.map(mv => ({ mv, v: mv.power * window.Dex.types.mult(mv.type, me.p.types) * (foe.p.types.includes(mv.type) ? 1.5 : 1) * mv.acc / 100 }));
+        if (Math.random() < 0.2) return scored[Math.floor(Math.random() * scored.length)].mv;
         return scored.sort((a, b) => b.v - a.v)[0].mv;
     }
 
@@ -126,9 +163,14 @@
         box.classList.remove('lunge'); void box.offsetWidth; box.classList.add('lunge');
         await wait(250);
         const r = damage(att, def, mv);
-        if (r.n === 0) { log(`It doesn't affect ${nameOf(def)}…`); await wait(800); return; }
+        if (r.n === 0) {
+            if ((def.ability === 'water-absorb' && mv.type === 'water') || (def.ability === 'volt-absorb' && mv.type === 'electric')) { def.hp = Math.min(def.maxhp, def.hp + Math.floor(def.maxhp / 4)); paintHp(def); log(`${nameOf(def)} absorbed it and healed!`); }
+            else log(`It doesn't affect ${nameOf(def)}…`);
+            await wait(800); return;
+        }
         const before = def.hp;
         def.hp = Math.max(0, def.hp - r.n);
+        if (def.hp <= 0 && def.ability === 'sturdy' && !def.sturdy && before === def.maxhp) { def.hp = 1; def.sturdy = true; log(`${nameOf(def)} endured with Sturdy!`); }
         if (def.hp <= 0 && def.item === 'sash' && !def.used && before === def.maxhp) { def.hp = 1; def.used = true; log(`${nameOf(def)} hung on with its Focus Sash!`); }
         tbox.classList.remove('hit'); void tbox.offsetWidth; tbox.classList.add('hit');
         window.Dex.sound?.play('hit');
@@ -160,6 +202,8 @@
             await act(a, d, mv);
             if (d.hp <= 0) break;
         }
+        for (const m of [me, foe]) if (m.hp > 0 && ((weather === 'sand' && !m.p.types.some(t => ['rock', 'ground', 'steel'].includes(t))) || (weather === 'hail' && !m.p.types.includes('ice')))) { m.hp = Math.max(0, m.hp - Math.max(1, Math.floor(m.maxhp / 16))); paintHp(m); log(`${nameOf(m)} is buffeted by the ${WEATHERS[weather][0].toLowerCase()}!`); }
+        if (me.hp <= 0 || foe.hp <= 0) { for (const m of [me, foe]) if (m.hp <= 0) { sideOf(m) && $(`${sideOf(m)}-box`).classList.add('faint'); if (tower && tower.nuz && tower.team.includes(m)) fallen(m); } }
         for (const m of [me, foe]) if (m.hp > 0 && m.item === 'leftovers') { m.hp = Math.min(m.maxhp, m.hp + Math.max(1, Math.floor(m.maxhp / 16))); paintHp(m); }
         if (foe.hp <= 0 || me.hp <= 0) return tower ? towerAfter() : finish(foe.hp <= 0);
         busy = false;
@@ -183,21 +227,23 @@
         $('b-log').innerHTML = '';
         $('b-moves').innerHTML = '<p class="pf-wait">Loading battle stats…</p>';
         busy = true;
-        try { [me, foe] = await Promise.all([build(a, 1, { nature: $('b-nature').value === 'random' ? rand(Object.keys(NAT)) : $('b-nature').value, item: $('b-item').value }), build(b, 1, { nature: rand(Object.keys(NAT)), item: rand(Object.keys(ITEMS)) })]); }
+        try { [me, foe] = await Promise.all([build(a, 1, { nature: $('b-nature').value === 'random' ? rand(Object.keys(NAT)) : $('b-nature').value, item: $('b-item').value, moves: setFor(a) }), build(b, 1, { nature: rand(Object.keys(NAT)), item: rand(Object.keys(ITEMS)) })]); }
         catch {
             toast('Battle stats need an internet connection.');
             $('arena').hidden = true; $('battle-setup').hidden = false;
             return;
         }
+        setWeather($('b-weather').value === 'random' ? rand(Object.keys(WEATHERS)) : $('b-weather').value);
         paintSide(me); paintSide(foe);
         log(`Go, ${nameOf(me)}! ${nameOf(foe)} wants to battle!`);
+        enter(me, foe); enter(foe, me); paintSide(me); paintSide(foe);
         busy = false;
         paintMoves();
         window.Dex.sound?.play('ball');
     }
 
     /* ---------- battle tower ---------- */
-    const towerHud = () => { const h = $('tw-hud'); h.hidden = !tower; if (tower) h.textContent = `▲ BATTLE TOWER · FLOOR ${tower.floor}${tower.floor % 5 === 0 ? ' · BOSS' : ''} · BEST ${tbest} · ${tower.team.filter(m => m.hp > 0).length} / ${tower.team.length} ALIVE`; };
+    const towerHud = () => { const h = $('tw-hud'); h.hidden = !tower; if (tower && tower.gym) h.textContent = `🏟 ${tower.gym.leader.toUpperCase()}'S GYM · POKÉMON ${tower.floor} / ${tower.gym.team.length} · ${tower.team.filter(m => m.hp > 0).length} / ${tower.team.length} ALIVE`; else if (tower) h.textContent = `▲ BATTLE TOWER · FLOOR ${tower.floor}${tower.floor % 5 === 0 ? ' · BOSS' : ''} · BEST ${tbest} · ${tower.team.filter(m => m.hp > 0).length} / ${tower.team.length} ALIVE`; };
     const scaleFor = f => 1 + 0.07 * (f - 1) + (f % 5 === 0 ? 0.12 : 0);
     function foeFor(f) {
         const pool = f % 5 === 0 ? data.filter(p => p.legendary) : f < 6 ? data.filter(p => !p.legendary) : data;
@@ -212,23 +258,32 @@
         me = tower.team[idx];
         if (!keepFoe) {
             busy = true; $('b-moves').innerHTML = '<p class="pf-wait">Next challenger approaching…</p>';
-            try { foe = await build(foeFor(tower.floor), scaleFor(tower.floor), { nature: rand(Object.keys(NAT)), item: tower.floor >= 3 ? rand(Object.keys(ITEMS)) : 'none' }); }
+            try { foe = tower.gym ? await build(tower.gym.team[tower.floor - 1], 1 + 0.05 * tower.gymIdx + 0.02 * (tower.floor - 1), { nature: rand(Object.keys(NAT)), item: tower.gymIdx >= 2 ? rand(Object.keys(ITEMS)) : 'none' }) : await build(foeFor(tower.floor), scaleFor(tower.floor), { nature: rand(Object.keys(NAT)), item: tower.floor >= 3 ? rand(Object.keys(ITEMS)) : 'none' }); }
             catch { toast('The tower needs an internet connection.'); return endTower(true); }
         }
+        if (!keepFoe && !tower.gym) setWeather(rand(Object.keys(WEATHERS)));
+        if (!keepFoe && tower.gym) setWeather(tower.floor === 1 ? (['rain', 'sun', 'clear'][tower.gymIdx % 3]) : weather);
         paintSide(me); paintSide(foe); towerHud();
-        log(keepFoe ? `Go, ${nameOf(me)}!` : `Floor ${tower.floor}: ${nameOf(foe)} blocks the way!${tower.floor % 5 === 0 ? ' A BOSS!' : ''}`);
+        log(keepFoe ? `Go, ${nameOf(me)}!` : tower.gym ? `${tower.gym.leader} sends out ${nameOf(foe)}!` : `Floor ${tower.floor}: ${nameOf(foe)} blocks the way!${tower.floor % 5 === 0 ? ' A BOSS!' : ''}`);
+        enter(me, foe); if (!keepFoe) enter(foe, me); paintSide(me); paintSide(foe);
         busy = false; paintMoves(); window.Dex.sound?.play('ball');
     }
-    async function startTower() {
+    async function startTower(gymIdx) {
+        const gym = Number.isInteger(gymIdx) ? GYMS[gymIdx] : null;
         const party = window.Dex.party.ids;
-        if (!party.length) return toast('Build a party first (Team section) — the tower needs at least one Pokémon.');
+        if (!party.length) return toast('Build a party first (Team section) — you need at least one Pokémon.');
         $('battle-setup').hidden = true; $('arena').hidden = false; $('b-log').innerHTML = ''; $('b-moves').innerHTML = '<p class="pf-wait">Preparing your party…</p>';
-        try { tower = { floor: 1, nuz: $('b-nuz').checked, team: await Promise.all(party.map(id => build(id, 1, { nature: rand(Object.keys(NAT)), item: $('b-item').value }))) }; }
+        try { tower = { floor: 1, gym, gymIdx, nuz: !gym && $('b-nuz').checked, team: await Promise.all(party.map(id => build(id, 1, { nature: rand(Object.keys(NAT)), item: $('b-item').value, moves: setFor(id) }))) }; }
         catch { toast('Battle stats need an internet connection.'); $('arena').hidden = true; $('battle-setup').hidden = false; return; }
         await towerFloor(0);
     }
     function towerAfter() {
         if (foe.hp <= 0) {
+            if (tower.gym) {
+                if (tower.floor >= tower.gym.team.length) return gymWin();
+                log(`${tower.gym.leader}'s ${nameOf(foe)} is down!`); window.Dex.sound?.force('ok');
+                tower.floor++; towerHud(); pickButtons(`NEXT: POKÉMON ${tower.floor}`); tower.mode = 'next'; return;
+            }
             log(`Floor ${tower.floor} cleared!`);
             window.Dex.sound?.force('ok');
             tbest = Math.max(tbest, tower.floor); store.set('archive-tower', { best: tbest }); $('tw-best').textContent = tbest;
@@ -236,7 +291,34 @@
             tower.team.forEach(m => { if (m.hp > 0) m.hp = Math.min(m.maxhp, m.hp + Math.floor(m.maxhp * 0.25)); });
             towerHud(); pickButtons(`CLIMB TO FLOOR ${tower.floor}`); tower.mode = 'next';
         } else if (tower.team.some(m => m.hp > 0)) { pickButtons('SEND IN'); tower.mode = 'swap'; }
+        else if (tower.gym) endGym(false);
         else endTower(false);
+    }
+    function gymWin() {
+        const g = tower.gym, i = tower.gymIdx;
+        if (!gyms.includes(g.id)) { gyms.push(g.id); store.set('archive-gyms', gyms); }
+        log(`${g.leader} is defeated! You earned the ${g.id.toUpperCase()} badge!`);
+        window.Dex.sound?.force('ok'); toast(`🏅 ${g.id.toUpperCase()} BADGE earned!`, 4000);
+        document.dispatchEvent(new CustomEvent('dex:gym', { detail: { badge: g.id, idx: i } }));
+        tower = null; paintGyms();
+        $('b-moves').innerHTML = (i < 7 ? `<button type="button" class="b-move" data-gym-go="${i + 1}"><b>NEXT GYM</b><small>${GYMS[i + 1].leader.toUpperCase()} · ${GYMS[i + 1].type.toUpperCase()}</small></button>` : '') + '<button type="button" class="b-move" data-act="new"><b>LEAVE</b><small>BACK TO SETUP</small></button>';
+        $('tw-hud').hidden = false; $('tw-hud').textContent = `🏅 ${g.leader.toUpperCase()} DEFEATED — ${gyms.length} / 8 BADGES`;
+    }
+    function endGym() {
+        const g = tower.gym, i = tower.gymIdx;
+        log(`${g.leader} wins this time. Train up and try again!`); window.Dex.sound?.force('bad');
+        tower = null;
+        $('b-moves').innerHTML = `<button type="button" class="b-move" data-gym-go="${i}"><b>REMATCH</b><small>${g.leader.toUpperCase()}</small></button><button type="button" class="b-move" data-act="new"><b>LEAVE</b><small>BACK TO SETUP</small></button>`;
+        $('tw-hud').hidden = false; $('tw-hud').textContent = `🏟 LOST TO ${g.leader.toUpperCase()}`;
+    }
+    function paintGyms() {
+        $('gym-list').innerHTML = GYMS.map((g, i) => {
+            const done = gyms.includes(g.id), open = i === 0 || gyms.includes(GYMS[i - 1].id);
+            return `<div class="gym${done ? ' done' : ''}"><b>${esc(g.leader.toUpperCase())}</b><small>${esc(g.city)} · <span class="tag t-${g.type}">${g.type.toUpperCase()}</span></small>` +
+                `<span class="gym-team">${g.team.map(id => `<img width="40" height="40" loading="lazy" crossorigin="anonymous" src="${art(id)}" alt="${esc(window.Dex.mon(id).name)}">`).join('')}</span>` +
+                `<button type="button" class="btn-sm" data-gym-go="${i}" ${open ? '' : 'disabled'}>${done ? '✔ REMATCH' : open ? 'CHALLENGE' : '🔒 BEAT THE ONE BEFORE'}</button></div>`;
+        }).join('');
+        $('gym-count').textContent = `${gyms.length} / 8`;
     }
     const grave = () => store.get('archive-grave', []);
     function fallen(m) {
@@ -250,6 +332,7 @@
         el.innerHTML = g.length ? `🪦 <b>FALLEN</b> ${g.map(id => `<span title="${esc(window.Dex.mon(id).name)}">${esc(window.Dex.mon(id).name)}</span>`).join(' · ')} <button type="button" class="btn-sm" id="tw-revive">REVIVE ALL</button>` : '';
     }
     function endTower(aborted) {
+        if (tower.gym) return endGym();
         const floors = aborted ? Math.max(0, tower.floor - 1) : tower.floor - 1;
         log(`The run ends on floor ${tower.floor}. You cleared ${floors}.`);
         window.Dex.sound?.force('bad');
@@ -257,7 +340,38 @@
         $('b-moves').innerHTML = '<button type="button" class="b-move" data-act="tower-again"><b>CLIMB AGAIN</b><small>SAME PARTY, FLOOR 1</small></button><button type="button" class="b-move" data-act="new"><b>LEAVE</b><small>BACK TO SETUP</small></button>';
         const keepHud = floors; tower = null; $('tw-hud').hidden = false; $('tw-hud').textContent = `▲ RUN OVER · ${keepHud} FLOOR${keepHud === 1 ? '' : 'S'} CLEARED · BEST ${tbest}`;
     }
-    $('b-tower').addEventListener('click', startTower);
+    /* ---------- choose your own moves ---------- */
+    const mvCache = new Map();
+    async function moveInfo(name) {
+        if (!mvCache.has(name)) mvCache.set(name, window.Dex.fetchJSON(`https://pokeapi.co/api/v2/move/${name}`).then(m => ({ name: m.name.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()), type: m.type.name, power: m.power, acc: m.accuracy || 100, cat: m.damage_class.name })).catch(e => { mvCache.delete(name); throw e; }));
+        return mvCache.get(name);
+    }
+    async function openPicker() {
+        const id = +$('b-me').value, box = $('mv-pick'); box.hidden = false;
+        box.innerHTML = '<p class="pf-wait">Loading this Pokémon\'s moves…</p>';
+        try {
+            const d = await window.Dex.getPokemon(id);
+            const names = d.moves.filter(m => m.version_group_details.some(v => v.move_learn_method.name === 'level-up')).map(m => m.move.name).slice(0, 70);
+            const out = []; const q = [...names];
+            await Promise.all(Array.from({ length: 6 }, async () => { while (q.length) { const n = q.shift(); try { const i = await moveInfo(n); if (i.power && i.cat !== 'status') out.push(i); } catch { /* skip */ } } }));
+            out.sort((a, b) => b.power - a.power);
+            const cur = (setFor(id) || []).map(m => m.name);
+            box.innerHTML = `<b>${esc(window.Dex.mon(id).name.toUpperCase())} — PICK UP TO 4 MOVES</b><div class="mv-grid">${out.map(m => `<label class="mv-opt t-${m.type}"><input type="checkbox" value="${esc(m.name)}" ${cur.includes(m.name) ? 'checked' : ''}><span><b>${esc(m.name.toUpperCase())}</b><small>${m.type.toUpperCase()} · ${m.cat.toUpperCase()} · PWR ${m.power} · ACC ${m.acc}</small></span></label>`).join('') || '<p>No damaging moves found.</p>'}</div>` +
+                `<div class="mv-actions"><button type="button" class="btn-sm" id="mv-save">SAVE MOVES</button><button type="button" class="btn-sm" id="mv-reset">USE DEFAULTS</button><button type="button" class="btn-sm" id="mv-close">CLOSE</button><small id="mv-note" role="status"></small></div>`;
+            const boxes = () => [...box.querySelectorAll('input[type=checkbox]')];
+            box.onchange = () => { const n = boxes().filter(c => c.checked).length; boxes().forEach(c => { if (!c.checked) c.disabled = n >= 4; }); $('mv-note').textContent = `${n} / 4 chosen`; };
+            box.onchange();
+            $('mv-save').onclick = () => { const pick = boxes().filter(c => c.checked).map(c => out.find(m => m.name === c.value)); const all = sets(); if (pick.length) all[id] = pick; else delete all[id]; store.set('archive-moveset', all); toast(pick.length ? 'Moves saved for this Pokémon.' : 'Back to default moves.'); box.hidden = true; };
+            $('mv-reset').onclick = () => { const all = sets(); delete all[id]; store.set('archive-moveset', all); toast('Back to default moves.'); box.hidden = true; };
+            $('mv-close').onclick = () => { box.hidden = true; };
+        } catch { box.innerHTML = '<p>Moves need an internet connection.</p>'; }
+    }
+    $('b-pickmoves').addEventListener('click', openPicker);
+    $('b-me').addEventListener('change', () => { $('mv-pick').hidden = true; });
+
+    $('b-tower').addEventListener('click', () => startTower());
+    document.addEventListener('click', e => { const g = e.target.closest('[data-gym-go]'); if (g && !g.disabled) startTower(+g.dataset.gymGo); });
+    paintGyms();
     $('tw-grave').addEventListener('click', e => { if (e.target.id === 'tw-revive') { store.set('archive-grave', []); paintGrave(); toast('Everyone is back — add them to your party again.'); } });
     paintGrave();
     $('tw-best').textContent = tbest;

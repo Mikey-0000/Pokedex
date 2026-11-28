@@ -3,14 +3,14 @@
 (function () {
     const { $, store, favs, toast } = window.Dex;
     const BADGES = [
-        { id: 'boulder', en: 'BOULDER', jp: 'グレーバッジ', glyph: '◆', color: '#9b8f78', desc: 'Favourite your first Pokémon' },
-        { id: 'cascade', en: 'CASCADE', jp: 'ブルーバッジ', glyph: '≈', color: '#4a90e2', desc: 'Favourite 10 Pokémon' },
-        { id: 'thunder', en: 'THUNDER', jp: 'オレンジバッジ', glyph: '⚡', color: '#f2a900', desc: 'Make Pikachu use Thunderbolt 10 times' },
-        { id: 'rainbow', en: 'RAINBOW', jp: 'レインボーバッジ', glyph: '✿', color: '#58b947', desc: 'Reveal a shiny Pokémon' },
-        { id: 'soul', en: 'SOUL', jp: 'ピンクバッジ', glyph: '♥', color: '#e75a9a', desc: 'Get a streak of 5 in the quiz' },
-        { id: 'marsh', en: 'MARSH', jp: 'ゴールドバッジ', glyph: '☯', color: '#c9a227', desc: 'Win a battle' },
-        { id: 'volcano', en: 'VOLCANO', jp: 'クリムゾンバッジ', glyph: '▲', color: '#d8402c', desc: 'Catch 5 different Pokémon' },
-        { id: 'earth', en: 'EARTH', jp: 'グリーンバッジ', glyph: '●', color: '#2f9e6a', desc: 'Find the secret cheat code' }
+        { id: 'boulder', en: 'BOULDER', jp: 'グレーバッジ', glyph: '◆', color: '#9b8f78', desc: 'Favourite your first Pokémon — or beat Brock at the gym' },
+        { id: 'cascade', en: 'CASCADE', jp: 'ブルーバッジ', glyph: '≈', color: '#4a90e2', desc: 'Favourite 10 Pokémon — or beat Misty at the gym' },
+        { id: 'thunder', en: 'THUNDER', jp: 'オレンジバッジ', glyph: '⚡', color: '#f2a900', desc: 'Make Pikachu use Thunderbolt 10 times — or beat Lt. Surge at the gym' },
+        { id: 'rainbow', en: 'RAINBOW', jp: 'レインボーバッジ', glyph: '✿', color: '#58b947', desc: 'Reveal a shiny Pokémon — or beat Erika at the gym' },
+        { id: 'soul', en: 'SOUL', jp: 'ピンクバッジ', glyph: '♥', color: '#e75a9a', desc: 'Get a streak of 5 in the quiz — or beat Koga at the gym' },
+        { id: 'marsh', en: 'MARSH', jp: 'ゴールドバッジ', glyph: '☯', color: '#c9a227', desc: 'Win a battle — or beat Sabrina at the gym' },
+        { id: 'volcano', en: 'VOLCANO', jp: 'クリムゾンバッジ', glyph: '▲', color: '#d8402c', desc: 'Catch 5 different Pokémon — or beat Blaine at the gym' },
+        { id: 'earth', en: 'EARTH', jp: 'グリーンバッジ', glyph: '●', color: '#2f9e6a', desc: 'Find the secret cheat code — or beat Giovanni at the gym' }
     ];
     const earned = new Set(store.get('archive-badges', []));
 
@@ -47,6 +47,8 @@
     on('dex:battle', d => { if (d.won) award('marsh'); });
     on('dex:catch', d => { if (d.total >= 5) award('volcano'); });
     on('dex:code', () => award('earth'));
+    on('dex:gym', d => award(d.badge));
+    (store.get('archive-gyms', []) || []).forEach(id => earned.add(id));
 
     /* catch up with progress made before this feature existed */
     if (favs.size >= 1) earned.add('boulder');

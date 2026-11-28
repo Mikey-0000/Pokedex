@@ -233,17 +233,22 @@
                 <div id="battle-setup" class="b-setup">
                     <label>YOUR POKÉMON <select id="b-me"></select></label>
                     <label>OPPONENT <select id="b-foe"></select></label>
+                    <label>WEATHER <select id="b-weather"><option value="random">RANDOM</option><option value="clear">CLEAR</option><option value="rain">RAIN</option><option value="sun">HARSH SUN</option><option value="sand">SANDSTORM</option><option value="hail">HAIL</option></select></label>
                     <label>NATURE <select id="b-nature"></select></label>
                     <label>HELD ITEM <select id="b-item"></select></label>
                     <label class="b-nuz"><input id="b-nuz" type="checkbox"> NUZLOCKE TOWER — fallen Pokémon leave your party for good</label>
                     <button id="b-start" class="btn-sm" type="button">戦う — FIGHT!</button>
+                    <button id="b-pickmoves" class="btn-sm" type="button" title="Choose up to four moves for the selected Pokémon">✎ CHOOSE MOVES</button>
                     <button id="b-tower" class="btn-sm tw-btn" type="button" title="Climb as many floors as you can with your party">▲ BATTLE TOWER</button>
                 </div>
+                <div id="mv-pick" class="mv-pick" hidden></div>
+                <div class="gyms-wrap"><h3 class="lb-h">GYM CHALLENGE — KANTO <span id="gym-count">0 / 8</span></h3><p class="st-note">Beat the eight gym leaders in order with your saved party. Each win earns that badge.</p><div id="gym-list" class="gym-list"></div></div>
                 <p id="tw-intro" class="tw-intro">BATTLE TOWER: send your saved party up the tower. Each floor is a tougher opponent, HP carries over, and a boss waits every 5th floor. BEST: <b id="tw-best">0</b> FLOORS</p>
                 <div id="tower-board" class="board" hidden></div>
                 <p id="tw-grave" class="tw-grave" hidden></p>
                 <p id="tw-hud" class="tw-hud" hidden></p>
                 <div id="arena" class="arena" hidden>
+                    <p id="b-wx" class="b-wx" role="status" hidden></p>
                     <div class="b-mon foe" id="foe-box">
                         <div class="b-info"><b id="foe-name"></b><span>Lv50</span><div class="hp"><i id="foe-hp"></i></div><small id="foe-hptxt"></small><div class="tags" id="foe-type"></div></div>
                         <img id="foe-img" crossorigin="anonymous" width="475" height="475" alt="">

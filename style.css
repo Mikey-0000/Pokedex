@@ -1337,3 +1337,14 @@ html[data-event="winter"] .top { box-shadow: 0 4px 0 #bfe3ff; } html[data-event=
 .trade { margin-top: 18px; padding: 14px; border: 3px solid var(--ink); background: var(--paper); display: grid; gap: 10px; } .trade-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .trade-box { display: grid; gap: 8px; padding: 10px; border: 2px dashed var(--ink); } .trade-box label { display: grid; gap: 4px; font-family: var(--font-pixel); font-size: 8px; }
 .trade select, .trade input { min-height: 40px; font: inherit; font-size: 13px; background: var(--paper); color: var(--ink); border: 3px solid var(--ink); padding: 4px 8px; } .trade-code { font-family: var(--font-pixel); font-size: 18px; letter-spacing: 4px; background: var(--yellow); color: #242424; padding: 2px 8px; }
 @media (max-width: 640px) { .trade-cols { grid-template-columns: 1fr; } }
+
+/* ---------- gyms, weather, move picker ---------- */
+.gyms-wrap { margin: 14px 0; } .gym-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.gym { display: grid; gap: 6px; padding: 10px; border: 3px solid var(--ink); background: var(--paper); } .gym.done { background: #bfe8c4; color: #242424; } .gym b { font-family: var(--font-pixel); font-size: 10px; } .gym small { font-size: 11px; }
+.gym-team { display: flex; gap: 2px; } .gym-team img { width: 40px; height: 40px; object-fit: contain; }
+.b-wx { margin: 0 0 8px; padding: 6px 10px; font-family: var(--font-pixel); font-size: 8px; background: var(--ink); color: var(--paper); } .b-wx[hidden] { display: none; }
+.arena[data-wx="rain"] { box-shadow: inset 0 0 0 999px #1d4f9a22; } .arena[data-wx="sun"] { box-shadow: inset 0 0 0 999px #ffb80022; } .arena[data-wx="sand"] { box-shadow: inset 0 0 0 999px #c9a22733; } .arena[data-wx="hail"] { box-shadow: inset 0 0 0 999px #bfe3ff33; }
+.mv-pick { margin: 12px 0; padding: 12px; border: 3px solid var(--ink); background: var(--paper); display: grid; gap: 10px; } .mv-pick[hidden] { display: none; }
+.mv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px; max-height: 320px; overflow: auto; }
+.mv-opt { display: flex; gap: 8px; align-items: center; padding: 6px 8px; border: 2px solid var(--ink); min-height: 44px; background: var(--paper); color: var(--ink); } .mv-opt input { width: 22px; height: 22px; accent-color: var(--brand); } .mv-opt b { font-family: var(--font-pixel); font-size: 8px; display: block; } .mv-opt small { font-size: 10px; } .mv-opt:has(input:checked) { background: var(--yellow); color: #242424; } .mv-opt:has(input:disabled) { opacity: .5; }
+.mv-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
