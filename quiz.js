@@ -29,7 +29,24 @@
 
     const paint = () => { $('quiz-score').textContent = mode === 'daily' ? `DAILY ${(daily?.marks.length) || 0} / 5 · SCORE ${score}` : `SCORE ${score} · STREAK ${streak} · BEST ${best}`; };
 
+    screen.insertAdjacentHTML('afterbegin', '<div class="q-rays" aria-hidden="true"></div><div class="q-spot" aria-hidden="true"></div><div class="q-marks" aria-hidden="true"><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i></div>');
+    screen.insertAdjacentHTML('beforeend', '<div class="q-fx" id="q-fx" aria-hidden="true"></div><div class="q-plate" id="q-plate" hidden></div><div class="q-streak" id="q-streak" hidden></div>');
+    const fx = $('q-fx'), plate = $('q-plate'), flame = $('q-streak');
+    const setState = c => { screen.classList.remove('q-good', 'q-bad'); if (c) { void screen.offsetWidth; screen.classList.add(c); } };
+    function sparks(n, glyphs) {
+        fx.innerHTML = Array.from({ length: n }, (_, i) => {
+            const a = (i / n) * Math.PI * 2 + Math.random() * 0.4, d = 90 + Math.random() * 130;
+            return `<b style="--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d}px;--r:${Math.random() * 540 - 270}deg;--s:${0.7 + Math.random()}">${glyphs[i % glyphs.length]}</b>`;
+        }).join('');
+    }
+    function showPlate(ok) {
+        plate.hidden = false;
+        plate.className = 'q-plate ' + (ok ? 'ok' : 'no');
+        plate.innerHTML = `<small>No.${String(answer.id).padStart(3, '0')}</small><strong>${esc(answer.name.toUpperCase())}</strong><span>${(answer.types || []).map(t => `<em class="tag t-${t}">${t.toUpperCase()}</em>`).join('')}</span>`;
+    }
+
     function show(x) {
+        setState(null); fx.innerHTML = ''; plate.hidden = true; flame.hidden = true;
         answer = x.correct; locked = false; hinted = false; last = answer.id;
         img.classList.remove('revealed');
         img.alt = 'Mystery Pokémon';
@@ -78,17 +95,23 @@
             if (bid === answer.id) b.classList.add('right'); else if (bid === id) b.classList.add('wrong');
         });
         hint.disabled = true;
+        setState(ok ? 'q-good' : 'q-bad');
+        showPlate(ok);
         if (ok) {
+            sparks(22, ['✦', '★', '✧']);
             const pts = hinted ? 1 : 3;
             score += pts; streak++;
             if (mode !== 'daily' && streak > best) { best = streak; store.set('archive-quiz', { best }); }
             msg.textContent = `IT'S ${answer.name.toUpperCase()}!  +${pts}`;
+            fx.insertAdjacentHTML('beforeend', `<u class="q-pts">+${pts}</u>`);
+            if (mode !== 'daily' && streak >= 2) { flame.hidden = false; flame.textContent = `🔥 x${streak}`; }
             msg.className = 'good';
             window.Dex.sound?.play('ok');
             if (mode !== 'cry' && window.Dex.sound?.on) window.Dex.sound.cry(answer.id, true);
             document.dispatchEvent(new CustomEvent('dex:quiz', { detail: { streak } }));
         } else {
             streak = 0;
+            sparks(8, ['✖', '·']);
             msg.textContent = `IT WAS ${answer.name.toUpperCase()}…`;
             msg.className = 'bad';
             window.Dex.sound?.play('bad');
