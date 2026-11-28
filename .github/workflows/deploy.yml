@@ -26,6 +26,8 @@ jobs:
           node-version: 22
       - name: Check JavaScript
         run: for f in *.js; do echo "checking $f"; node --check "$f"; done
+      - name: Smoke test (files, ids, service worker precache)
+        run: node tests/smoke.mjs
       - name: Check web manifest
         run: node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8')); console.log('manifest ok')"
 
