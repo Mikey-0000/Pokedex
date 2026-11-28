@@ -108,3 +108,4 @@ Data, artwork and cries from [PokéAPI](https://pokeapi.co). Unofficial fan proj
 
 - **Quiz packs** (legendaries, starters, Eeveelutions, fossils, dual-types, per-type), **Contests** (appeal, performance, trainer quiz, ribbons), **Eggs** (one per day, hatch after a few visit days, 1/64 shiny), and a shareable **Battle Tower run card**.
 - CI runs a syntax check, `tests/smoke.mjs`, and a Playwright click-through (`tests/browser.py`) before deploying.
+- **Also:** trophy shelf on the trainer card, keyboard shortcuts (press `?`), abilities explorer, move tutor planner, wishlist, rival battles that unlock with badges, friend ribbon codes, alternate forms (Mega/Gigantamax/regional), a daycare that produces eggs with inherited moves, and backup/restore of all progress (file or code) from Settings.

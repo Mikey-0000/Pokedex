@@ -8,7 +8,7 @@ def api(r):
     if u.startswith('file:'): r.continue_(); return
     if 'pokeapi.co/api/v2/pokemon/' in u:
         i = int(u.rstrip('/').split('/')[-1])
-        r.fulfill(json=dict(id=i, types=[{'type': {'name': 'normal'}}], stats=[{'base_stat': 80, 'stat': {'name': n}} for n in STATS])); return
+        r.fulfill(json=dict(id=i, types=[{'type': {'name': 'normal'}}], stats=[{'base_stat': 80, 'stat': {'name': n}} for n in STATS], moves=[], abilities=[], sprites={})); return
     r.abort()
 fails = []
 def check(name, ok):
@@ -26,6 +26,32 @@ with sync_playwright() as p:
     for s in ('ct-r2', 'ct-r3'): pg.evaluate(f"document.getElementById('{s}').click()"); pg.wait_for_timeout(200)
     pg.evaluate("document.querySelector('[data-a]').click()"); pg.wait_for_timeout(300)
     check('contest finishes with a ranking', 'PLACED' in pg.inner_text('#ct-stage') or 'RIBBON' in pg.inner_text('#ct-stage'))
+    # backup roundtrip
+    r = pg.evaluate("(async()=>{const c=await Dex.backup.toCode(Dex.backup.snapshot()); const o=await Dex.backup.fromCode(c); return !!o.data && o.app==='pokedex'})()")
+    check('backup code round-trips', r)
+    # catch game
+    pg.evaluate("location.hash='#catch'; document.getElementById('c-stage').scrollIntoView()"); pg.wait_for_timeout(1500)
+    pg.evaluate("document.getElementById('c-skip').click()"); pg.wait_for_timeout(300)
+    before = pg.inner_text('#c-balls')
+    pg.evaluate("document.getElementById('c-throw').click()"); pg.wait_for_timeout(600)
+    check('throwing a ball uses one up (or catches)', pg.inner_text('#c-balls') != before or 'caught' in pg.inner_text('#c-msg').lower() or 'gotcha' in pg.inner_text('#c-msg').lower())
+    # battle vs rival (party needed)
+    pg.evaluate("localStorage.setItem('archive-party','[25,6]'); location.reload()"); pg.wait_for_timeout(1500)
+    pg.add_style_tag(content='#boot{display:none!important}'); pg.evaluate("Dex.reduceMotion=true; location.hash='#battle'"); pg.wait_for_timeout(400)
+    check('rival fight is offered', pg.locator('[data-rival-go]:not([disabled])').count() == 1)
+    pg.evaluate("document.querySelector('[data-rival-go]').click()"); pg.wait_for_timeout(1800)
+    check('rival battle starts', pg.locator('#arena:not([hidden])').count() == 1 and 'Rival' in pg.inner_text('#b-log'))
+    # wishlist + forms toggles
+    pg.evaluate("location.hash='#pokedex'"); pg.wait_for_timeout(300)
+    pg.evaluate("document.querySelector('#grid [data-open]').click()"); pg.wait_for_timeout(900)
+    pg.evaluate("document.querySelector('[data-wish]').click()"); pg.wait_for_timeout(200)
+    check('wishlist remembers a Pokémon', pg.evaluate("Dex.wish.ids().length") == 1)
+    # trade + daycare + shortcuts
+    check('trade panel present', pg.locator('#trade').count() == 1)
+    check('daycare panel present', pg.locator('#daycare').count() == 1)
+    pg.keyboard.press('Escape'); pg.evaluate("document.activeElement.blur()")
+    pg.keyboard.press('g'); pg.keyboard.press('q'); pg.wait_for_timeout(300)
+    check('keyboard shortcut g q opens quiz', pg.evaluate("location.hash") == '#quiz')
     check('no uncaught JS errors', not errs)
     if errs: print(errs)
     b.close()
