@@ -15,17 +15,20 @@
         { id: 'sunset', name: 'SUNSET', need: 3, bg: ['#ff7a18', '#e83b6b'], paper: '#fff1e6', accent: '#d2371f', ink: '#3a1620' },
         { id: 'forest', name: 'FOREST', need: 4, bg: ['#2f9e6a', '#1b5e3f'], paper: '#eef8ef', accent: '#1f7a45', ink: '#10281c' },
         { id: 'holo', name: 'HOLO', need: 6, bg: ['#ff5ea8', '#4ac8ff'], paper: '#f6f3ff', accent: '#6b3fd4', ink: '#1d1633', foil: true },
+        { id: 'neon', name: 'NEON', need: 0, stars: 5, bg: ['#00e5ff', '#ff2bd6'], paper: '#0e0b1f', accent: '#00e5ff', ink: '#f2f0ff', gold: false },
+        { id: 'galaxy', name: 'GALAXY', need: 0, stars: 15, bg: ['#2a1a6b', '#8a3ffc'], paper: '#140f2e', accent: '#c7a6ff', ink: '#efe8ff', foil: true },
         { id: 'champion', name: 'CHAMPION', need: 8, bg: ['#d9a400', '#fff0a8'], paper: '#1b1f2e', accent: '#ffd84a', ink: '#f4efdf', gold: true }
     ];
     window.Dex.CARD_THEMES = THEMES;
-    const unlocked = th => (window.Dex.badgesEarned?.().size || 0) >= th.need;
+    const unlocked = th => (window.Dex.badgesEarned?.().size || 0) >= th.need && (window.Dex.stars?.() || 0) >= (th.stars || 0);
+    const lockText = th => th.stars ? `${th.stars} ⭐` : `${th.need} badges`;
     const themeOf = () => { const th = THEMES.find(x => x.id === t.theme) || THEMES[0]; return unlocked(th) ? th : THEMES[0]; };
 
     function snapshot() {
         const battle = store.get('archive-battle', { w: 0, l: 0 });
         const hunts = store.get('archive-hunts', []) || [];
         return {
-            theme: themeOf().id, living: window.Dex.living?.total() || 0, streak: window.Dex.streak?.best || 0, title: window.Dex.streak?.title() || 'Newcomer',
+            theme: themeOf().id, living: window.Dex.living?.total() || 0, stars: window.Dex.stars?.() || 0, streak: window.Dex.streak?.best || 0, title: window.Dex.streak?.title() || 'Newcomer',
             name: t.name, avatar: t.avatar, trainerId: t.trainerId, joined: t.joined,
             badges: [...(window.Dex.badgesEarned?.() || [])],
             favs: favs.size, box: (store.get('archive-box', []) || []).length,
@@ -40,12 +43,12 @@
         $('tr-id').textContent = `ID No. ${s.trainerId}`;
         const stat = (k, v) => `<li><b>${k}</b><span>${v}</span></li>`;
         $('tr-card').dataset.ct = themeOf().id;
-        $('tr-themes').innerHTML = THEMES.map(th => `<button type="button" class="tr-th${th.id === themeOf().id ? ' on' : ''}" data-th="${th.id}" ${unlocked(th) ? '' : 'disabled'} aria-pressed="${th.id === themeOf().id}" title="${unlocked(th) ? th.name : `Locked — earn ${th.need} badges`}"><i data-ct="${th.id}"></i><span>${unlocked(th) ? th.name : `🔒 ${th.need}`}</span></button>`).join('');
+        $('tr-themes').innerHTML = THEMES.map(th => `<button type="button" class="tr-th${th.id === themeOf().id ? ' on' : ''}" data-th="${th.id}" ${unlocked(th) ? '' : 'disabled'} aria-pressed="${th.id === themeOf().id}" title="${unlocked(th) ? th.name : `Locked — earn ${lockText(th)}`}"><i data-ct="${th.id}"></i><span>${unlocked(th) ? th.name : `🔒 ${th.stars ? th.stars + '⭐' : th.need}`}</span></button>`).join('');
         $('tr-card').innerHTML =
             `<div class="tr-top"><div class="tr-avatar"><img crossorigin="anonymous" width="475" height="475" src="${art(s.avatar)}" alt="${esc(window.Dex.mon(s.avatar).name)}"></div>` +
             `<div><h3>${esc(s.name || 'TRAINER')}</h3><p>ID No. ${s.trainerId}</p><p>JOINED ${s.joined}</p></div></div>` +
             `<ul class="tr-badges">${(window.Dex.BADGES || []).map(b => { const on = s.badges.includes(b.id); return `<li class="${on ? 'on' : ''}" style="--b:${b.color}" title="${on ? b.en : 'Locked'}">${on ? b.glyph : '?'}</li>`; }).join('')}</ul>` +
-            `<ul class="tr-stats">${stat('BADGES', s.badges.length + ' / 8')}${stat('FAVOURITES', s.favs)}${stat('BOX', s.box)}${stat('QUIZ BEST', s.quiz)}${stat('BATTLES', `${s.wins}W ${s.losses}L`)}${stat('SHINIES', s.shinies)}${stat('LIVING DEX', s.living + ' / 1025')}${stat('TITLE', s.title)}</ul>` +
+            `<ul class="tr-stats">${stat('BADGES', s.badges.length + ' / 8')}${stat('FAVOURITES', s.favs)}${stat('BOX', s.box)}${stat('QUIZ BEST', s.quiz)}${stat('BATTLES', `${s.wins}W ${s.losses}L`)}${stat('SHINIES', s.shinies)}${stat('LIVING DEX', s.living + ' / 1025')}${stat('DAILY STARS', '⭐ ' + s.stars)}${stat('TITLE', s.title)}</ul>` +
             `<div class="tr-party">${s.party.length ? s.party.map(id => `<button type="button" data-open="${id}" title="${esc(window.Dex.mon(id).name)}"><img loading="lazy" crossorigin="anonymous" width="64" height="64" src="${art(id)}" alt="${esc(window.Dex.mon(id).name)}"></button>`).join('') : '<em>Build a party to show it here.</em>'}</div>`;
     }
 
@@ -91,7 +94,7 @@
         } catch { toast('That does not look like a Pokédex save file.'); }
     });
 
-    ['dex:living', 'dex:fav', 'dex:party', 'dex:catch', 'dex:battle', 'dex:quiz', 'dex:zap', 'dex:badge', 'dex:gen'].forEach(ev => document.addEventListener(ev, paint));
+    ['dex:stars', 'dex:living', 'dex:fav', 'dex:party', 'dex:catch', 'dex:battle', 'dex:quiz', 'dex:zap', 'dex:badge', 'dex:gen'].forEach(ev => document.addEventListener(ev, paint));
     new IntersectionObserver(([e]) => { if (e.isIntersecting) paint(); }, { rootMargin: '300px' }).observe($('trainer'));
     fillAvatars();
     paint();

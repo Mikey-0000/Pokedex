@@ -203,6 +203,7 @@
     function open(id) {
         current = id;
         window.Dex.living?.see(id);
+        document.dispatchEvent(new CustomEvent('dex:open', { detail: { id } }));
         shiny = false;
         anim = false;
         lang = 'en';
