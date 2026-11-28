@@ -133,7 +133,7 @@
         });
         ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
         /* stats */
-        const rows = [['BADGES', `${t.badges.length} / 8`], ['FAVOURITES', t.favs], ['BOX', t.box], ['QUIZ BEST', t.quiz], ['BATTLES', `${t.wins}W ${t.losses}L`], ['SHINIES', t.shinies], ['LIVING DEX', `${t.living || 0}/1025`]];
+        const rows = [['BADGES', `${t.badges.length} / 8`], ['FAVOURITES', t.favs], ['BOX', t.box], ['QUIZ BEST', t.quiz], ['BATTLES', `${t.wins}W ${t.losses}L`], ['SHINIES', t.shinies], ['LIVING DEX', `${t.living || 0}/1025`], ['TITLE', t.title || 'Newcomer']];
         rows.forEach(([k, v], i) => {
             const x = 400 + (i % 2) * 260, y = 318 + Math.floor(i / 2) * 36;
             ctx.fillStyle = INK; ctx.font = `10px ${PIX}`; ctx.fillText(k, x, y);

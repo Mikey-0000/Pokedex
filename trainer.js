@@ -25,7 +25,7 @@
         const battle = store.get('archive-battle', { w: 0, l: 0 });
         const hunts = store.get('archive-hunts', []) || [];
         return {
-            theme: themeOf().id, living: window.Dex.living?.total() || 0,
+            theme: themeOf().id, living: window.Dex.living?.total() || 0, streak: window.Dex.streak?.best || 0, title: window.Dex.streak?.title() || 'Newcomer',
             name: t.name, avatar: t.avatar, trainerId: t.trainerId, joined: t.joined,
             badges: [...(window.Dex.badgesEarned?.() || [])],
             favs: favs.size, box: (store.get('archive-box', []) || []).length,
@@ -45,7 +45,7 @@
             `<div class="tr-top"><div class="tr-avatar"><img crossorigin="anonymous" width="475" height="475" src="${art(s.avatar)}" alt="${esc(window.Dex.mon(s.avatar).name)}"></div>` +
             `<div><h3>${esc(s.name || 'TRAINER')}</h3><p>ID No. ${s.trainerId}</p><p>JOINED ${s.joined}</p></div></div>` +
             `<ul class="tr-badges">${(window.Dex.BADGES || []).map(b => { const on = s.badges.includes(b.id); return `<li class="${on ? 'on' : ''}" style="--b:${b.color}" title="${on ? b.en : 'Locked'}">${on ? b.glyph : '?'}</li>`; }).join('')}</ul>` +
-            `<ul class="tr-stats">${stat('BADGES', s.badges.length + ' / 8')}${stat('FAVOURITES', s.favs)}${stat('BOX', s.box)}${stat('QUIZ BEST', s.quiz)}${stat('BATTLES', `${s.wins}W ${s.losses}L`)}${stat('SHINIES', s.shinies)}${stat('LIVING DEX', s.living + ' / 1025')}</ul>` +
+            `<ul class="tr-stats">${stat('BADGES', s.badges.length + ' / 8')}${stat('FAVOURITES', s.favs)}${stat('BOX', s.box)}${stat('QUIZ BEST', s.quiz)}${stat('BATTLES', `${s.wins}W ${s.losses}L`)}${stat('SHINIES', s.shinies)}${stat('LIVING DEX', s.living + ' / 1025')}${stat('TITLE', s.title)}</ul>` +
             `<div class="tr-party">${s.party.length ? s.party.map(id => `<button type="button" data-open="${id}" title="${esc(window.Dex.mon(id).name)}"><img loading="lazy" crossorigin="anonymous" width="64" height="64" src="${art(id)}" alt="${esc(window.Dex.mon(id).name)}"></button>`).join('') : '<em>Build a party to show it here.</em>'}</div>`;
     }
 
