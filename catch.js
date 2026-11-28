@@ -23,6 +23,11 @@
             ? window.Dex.sortedAll().filter(p => box.has(p.id)).map(p => `<button type="button" class="box-btn" data-open="${p.id}" title="${esc(p.name)}"><img loading="lazy" crossorigin="anonymous" width="64" height="64" src="${art(p.id)}" alt="${esc(p.name)}"><span>${pad(p.id)}</span></button>`).join('')
             : '<p class="empty">Your Box is empty — go catch something!</p>';
     }
+    window.Dex.box = {
+        has: id => box.has(id), get ids() { return [...box]; },
+        add(id) { box.add(id); store.set('archive-box', [...box]); paintBox(); document.dispatchEvent(new CustomEvent('dex:catch', { detail: { total: box.size, traded: true } })); },
+        remove(id) { box.delete(id); store.set('archive-box', [...box]); paintBox(); }
+    };
     function paintBalls() {
         $('c-balls').textContent = `POKÉ BALLS ${'●'.repeat(balls)}${'○'.repeat(3 - balls)}`;
     }

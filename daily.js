@@ -45,6 +45,7 @@
         }
         save(); paint();
     }
+    document.addEventListener('dex:stars', e => { if (e.detail.stars !== stars) { stars = e.detail.stars; paint(); } });
     GOALS.forEach(g => document.addEventListener(g.ev, e => bump(g, e)));
     paint();
 })();
