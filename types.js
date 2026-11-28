@@ -37,7 +37,7 @@
     function paint() {
         picker.querySelectorAll('.chip').forEach(c => { const on = c.dataset.t === sel; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); });
         document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
-        const group = (label, cls, list) => `<div class="tc-group ${cls}"><h4>${label}</h4><div>${list.length ? list.map(tag).join('') : '<em>none</em>'}</div></div>`;
+        const group = (label, cls, list) => `<div class="tc-group ${cls}"><h3>${label}</h3><div>${list.length ? list.map(tag).join('') : '<em>none</em>'}</div></div>`;
         let html;
         if (mode === 'atk') {
             const by = v => ORDER.filter(d => one(sel, d) === v);

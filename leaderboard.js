@@ -15,7 +15,7 @@
 
     async function show(day, period = 'today') {
         box.hidden = false;
-        const head = `<h4>${TITLE[period]}</h4>`, t = tabs(period, [['today', 'TODAY'], ['week', 'WEEK'], ['all', 'ALL-TIME']]);
+        const head = `<h3 class="lb-h">${TITLE[period]}</h3>`, t = tabs(period, [['today', 'TODAY'], ['week', 'WEEK'], ['all', 'ALL-TIME']]);
         box.innerHTML = t + head + '<p>Loading…</p>';
         const bind = () => box.querySelectorAll('[data-p]').forEach(x => { x.onclick = () => show(day, x.dataset.p); });
         bind();
@@ -39,7 +39,7 @@
     function form(day, marks) {
         box.hidden = false;
         const saved = (store.get('archive-trainer', null) || {}).name || '';
-        box.innerHTML = `<h4>POST YOUR SCORE</h4><form id="lb-form" class="lb-form"><input id="lb-name" maxlength="14" minlength="2" required placeholder="Trainer name" value="${esc(saved)}" aria-label="Trainer name"><button type="submit" class="btn-sm">POST</button><button type="button" class="btn-sm" id="lb-skip">SKIP</button></form><p id="lb-msg" role="status"></p>`;
+        box.innerHTML = `<h3 class="lb-h">POST YOUR SCORE</h3><form id="lb-form" class="lb-form"><input id="lb-name" maxlength="14" minlength="2" required placeholder="Trainer name" value="${esc(saved)}" aria-label="Trainer name"><button type="submit" class="btn-sm">POST</button><button type="button" class="btn-sm" id="lb-skip">SKIP</button></form><p id="lb-msg" role="status"></p>`;
         $('lb-skip').onclick = () => show(day);
         $('lb-form').onsubmit = async e => {
             e.preventDefault();
@@ -61,7 +61,7 @@
     async function showTower(period = 'week') {
         if (!tbox) return;
         tbox.hidden = false;
-        const t = tabs(period, [['week', 'THIS WEEK'], ['all', 'ALL-TIME']]), head = `<h4>BATTLE TOWER · ${period === 'week' ? 'THIS WEEK' : 'ALL-TIME'}</h4>`;
+        const t = tabs(period, [['week', 'THIS WEEK'], ['all', 'ALL-TIME']]), head = `<h3 class="lb-h">BATTLE TOWER · ${period === 'week' ? 'THIS WEEK' : 'ALL-TIME'}</h3>`;
         tbox.innerHTML = t + head + '<p>Loading…</p>';
         const bind = () => tbox.querySelectorAll('[data-p]').forEach(x => { x.onclick = () => showTower(x.dataset.p); });
         bind();
@@ -74,7 +74,7 @@
     function towerForm(floors) {
         tbox.hidden = false;
         const saved = (store.get('archive-trainer', null) || {}).name || '';
-        tbox.innerHTML = `<h4>POST YOUR CLIMB — FLOOR ${floors}</h4><form id="tw-form" class="lb-form"><input id="tw-name" maxlength="14" minlength="2" required placeholder="Trainer name" value="${esc(saved)}" aria-label="Trainer name"><button type="submit" class="btn-sm">POST</button><button type="button" class="btn-sm" id="tw-skip">SKIP</button></form><p id="tw-msg" role="status"></p>`;
+        tbox.innerHTML = `<h3 class="lb-h">POST YOUR CLIMB — FLOOR ${floors}</h3><form id="tw-form" class="lb-form"><input id="tw-name" maxlength="14" minlength="2" required placeholder="Trainer name" value="${esc(saved)}" aria-label="Trainer name"><button type="submit" class="btn-sm">POST</button><button type="button" class="btn-sm" id="tw-skip">SKIP</button></form><p id="tw-msg" role="status"></p>`;
         $('tw-skip').onclick = () => showTower();
         $('tw-form').onsubmit = async e => {
             e.preventDefault(); $('tw-msg').textContent = 'Posting…';

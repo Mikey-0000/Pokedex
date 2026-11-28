@@ -623,7 +623,7 @@ dialog::backdrop { background: #000a; backdrop-filter: blur(3px); }
 .tc-result { margin-top: 18px; display: grid; gap: 14px; }
 .tc-title { font-size: 18px; }
 .tc-group { border: 3px solid var(--ink); background: var(--paper); padding: 12px 14px; border-left-width: 12px; }
-.tc-group h4 { margin: 0 0 8px; font-family: var(--font-pixel); font-size: 10px; }
+.tc-group h3 { margin: 0 0 8px; font-family: var(--font-pixel); font-size: 10px; }
 .tc-group.sup { border-left-color: #3fb95f; }
 .tc-group.half { border-left-color: #e5a100; }
 .tc-group.none { border-left-color: #e5484d; }
@@ -1332,3 +1332,5 @@ html[data-event="winter"] .top { box-shadow: 0 4px 0 #bfe3ff; } html[data-event=
 
 #offline-bar { position: sticky; top: 0; z-index: 200; padding: 8px 12px; background: #242424; color: #ffdb63; font-family: var(--font-pixel); font-size: 9px; text-align: center; border-bottom: 3px solid #ffdb63; } #offline-bar[hidden] { display: none; }
 .st-note { margin: 0; font-size: 12px; opacity: .85; }
+.lb-h { margin: 0 0 8px; font-family: var(--font-pixel); font-size: 10px; color: var(--red); }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; box-shadow: 0 0 0 2px var(--ink); }
