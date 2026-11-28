@@ -6,6 +6,15 @@
     const wait = ms => new Promise(r => setTimeout(r, ms));
     const stage = $('c-stage'), img = $('c-img'), ball = $('c-ball'), msg = $('c-msg');
 
+    stage.insertAdjacentHTML('afterbegin', '<div class="c-sky" aria-hidden="true"><i class="c-sun"></i><i class="c-cloud c1"></i><i class="c-cloud c2"></i><i class="c-cloud c3"></i><i class="c-stars"></i></div><div class="c-hills" aria-hidden="true"><i class="h1"></i><i class="h2"></i></div><div class="c-ground" aria-hidden="true"><i class="c-platform"></i></div><div class="c-fx" id="c-fx" aria-hidden="true"></div>');
+    const fx = $('c-fx');
+    const pulse = cls => { stage.classList.remove(cls); void stage.offsetWidth; stage.classList.add(cls); };
+    function burst(n = 18) {
+        fx.innerHTML = Array.from({ length: n }, (_, i) => {
+            const a = (i / n) * Math.PI * 2 + Math.random() * 0.3, d = 70 + Math.random() * 90;
+            return `<b style="--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d}px;--r:${Math.random() * 360}deg;--s:${0.7 + Math.random() * 0.9}">${i % 3 ? '✦' : '★'}</b>`;
+        }).join('');
+    }
     let wild = null, balls = 3, pos = 0, dir = 1, speed = 1, zone = { c: 0.5, w: 0.2 }, busy = true, visible = false, last = 0;
 
     function paintBox() {
@@ -30,6 +39,9 @@
         ball.className = 'c-ball';
         img.src = art(wild.id);
         img.alt = wild.name;
+        fx.innerHTML = '';
+        img.classList.remove('enter'); void img.offsetWidth; img.classList.add('enter');
+        pulse('c-appear');
         msg.textContent = `A wild ${wild.name.toUpperCase()} appeared!${hard ? ' ✦ LEGENDARY' : ''}${box.has(wild.id) ? '' : ' (NEW)'}`;
         paintBalls();
         busy = false;
@@ -63,10 +75,13 @@
         ball.hidden = false; ball.className = 'c-ball throw';
         await wait(750);
         stage.classList.add('sucked');
+        pulse('c-beam');
         ball.className = 'c-ball shake';
         await wait(1900);
         if (Math.random() < chance) {
             ball.className = 'c-ball done';
+            burst();
+            pulse('c-win');
             const fresh = !box.has(wild.id);
             box.add(wild.id);
             store.set('archive-box', [...box]);
