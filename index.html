@@ -56,6 +56,7 @@
         <script defer src="calc.js"></script>
         <script defer src="quiz.js"></script>
         <script defer src="leaderboard.js"></script>
+        <script defer src="home.js"></script>
         <script defer src="fx.js"></script>
         <noscript><style>#boot { display: none; }</style></noscript>
     </head>
@@ -111,10 +112,23 @@
                 </div>
                 <div class="hero-art">
                     <span class="halo" aria-hidden="true"></span>
-                    <button id="pika-btn" class="pika-btn" type="button" aria-label="Zap! Make Pikachu use Thunderbolt">
-                        <img id="hero-pika" width="475" height="475" crossorigin="anonymous" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" onerror="this.onerror=null;this.removeAttribute('crossorigin');this.src='images/pikachu.png'" alt="Pikachu">
-                    </button>
-                    <span class="hero-tip" aria-hidden="true">▲ TAP PIKACHU</span>
+                    <div class="dexdev" id="dexdev">
+                        <div class="dd-lid" aria-hidden="true"><span>ポケモン図鑑</span></div>
+                        <div class="dd-top" aria-hidden="true"><i class="dd-lens"></i><i class="dd-led r"></i><i class="dd-led y"></i><i class="dd-led g"></i></div>
+                        <div class="dd-screen">
+                            <button id="pika-btn" class="pika-btn" type="button" aria-label="Featured Pokémon: tap for details or a surprise">
+                                <img id="hero-pika" width="475" height="475" crossorigin="anonymous" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" onerror="this.onerror=null;this.removeAttribute('crossorigin');this.src='images/pikachu.png'" alt="Pikachu">
+                            </button>
+                            <i class="dd-scan" aria-hidden="true"></i>
+                        </div>
+                        <div class="dd-text" id="dd-text" role="status" aria-live="polite">A wild PIKACHU appeared!</div>
+                        <div class="dd-ctrl">
+                            <button type="button" id="dd-prev" aria-label="Previous Pokémon">◀</button>
+                            <span class="dd-dots" id="dd-dots" aria-hidden="true"></span>
+                            <button type="button" id="dd-next" aria-label="Next Pokémon">▶</button>
+                        </div>
+                    </div>
+                    <span class="hero-tip" id="hero-tip" aria-hidden="true">▲ TAP PIKACHU</span>
                 </div>
             </section>
             <section id="today" class="potd" aria-label="Pokémon of the day" data-group="dex" data-label="今日 · TODAY"></section>

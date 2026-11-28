@@ -41,7 +41,7 @@
         const milestone = zaps % 10 === 0 ? `  ★ ${zaps} ZAPS — FULLY CHARGED!` : '';
         toast(`⚡ ${lines[zaps % lines.length]}  THUNDERBOLT × ${zaps}${milestone}`);
     }
-    $('pika-btn').addEventListener('click', thunderbolt);
+    $('pika-btn').addEventListener('click', () => { if (!window.Dex.heroPika || window.Dex.heroPika()) thunderbolt(); });
 
     /* ---------- hero parallax ---------- */
     if (!reduceMotion && matchMedia('(hover: hover) and (pointer: fine)').matches) {
