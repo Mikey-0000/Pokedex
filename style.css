@@ -1127,3 +1127,4 @@ kbd { font-family: var(--font-pixel); font-size: 9px; background: var(--ink); co
 .q-bad .q-rays { background: repeating-conic-gradient(from 0deg at 50% 50%, #ff5c5c33 0 7deg, transparent 7deg 14deg); filter: none; }
 .q-bad.quiz-screen { background: radial-gradient(circle at 50% 48%, #8a3b4a 0, #5a2230 55%, #2a0f18 100%); }
 .q-good.quiz-screen { background: radial-gradient(circle at 50% 48%, #5fd49a 0, #1f8a63 55%, #0d4a3c 100%); }
+#toast.show { pointer-events: auto; }
