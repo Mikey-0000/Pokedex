@@ -76,6 +76,8 @@
         <script defer src="evosim.js"></script>
         <script defer src="teamcompare.js"></script>
         <script defer src="friends.js"></script>
+        <script defer src="showdown.js"></script>
+        <script defer src="doubles.js"></script>
         <script defer src="abilities.js"></script>
         <script defer src="tutor.js"></script>
         <script defer src="leaderboard.js"></script>
@@ -364,6 +366,24 @@
                     <button id="ct-go" class="btn-sm" type="button">ENTER THE CONTEST</button>
                 </div>
                 <div id="ct-stage" class="ct-stage" role="status" aria-live="polite" hidden></div>
+</section>
+            <section id="doubles" data-group="play" data-label="ダブル · DOUBLES">                <div class="heading">
+                    <div>
+                        <h2>ダブルバトル / DOUBLE BATTLE</h2>
+                        <small>TWO VS TWO · PICK TARGETS · ALL-FOE MOVES</small>
+                    </div>
+                    <b id="db-record"></b>
+                </div>
+                <div id="db-setup" class="ct-setup">
+                    <label>LEAD <select id="db-a" aria-label="First Pokémon"></select></label>
+                    <label>PARTNER <select id="db-b" aria-label="Second Pokémon"></select></label>
+                    <button id="db-go" class="btn-sm" type="button">START DOUBLE BATTLE</button>
+                </div>
+                <div id="db-arena" class="db-arena" hidden>
+                    <div id="db-field" class="db-field" aria-live="polite"></div>
+                    <div id="db-menu" class="db-menu"></div>
+                    <div id="db-log" class="db-log" role="log"></div>
+                </div>
 </section>
             <section id="hunt" data-group="play" data-label="色違い · SHINY HUNT">                <div class="heading">
                     <div>

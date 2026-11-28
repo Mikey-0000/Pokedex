@@ -478,4 +478,5 @@
     document.addEventListener('dex:gen', fillSelects);
     fillSelects();
     recPaint();
+    window.Dex.battleLib = { build, damage, moveInfo, NAT, ITEMS, TM, rand, setFor, sets: () => sets() };
 })();

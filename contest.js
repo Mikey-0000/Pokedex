@@ -11,7 +11,7 @@
     };
     /* each Pokémon has a fixed nature (from its number); its boosted stat leans it toward one category */
     const NAT_CAT = { atk: 'cool', spe: 'cool', spa: 'beauty', spd: 'smart', def: 'tough' };
-    const natureOf = id => { const names = Object.keys(window.Dex.NAT || {}); return names.length ? names[(id * 7 + 3) % names.length] : null; };
+    const natureOf = id => { const ov = (store.get('archive-natures', {}) || {})[id]; if (ov && window.Dex.NAT?.[ov]) return ov; const names = Object.keys(window.Dex.NAT || {}); return names.length ? names[(id * 7 + 3) % names.length] : null; };
     const natBonus = (id, cat) => { const n = natureOf(id), v = n && window.Dex.NAT[n]; if (!v || !v.length) return 0; return (NAT_CAT[v[0]] === cat ? 6 : 0) - (NAT_CAT[v[1]] === cat ? 4 : 0); };
     window.Dex.natureOf = natureOf;
     let rib = store.get('archive-ribbons', {}) || {};
