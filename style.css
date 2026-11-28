@@ -1014,3 +1014,9 @@ kbd { font-family: var(--font-pixel); font-size: 9px; background: var(--ink); co
     .mk { stroke-linecap: round; }
 }
 @media (max-width: 700px) { .map-pick { width: 100%; } .map-pick select { flex: 1; } }
+@media (max-width: 700px) {
+    .map-svg { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .map-svg svg { min-width: 700px; }
+    .map-hint-m { display: block; }
+}
+.map-hint-m { display: none; margin: 6px 0 0; font-size: 12px; opacity: .7; }
