@@ -1002,3 +1002,15 @@ kbd { font-family: var(--font-pixel); font-size: 9px; background: var(--ink); co
 .quiz-board li span { flex: 1; } .quiz-board small { font-size: 10px; letter-spacing: 1px; }
 .lb-form { display: flex; gap: 8px; flex-wrap: wrap; } .lb-form input { flex: 1; min-width: 140px; padding: 8px; font: inherit; border: 3px solid var(--ink); background: #fff; color: #242424; }
 #lb-msg { margin-top: 6px; font-size: 13px; }
+
+/* ---------- touch & small-screen polish ---------- */
+.map-pick { flex-wrap: wrap; max-width: 100%; } .map-pick select { max-width: 100%; min-width: 0; }
+@media (pointer: coarse), (max-width: 700px) {
+    .ball { width: 40px; height: 40px; right: 8px; top: 6px; }
+    .chip, .mv-btn, #sound, #theme, .btn-sm { min-height: 40px; }
+    #sound, #theme { min-width: 40px; }
+    .chip { padding-inline: 12px; display: inline-flex; align-items: center; }
+    .calc-row input, .calc-top input, .map-pick select { min-height: 40px; font-size: 16px; }
+    .mk { stroke-linecap: round; }
+}
+@media (max-width: 700px) { .map-pick { width: 100%; } .map-pick select { flex: 1; } }
