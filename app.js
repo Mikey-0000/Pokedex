@@ -270,6 +270,7 @@ renderFavs();
 /* ---------- offline support ---------- */
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     addEventListener('load', () => navigator.serviceWorker.register('sw.js').then(reg => {
+        Dex.swReg = reg;
         const ask = () => {
             Dex.toast('✨ New version ready — tap to reload', 60000);
             const t = document.getElementById('toast');

@@ -34,7 +34,7 @@
                 ${row('DIM THE CATCH SCENE', `<input id="st-dim" type="checkbox"${S.dim ? ' checked' : ''}>`, 'st-dim')}
             </div>
             <div class="st-group"><h4>LANGUAGE</h4>
-                ${row('POKÉDEX LANGUAGE', `<select id="st-lang">${opts(window.Dex.LANGS || [['en', 'English']], lang)}</select>`, 'st-lang')}
+                ${row('POKÉDEX & MENU LANGUAGE', `<select id="st-lang">${opts(window.Dex.LANGS || [['en', 'English']], lang)}</select>`, 'st-lang')}
             </div>
             <div class="st-group"><h4>OFFLINE</h4>
                 <p class="st-note" id="st-off-note">Pokémon you have looked at already work offline. To use a whole generation with no connection, save it here.</p>
@@ -48,6 +48,7 @@
                 ${row('RESTORE', '<input id="st-code" placeholder="Paste a code…" aria-label="Backup code" autocomplete="off"> <button type="button" class="btn-sm" id="st-import">RESTORE</button>')}
                 ${row('OR A FILE', '<input id="st-file" type="file" accept="application/json,.json" aria-label="Backup file">')}
                 <p id="st-bk-msg" role="status" class="st-note"></p>
+                ${row('APP', `<button type="button" class="btn-sm" id="st-install"${window.Dex.pwa?.canInstall() ? '' : ' hidden'}>⬇ INSTALL APP</button> <button type="button" class="btn-sm" id="st-update">CHECK FOR UPDATES</button> <small id="st-pwa-note">${window.Dex.pwa?.installed() ? 'Installed ✔' : ''}</small>`)}
             </div>`;
         $('st-sound-slot').append($('sound')); $('st-music-slot').append($('music')); $('st-theme-slot').append($('theme'));
     }
