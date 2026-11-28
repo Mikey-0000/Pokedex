@@ -1316,3 +1316,7 @@ html.hc body { --muted: #000; } html.hc a, html.hc button { text-decoration-thic
 .tr-th i[data-ct="neon"] { background: linear-gradient(135deg, #00e5ff, #ff2bd6); } .tr-th i[data-ct="galaxy"] { background: linear-gradient(135deg, #2a1a6b, #8a3ffc, #ff7ad9); }
 .tr-card[data-ct="neon"] { background: #0e0b1f; color: #f2f0ff; border-color: #00e5ff; box-shadow: 8px 8px 0 #ff2bd6, 0 0 24px #00e5ff88; --brand: #00e5ff; --red: #00e5ff; --ink: #f2f0ff; --paper: #1a1438; }
 .tr-card[data-ct="galaxy"] { background: radial-gradient(circle at 30% 20%, #4b2fb5, #140f2e 70%); color: #efe8ff; border-color: #c7a6ff; box-shadow: 8px 8px 0 #4b2fb5, 0 0 28px #8a3ffc88; --brand: #c7a6ff; --red: #c7a6ff; --ink: #efe8ff; --paper: #1c1440; }
+
+.b-setup .b-nuz { display: flex; align-items: center; gap: 8px; font-size: 12px; min-height: 40px; grid-column: 1 / -1; } .b-nuz input { width: 24px; height: 24px; accent-color: var(--brand); }
+.tw-grave { margin: 0 0 10px; padding: 8px 10px; border: 3px dashed var(--ink); font-size: 12px; } .tw-grave[hidden] { display: none; } .tw-grave span { text-transform: capitalize; }
+.b-info small { display: block; }
