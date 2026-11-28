@@ -38,6 +38,16 @@
         { say: 'This is where the real trainers get separated from the rest.', team: l => [18, 65, 130, 59, l[2]] },
         { say: 'Final battle! I will be Champion, you watch.', team: l => [18, 65, 112, 103, 130, l[2]] }
     ];
+    /* Elite Four + Champion: unlocked after all 8 badges, beaten in order */
+    const ELITE = [
+        { leader: 'Lorelei', type: 'ice', city: 'Elite Four', team: [87, 91, 80, 124, 131] },
+        { leader: 'Bruno', type: 'fighting', city: 'Elite Four', team: [95, 107, 106, 95, 68] },
+        { leader: 'Agatha', type: 'ghost', city: 'Elite Four', team: [94, 42, 93, 24, 94] },
+        { leader: 'Lance', type: 'dragon', city: 'Elite Four', team: [130, 148, 148, 142, 149] },
+        { leader: 'Champion Blue', type: 'normal', city: 'Indigo Plateau', team: null, champ: true }
+    ];
+    let eliteDone = store.get('archive-elite', 0) | 0;
+    const eliteObj = i => { const e = ELITE[i]; return { id: 'elite' + i, elite: true, stage: i, leader: e.leader, city: e.city, type: e.type, team: e.team || RIVAL[4].team(LINES[rivalLine]) }; };
     let rivalDone = store.get('archive-rival', 0) | 0;
     const rivalObj = i => ({ id: 'rival' + i, rival: true, stage: i, leader: 'Rival Blue', city: 'Pallet Town', type: 'normal', team: RIVAL[i].team(LINES[rivalLine]) });
     let weather = 'clear';
@@ -284,13 +294,14 @@
         enter(me, foe); if (!keepFoe) enter(foe, me); paintSide(me); paintSide(foe);
         busy = false; paintMoves(); window.Dex.sound?.play('ball');
     }
-    async function startTower(gymIdx, rivalStage) {
-        const gym = Number.isInteger(rivalStage) ? rivalObj(rivalStage) : Number.isInteger(gymIdx) ? GYMS[gymIdx] : null;
+    async function startTower(gymIdx, rivalStage, eliteStage) {
+        const gym = Number.isInteger(eliteStage) ? eliteObj(eliteStage) : Number.isInteger(rivalStage) ? rivalObj(rivalStage) : Number.isInteger(gymIdx) ? GYMS[gymIdx] : null;
         if (Number.isInteger(rivalStage)) gymIdx = rivalStage * 2;
+        if (Number.isInteger(eliteStage)) gymIdx = 7 + eliteStage;
         const party = window.Dex.party.ids;
         if (!party.length) return toast('Build a party first (Team section) — you need at least one Pokémon.');
         $('battle-setup').hidden = true; $('arena').hidden = false; $('b-log').innerHTML = ''; $('b-moves').innerHTML = '<p class="pf-wait">Preparing your party…</p>';
-        try { tower = { floor: 1, gym, gymIdx, nuz: !gym && $('b-nuz').checked, team: await Promise.all(party.map(id => build(id, 1, { nature: rand(Object.keys(NAT)), item: $('b-item').value, moves: setFor(id) }))) }; }
+        try { tower = { floor: 1, gym, gymIdx, nuz: !gym && $('b-nuz').checked, team: await Promise.all(party.map(id => build(id, 1, { nature: window.Dex.natureOf?.(id) || rand(Object.keys(NAT)), item: $('b-item').value, moves: setFor(id) }))) }; }
         catch { toast('Battle stats need an internet connection.'); $('arena').hidden = true; $('battle-setup').hidden = false; return; }
         await towerFloor(0);
     }
@@ -321,7 +332,20 @@
         $('b-moves').innerHTML = '<button type="button" class="b-move" data-act="new"><b>LEAVE</b><small>BACK TO SETUP</small></button>';
         $('tw-hud').hidden = false; $('tw-hud').textContent = `⚔ RIVAL BEATEN — ${rivalDone} / ${RIVAL.length}`;
     }
+    function eliteWin() {
+        const g = tower.gym, s = g.stage;
+        if (s + 1 > eliteDone) { eliteDone = s + 1; store.set('archive-elite', eliteDone); }
+        const last = s === ELITE.length - 1;
+        log(last ? `${g.leader}: "You are the new Champion!"` : `${g.leader} is defeated!`);
+        window.Dex.sound?.force('ribbon'); toast(last ? '🏆 YOU ARE THE CHAMPION!' : `🎖 ${g.leader} defeated!`, 5000);
+        if (last) window.Dex.addStars?.(3);
+        document.dispatchEvent(new CustomEvent('dex:elite', { detail: { stage: s, champion: last } }));
+        tower = null; paintGyms();
+        $('b-moves').innerHTML = (!last ? `<button type="button" class="b-move" data-elite-go="${s + 1}"><b>NEXT</b><small>${ELITE[s + 1].leader.toUpperCase()}</small></button>` : '') + '<button type="button" class="b-move" data-act="new"><b>LEAVE</b><small>BACK TO SETUP</small></button>';
+        $('tw-hud').hidden = false; $('tw-hud').textContent = last ? '🏆 CHAMPION OF THE INDIGO PLATEAU' : `🎖 ELITE FOUR ${eliteDone} / 4`;
+    }
     function gymWin() {
+        if (tower.gym.elite) return eliteWin();
         if (tower.gym.rival) return rivalWin();
         const g = tower.gym, i = tower.gymIdx;
         if (!gyms.includes(g.id)) { gyms.push(g.id); store.set('archive-gyms', gyms); }
@@ -334,6 +358,11 @@
     }
     function endGym() {
         const g = tower.gym, i = tower.gymIdx;
+        if (g.elite) {
+            log(`${g.leader} wins this time. Train up and try again!`); window.Dex.sound?.force('bad'); tower = null;
+            $('b-moves').innerHTML = `<button type="button" class="b-move" data-elite-go="${g.stage}"><b>REMATCH</b><small>${g.leader.toUpperCase()}</small></button><button type="button" class="b-move" data-act="new"><b>LEAVE</b><small>BACK TO SETUP</small></button>`;
+            $('tw-hud').hidden = false; $('tw-hud').textContent = `🏟 LOST TO ${g.leader.toUpperCase()}`; return;
+        }
         if (g.rival) {
             const s = g.stage; log('Rival Blue: "Ha! Too easy. Come back when you are stronger."'); window.Dex.sound?.force('bad'); tower = null;
             $('b-moves').innerHTML = `<button type="button" class="b-move" data-rival-go="${s}"><b>REMATCH</b><small>RIVAL BLUE</small></button><button type="button" class="b-move" data-act="new"><b>LEAVE</b><small>BACK TO SETUP</small></button>`;
@@ -351,8 +380,17 @@
         box.innerHTML = `<b>RIVAL BLUE</b><small>PALLET TOWN · FIGHT ${Math.min(rivalDone + 1, RIVAL.length)} OF ${RIVAL.length}${all ? ' · ALL BEATEN ✔' : ''}</small>` +
             `<button type="button" class="btn-sm" data-rival-go="${next}" ${ok ? '' : 'disabled'}>${all ? '✔ REMATCH' : ok ? 'BATTLE' : `🔒 NEEDS ${need} BADGES`}</button>`;
     }
+    function paintElite() {
+        let box = $('elite-box');
+        if (!box) { box = document.createElement('div'); box.id = 'elite-box'; box.className = 'gyms-wrap elite'; $('rival-box').after(box); }
+        const unlocked = gyms.length >= 8;
+        box.innerHTML = `<h3 class="lb-h">ELITE FOUR &amp; CHAMPION ${unlocked ? '' : '🔒 (NEEDS 8 BADGES)'}</h3><div class="gym-list">` + ELITE.map((e, i) => {
+            const done = i < eliteDone, open = unlocked && i <= eliteDone;
+            return `<div class="gym${done ? ' done' : ''}"><b>${esc(e.leader.toUpperCase())}</b><small>${esc(e.city)} · <span class="tag t-${e.type}">${e.type.toUpperCase()}</span></small><button type="button" class="btn-sm" data-elite-go="${i}" ${open ? '' : 'disabled'}>${done ? '✔ REMATCH' : open ? 'CHALLENGE' : '🔒 LOCKED'}</button></div>`;
+        }).join('') + '</div>';
+    }
     function paintGyms() {
-        paintRival();
+        paintRival(); paintElite();
         $('gym-list').innerHTML = GYMS.map((g, i) => {
             const done = gyms.includes(g.id), open = i === 0 || gyms.includes(GYMS[i - 1].id);
             return `<div class="gym${done ? ' done' : ''}"><b>${esc(g.leader.toUpperCase())}</b><small>${esc(g.city)} · <span class="tag t-${g.type}">${g.type.toUpperCase()}</span></small>` +
@@ -412,7 +450,7 @@
     $('b-me').addEventListener('change', () => { $('mv-pick').hidden = true; });
 
     $('b-tower').addEventListener('click', () => startTower());
-    document.addEventListener('click', e => { const g = e.target.closest('[data-gym-go]'); if (g && !g.disabled) startTower(+g.dataset.gymGo); const r = e.target.closest('[data-rival-go]'); if (r && !r.disabled) startTower(undefined, +r.dataset.rivalGo); });
+    document.addEventListener('click', e => { const g = e.target.closest('[data-gym-go]'); if (g && !g.disabled) startTower(+g.dataset.gymGo); const r = e.target.closest('[data-rival-go]'); if (r && !r.disabled) startTower(undefined, +r.dataset.rivalGo); const el = e.target.closest('[data-elite-go]'); if (el && !el.disabled) startTower(undefined, undefined, +el.dataset.eliteGo); });
     paintGyms();
     $('tw-grave').addEventListener('click', e => { if (e.target.id === 'tw-revive') { store.set('archive-grave', []); paintGrave(); toast('Everyone is back — add them to your party again.'); } });
     paintGrave();

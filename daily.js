@@ -21,6 +21,7 @@
     if (!st || st.day !== today) st = { day: today, p: {}, done: false };
     let stars = +store.get('archive-stars', 0) || 0;
     window.Dex.stars = () => stars;
+    window.Dex.addStars = n => { stars += n; store.set('archive-stars', stars); document.dispatchEvent(new CustomEvent('dex:stars', { detail: { stars } })); };
     const save = () => store.set('archive-goals', st);
 
     const box = document.createElement('section');

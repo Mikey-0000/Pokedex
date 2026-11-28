@@ -32,7 +32,7 @@
         $('c-balls').textContent = `POKÉ BALLS ${'●'.repeat(balls)}${'○'.repeat(3 - balls)}`;
     }
     function spawn() {
-        wild = window.Dex.wish?.pick(data, 0.25) || data[Math.floor(Math.random() * data.length)];
+        wild = (window.Dex.bag?.takeLure() && data.filter(p => !box.has(p.id))[Math.floor(Math.random() * Math.max(1, data.filter(p => !box.has(p.id)).length))]) || window.Dex.wish?.pick(data, 0.25) || data[Math.floor(Math.random() * data.length)];
         balls = 3;
         const hard = wild.legendary;
         zone = { c: 0.2 + Math.random() * 0.6, w: hard ? 0.09 : 0.2 };
@@ -74,8 +74,10 @@
         const d = Math.abs(pos - zone.c);
         const hard = wild.legendary;
         const grade = d <= zone.w / 2 ? 'GREAT THROW!' : d <= zone.w ? 'NICE THROW!' : 'POOR THROW…';
-        const chance = d <= zone.w / 2 ? (hard ? 0.45 : 0.9) : d <= zone.w ? (hard ? 0.12 : 0.5) : (hard ? 0.03 : 0.15);
-        msg.textContent = grade;
+        const boost = window.Dex.bag?.takeBoost();
+        const chance0 = d <= zone.w / 2 ? (hard ? 0.45 : 0.9) : d <= zone.w ? (hard ? 0.12 : 0.5) : (hard ? 0.03 : 0.15);
+        const chance = Math.min(0.97, chance0 * (boost?.mult || 1) + (boost?.add || 0));
+        msg.textContent = boost ? `${grade} (${boost.label})` : grade;
         window.Dex.sound?.play('ball');
         ball.hidden = false; ball.className = 'c-ball throw';
         await wait(750);

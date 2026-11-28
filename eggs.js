@@ -38,6 +38,7 @@
             `<div class="egg-row">${st.eggs.length ? st.eggs.map(e => `<div class="egg ${e.left <= 1 ? 'ready' : ''}"${e.parents ? ` title="From ${esc(e.parents)}${e.move ? ' · inherited ' + esc(e.move) : ''}"` : ''}><i aria-hidden="true">🥚</i><span>${e.left} DAY${e.left === 1 ? '' : 'S'}</span>${e.parents ? '<small>DAYCARE</small>' : ''}</div>`).join('') : '<p class="empty">No eggs right now — one arrives tomorrow.</p>'}</div>` +
             (st.recent.length ? `<div class="hatched"><b>HATCHED:</b> ${st.recent.map(r => `<img class="${r.shiny ? 'shiny' : ''}" loading="lazy" crossorigin="anonymous" src="${r.shiny ? `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/${r.id}.png` : art(r.id)}" alt="${esc(window.Dex.mon(r.id).name)}${r.shiny ? ' (shiny)' : ''}" title="${esc(window.Dex.mon(r.id).name)}">`).join('')}</div>` : '');
     }
+    window.Dex.eggWarm = n => { advance(n); save(); paint(); };
     window.Dex.eggAdd = egg => { if (st.eggs.length >= 3) return false; st.eggs.push(egg); save(); paint(); return true; };
     window.Dex.eggFull = () => st.eggs.length >= 3;
     paint();

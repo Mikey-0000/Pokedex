@@ -71,6 +71,11 @@
         <script defer src="daycare.js"></script>
         <script defer src="contest.js"></script>
         <script defer src="keys.js"></script>
+        <script defer src="bag.js"></script>
+        <script defer src="spotlight.js"></script>
+        <script defer src="evosim.js"></script>
+        <script defer src="teamcompare.js"></script>
+        <script defer src="friends.js"></script>
         <script defer src="abilities.js"></script>
         <script defer src="tutor.js"></script>
         <script defer src="leaderboard.js"></script>
@@ -464,6 +469,20 @@
                 </div>
                 <p id="tu-status" class="st-note" role="status"></p>
                 <div id="tu-out" class="tu-out"></div>
+</section>
+            <section id="evosim" data-group="tools" data-label="しんか · EVOLUTION LAB">                <div class="heading">
+                    <div>
+                        <h2>しんか / EVOLUTION LAB</h2>
+                        <small>STEP THROUGH A FAMILY · SEE STATS AND MOVES CHANGE</small>
+                    </div>
+                    <b id="es-count"></b>
+                </div>
+                <div class="filters">
+                    <label class="tu-pick">POKÉMON <select id="es-mon" aria-label="Pokémon family to explore"></select></label>
+                </div>
+                <p id="es-status" class="st-note" role="status"></p>
+                <div id="es-chain" class="es-chain" role="tablist" aria-label="Evolution stages"></div>
+                <div id="es-out" class="es-out" aria-live="polite"></div>
 </section>
             <section id="items" data-group="tools" data-label="どうぐ · ITEMS">                <div class="heading">
                     <div>
