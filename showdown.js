@@ -39,7 +39,13 @@
             if (nat) { const k = Object.keys(window.Dex.NAT || {}).find(n => n.toLowerCase() === nat.toLowerCase()); if (k) nats[sp.id] = k; }
             const mv = lines.filter(l => l.startsWith('-')).map(l => slug(l.slice(1))).filter(Boolean).slice(0, 4);
             if (mv.length && L) {
-                const infos = (await Promise.all(mv.map(m => L.moveInfo(m).catch(() => null)))).filter(i => i && i.power && i.cat !== 'status');
+                let legal = null;
+                try { legal = new Set(((await window.Dex.getPokemon(sp.id)).moves || []).map(m => m.move.name)); } catch { /* offline: cannot check */ }
+                const ok = legal ? mv.filter(m => legal.has(m)) : mv;
+                if (legal && ok.length < mv.length) notes.push(`${sp.name} cannot learn ${mv.filter(m => !legal.has(m)).map(title).join(', ')}`);
+                const raw = await Promise.all(ok.map(m => L.moveInfo(m).catch(() => null)));
+                const infos = raw.filter(i => i && i.power && i.cat !== 'status');
+                if (raw.some(i => i && (!i.power || i.cat === 'status'))) notes.push(`${sp.name}: status moves are not used in battles`);
                 if (infos.length) sets[sp.id] = infos;
             }
         }
@@ -47,7 +53,7 @@
         store.set('archive-natures', nats); store.set('archive-moveset', sets);
         [...(window.Dex.party.ids)].forEach(id => window.Dex.party.toggle(id));
         found.forEach(id => window.Dex.party.toggle(id));
-        msg(`Imported ${found.length} Pokémon.${notes.length ? ' Skipped: ' + notes.join('; ') : ''} Natures and damaging moves were applied.`);
+        msg(`Imported ${found.length} Pokémon.${notes.length ? ' Skipped: ' + notes.join('; ') : ''} Natures and legal damaging moves were applied.`);
         toast('Team imported!');
     }
     box.addEventListener('click', async e => {

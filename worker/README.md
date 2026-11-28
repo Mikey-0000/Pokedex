@@ -28,3 +28,5 @@ Run `worker/schema.sql` once to create all tables.
 ## Source of truth
 
 `index.js` here is the reference implementation (origins come from `ALLOWED_ORIGINS`). The copy deployed through the Cloudflare dashboard is a compact hand-typed equivalent with the allowed origins hard-coded; behaviour and endpoints are identical. If you change the Worker, deploy this file with `wrangler deploy`.
+
+`deployed.js` is a snapshot of what is live right now (taken from the Cloudflare dashboard). If `index.js` and `deployed.js` ever behave differently, `deployed.js` is what visitors get.

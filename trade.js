@@ -13,7 +13,7 @@
         <div class="trade-cols">
             <form id="tr-offer" class="trade-box"><b>OFFER</b>
                 <label>YOUR POKÉMON <select id="tr-mon"></select></label>
-                <label>YOUR NAME <input id="tr-name" maxlength="14" minlength="2" required></label>
+                <label>YOUR NAME <input id="trade-name" maxlength="14" minlength="2" required></label>
                 <button class="btn-sm" type="submit">GET A TRADE CODE</button></form>
             <form id="tr-accept" class="trade-box"><b>ACCEPT</b>
                 <label>FRIEND'S CODE <input id="tr-code" maxlength="6" minlength="6" required autocapitalize="characters" autocomplete="off" pattern="[A-Za-z2-9]{6}"></label>
@@ -30,7 +30,7 @@
         $('tr-mon').innerHTML = o; $('tr-mon2').innerHTML = o;
     };
     fill();
-    $('tr-name').value = (store.get('archive-trainer', null) || {}).name || '';
+    $('trade-name').value = (store.get('archive-trainer', null) || {}).name || '';
     document.addEventListener('dex:catch', fill);
 
     const post = async (path, body) => { const r = await fetch(`${api}${path}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...body, client }) }); return { ok: r.ok, status: r.status, data: await r.json().catch(() => ({})) }; };
@@ -58,7 +58,7 @@
         const mon = +$('tr-mon').value; if (!mon) return toast('Catch something first — your Box is empty.');
         out.textContent = 'Creating code…';
         try {
-            const r = await post('/trade', { mon, name: $('tr-name').value.trim() });
+            const r = await post('/trade', { mon, name: $('trade-name').value.trim() });
             if (!r.ok) throw r;
             pend = { code: r.data.code, mon }; store.set('archive-trade', pend); showPending(); clearInterval(timer); timer = setInterval(poll, 8000);
         } catch (x) { out.textContent = x.status === 429 ? 'You have too many open offers. Wait for one to finish.' : 'Could not create a code. Use a 2–14 letter name and check your connection.'; }
@@ -78,7 +78,7 @@
             out.innerHTML = `<p class="cov-note"><b>${esc(t.offerer)}</b> offers <b>${esc(nm(t.offer))}</b> <img width="56" height="56" crossorigin="anonymous" src="${art(t.offer)}" alt=""> for your <b>${esc(nm(mine))}</b>. <button type="button" class="btn-sm" id="tr-go">TRADE!</button> <button type="button" class="btn-sm" id="tr-no">NO THANKS</button></p>`;
             $('tr-no').onclick = () => { out.textContent = 'Trade declined.'; };
             $('tr-go').onclick = async () => {
-                const a = await post('/trade/accept', { code, mon: mine, name: ($('tr-name').value.trim() || 'Trainer') });
+                const a = await post('/trade/accept', { code, mon: mine, name: ($('trade-name').value.trim() || 'Trainer') });
                 if (a.ok) swap(mine, a.data.offer, a.data.offerer);
                 else out.textContent = a.status === 409 ? 'Someone else got there first.' : 'The trade could not be completed. Check the name is 2–14 letters.';
             };
