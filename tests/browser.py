@@ -69,7 +69,7 @@ with sync_playwright() as p:
     check('interface language switches', 'JUGAR' in pg.inner_text('nav'))
     pg.set_viewport_size({'width': 375, 'height': 800}); pg.wait_for_timeout(300)
     wide = []
-    for h in ['home', 'favourites', 'team', 'battle', 'catch', 'quiz', 'contest', 'doubles', 'story', 'moves', 'abilities', 'tutor', 'evosim', 'trainer']:
+    for h in ['home', 'favourites', 'team', 'battle', 'catch', 'quiz', 'contest', 'doubles', 'story', 'moves', 'abilities', 'tutor', 'evosim', 'trainer', 'map']:
         pg.evaluate("location.hash='#%s'" % h); pg.wait_for_timeout(250)
         if pg.evaluate("document.documentElement.scrollWidth") > 376: wide.append(h)
     check('no sideways scrolling on a 375px phone ' + str(wide), not wide)

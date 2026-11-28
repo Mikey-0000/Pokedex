@@ -1377,3 +1377,4 @@ html[data-event="winter"] .top { box-shadow: 0 4px 0 #bfe3ff; } html[data-event=
 .fb-wrap { overflow-x: auto; max-width: 100%; }
 .ct-setup label { flex: 1 1 180px; min-width: 0; } .ct-setup input, .ct-setup select, .tc input, .tc textarea, .ct-friends input { min-width: 0 !important; width: 100%; max-width: 100%; box-sizing: border-box; } .tc textarea { font-size: 13px; }
 @media (max-width: 600px) { .db-side { flex-wrap: wrap; } .db-mon { min-width: 0; flex: 1 1 120px; } .ct-cmp li { grid-template-columns: 1fr 60px 24px 60px; } .es-stats { min-width: 0; width: 100%; } }
+.map-pick { max-width: 100%; display: block; } .map-pick select { max-width: 100%; min-width: 0; width: 100%; box-sizing: border-box; }
