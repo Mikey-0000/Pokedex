@@ -22,6 +22,22 @@
     }
     window.Dex.party = { get ids() { return party; }, has: id => party.includes(id), toggle, label };
 
+    /* who to add: resists the party's worst shared weaknesses and hits the types it cannot hit */
+    function suggestions(holes, missing, rows) {
+        if (party.length >= 6) return '';
+        const worst = rows.filter(r => r.weak > r.res).sort((a, b) => (b.weak - b.res) - (a.weak - a.res)).slice(0, 4).map(r => r.a);
+        const scored = data.filter(p => !party.includes(p.id) && !p.legendary).map(p => {
+            let s = 0;
+            for (const h of holes) { const x = mult(h, p.types); s += x === 0 ? 4 : x < 1 ? 3 : x > 1 ? -2 : 0; }
+            for (const w of worst) { const x = mult(w, p.types); s += x === 0 ? 2 : x < 1 ? 1.5 : x > 1 ? -1 : 0; }
+            for (const m of missing) if (p.types.some(t => mult(t, [m]) > 1)) s += 1.5;
+            return { p, s: s + (favs.has(p.id) ? 0.5 : 0) };
+        }).sort((a, b) => b.s - a.s || a.p.id - b.p.id).slice(0, 6).filter(x => x.s > 0);
+        if (!scored.length) return '';
+        return '<h3 class="sub">SUGGESTED ADDITIONS</h3><p class="cov-note">These cover your gaps best:</p><div class="team-pick">' +
+            scored.map(({ p }) => `<button type="button" class="pick-btn" data-add="${p.id}" title="Add ${esc(p.name)} — ${p.types.join('/')}"><img loading="lazy" crossorigin="anonymous" width="48" height="48" src="${art(p.id)}" alt="">${esc(p.name)} ${p.types.map(tag).join('')}</button>`).join('') + '</div>';
+    }
+
     function analyse() {
         const box = $('team-analysis');
         if (!party.length) { box.innerHTML = '<p class="empty">Add Pokémon to see weaknesses and coverage.</p>'; return; }
@@ -42,7 +58,8 @@
             (holes.length ? `<p class="cov-note bad">⚠ Shared weaknesses with no answer: ${holes.map(tag).join(' ')}</p>` : '<p class="cov-note good">✓ No type threatens your party without a resistance.</p>') +
             '<h3 class="sub">OFFENCE — WHAT YOU HIT HARD</h3>' +
             `<p class="cov-note">Your types hit <b>${covered.length} / 18</b> types super effectively.</p>` +
-            (missing.length ? `<p class="cov-note">Not covered: ${missing.map(tag).join(' ')}</p>` : '<p class="cov-note good">✓ Full coverage!</p>');
+            (missing.length ? `<p class="cov-note">Not covered: ${missing.map(tag).join(' ')}</p>` : '<p class="cov-note good">✓ Full coverage!</p>') +
+            suggestions(holes, missing, rows);
     }
 
     function paint() {

@@ -1305,3 +1305,5 @@ html.hc body { --muted: #000; } html.hc a, html.hc button { text-decoration-thic
 .card[data-fav] { position: relative; } .card.dragging { opacity: .4; } .card[draggable="true"] { cursor: grab; }
 .mv-fav { position: absolute; left: 6px; bottom: 6px; display: flex; gap: 4px; z-index: 3; }
 .mv-fav button { min-width: 40px; min-height: 40px; font-size: 14px; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); }
+
+.evo-step { display: grid; gap: 2px; justify-items: start; } .evo-req { font-family: var(--font-pixel); font-size: 7px; line-height: 1.5; max-width: 150px; opacity: .85; text-transform: capitalize; }

@@ -149,11 +149,30 @@
     }
 
     const idOf = url => +url.match(/\/pokemon-species\/(\d+)\//)[1];
-    const tree = n => ({ id: idOf(n.species.url), slug: n.species.name, kids: n.evolves_to.map(tree) });
+    const nice = s => String(s).replace(/-/g, ' ');
+    function evoReq(list) {
+        const d = list && list[0]; if (!d) return '';
+        const bits = [];
+        if (d.min_level) bits.push(`Lv ${d.min_level}`);
+        if (d.item) bits.push(nice(d.item.name));
+        if (d.trigger?.name === 'trade') bits.push(d.held_item ? `trade holding ${nice(d.held_item.name)}` : 'trade');
+        else if (d.held_item) bits.push(`holding ${nice(d.held_item.name)}`);
+        if (d.min_happiness) bits.push('high friendship');
+        if (d.min_affection) bits.push('high affection');
+        if (d.known_move) bits.push(`knows ${nice(d.known_move.name)}`);
+        if (d.known_move_type) bits.push(`knows a ${d.known_move_type.name} move`);
+        if (d.location) bits.push(`at ${nice(d.location.name)}`);
+        if (d.time_of_day) bits.push(d.time_of_day);
+        if (d.gender) bits.push(d.gender === 1 ? 'female' : 'male');
+        if (d.trigger?.name === 'use-item' && !d.item) bits.push('use item');
+        if (d.trigger?.name === 'shed') bits.push('empty slot + Poké Ball');
+        return bits.join(' · ') || (d.trigger ? nice(d.trigger.name) : '');
+    }
+    const tree = n => ({ id: idOf(n.species.url), slug: n.species.name, req: evoReq(n.evolution_details), kids: n.evolves_to.map(tree) });
     const evoHTML = (n, here) =>
         `<div class="evo-node"><button type="button" class="evo-btn${n.id === here ? ' here' : ''}" data-goto="${n.id}" aria-label="View ${esc(window.Dex.mon(n.id, n.slug).name)}">` +
         `<img loading="lazy" width="64" height="64" crossorigin="anonymous" src="${art(n.id)}" alt=""><span>${esc(window.Dex.mon(n.id, n.slug).name)}</span></button>` +
-        (n.kids.length ? `<span class="evo-arrow" aria-hidden="true">›</span><div class="evo-kids">${n.kids.map(k => evoHTML(k, here)).join('')}</div>` : '') +
+        (n.kids.length ? `<span class="evo-arrow" aria-hidden="true">›</span><div class="evo-kids">${n.kids.map(k => `<div class="evo-step">${k.req ? `<small class="evo-req">${esc(k.req)}</small>` : ''}${evoHTML(k, here)}</div>`).join('')}</div>` : '') +
         `</div>`;
 
     async function paintEvolution(id, species) {
