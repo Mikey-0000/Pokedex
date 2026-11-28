@@ -43,6 +43,11 @@
             </div>
             <div class="st-group"><h4>DATA</h4>
                 ${row('TRAINER SAVE FILE', '<a class="btn-sm" href="#trainer" id="st-save">OPEN TRAINER CARD</a>')}
+                <p class="st-note">Your progress lives in this browser. Back it up to move it to another device — no account needed.</p>
+                ${row('BACK UP', '<button type="button" class="btn-sm" id="st-export">⬇ DOWNLOAD FILE</button> <button type="button" class="btn-sm" id="st-copycode">COPY CODE</button>')}
+                ${row('RESTORE', '<input id="st-code" placeholder="Paste a code…" aria-label="Backup code" autocomplete="off"> <button type="button" class="btn-sm" id="st-import">RESTORE</button>')}
+                ${row('OR A FILE', '<input id="st-file" type="file" accept="application/json,.json" aria-label="Backup file">')}
+                <p id="st-bk-msg" role="status" class="st-note"></p>
             </div>`;
         $('st-sound-slot').append($('sound')); $('st-music-slot').append($('music')); $('st-theme-slot').append($('theme'));
     }
