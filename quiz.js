@@ -17,8 +17,19 @@
     const seed = () => { let h = 2166136261; for (const c of dayKey()) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
     const shuffle = (a, r) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-    function makeRound(r, avoid) {
-        const pick = () => data[Math.floor(r() * data.length)];
+    const PACKS = {
+        all: { n: 'ALL POKÉMON', f: () => true },
+        legendary: { n: 'LEGENDARIES', f: p => p.legendary },
+        starters: { n: 'STARTERS', f: p => [1, 4, 7, 152, 155, 158, 252, 255, 258, 387, 390, 393, 495, 498, 501, 650, 653, 656, 722, 725, 728, 810, 813, 816, 906, 909, 912].includes(p.id) },
+        eevee: { n: 'EEVEE FAMILY', f: p => [133, 134, 135, 136, 196, 197, 470, 471, 700].includes(p.id) },
+        fossil: { n: 'FOSSILS', f: p => [138, 139, 140, 141, 142, 345, 346, 347, 348, 408, 409, 410, 411, 564, 565, 566, 567, 696, 697, 698, 699].includes(p.id) },
+        dual: { n: 'DUAL TYPES', f: p => p.types.length === 2 }
+    };
+    let pack = store.get('archive-quizpack', 'all');
+    const packFn = () => { if (pack.startsWith('type:')) { const t = pack.slice(5); return p => p.types.includes(t); } return (PACKS[pack] || PACKS.all).f; };
+    function makeRound(r, avoid, pool) {
+        const src = pool && pool.length >= 4 ? pool : data;
+        const pick = () => src[Math.floor(r() * src.length)];
         let correct = pick();
         while (avoid && avoid(correct)) correct = pick();
         const choices = [correct];
@@ -64,7 +75,8 @@
             if (!daily || daily.i >= 5) return;
             return show(daily.rounds[daily.i]);
         }
-        show(makeRound(Math.random, c => c.id === last));
+        const pool = data.filter(packFn());
+        show(makeRound(Math.random, c => c.id === last, pool));
     }
 
     function dailySummary() {
@@ -155,6 +167,16 @@
         hint.disabled = true;
     });
     $('quiz-cry').addEventListener('click', () => { if (answer) window.Dex.sound.cry(answer.id); });
+    const sel = $('quiz-pack');
+    function fillPacks() {
+        const types = [...new Set(data.flatMap(p => p.types))].sort();
+        sel.innerHTML = Object.entries(PACKS).map(([k, v]) => `<option value="${k}">${v.n}</option>`).join('') + `<optgroup label="BY TYPE">${types.map(t => `<option value="type:${t}">${t.toUpperCase()} TYPES</option>`).join('')}</optgroup>`;
+        if (![...sel.options].some(o => o.value === pack)) pack = 'all';
+        sel.value = pack;
+    }
+    fillPacks();
+    document.addEventListener('dex:gen', () => { fillPacks(); if (mode !== 'daily') { score = 0; streak = 0; paint(); round(); } });
+    sel.addEventListener('change', () => { pack = sel.value; store.set('archive-quizpack', pack); const n = data.filter(packFn()).length; if (n < 4) { toast(`Only ${n} Pokémon in this pack for this generation — mixing in others.`); } if (mode !== 'daily') { score = 0; streak = 0; paint(); round(); } });
     document.querySelector('.quiz-modes').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.mode !== mode) setMode(b.dataset.mode); });
 
     let visible = false;

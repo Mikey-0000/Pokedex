@@ -146,6 +146,25 @@
         return c;
     }
 
+    async function towerCard(floors, ids, best) {
+        await fonts();
+        const imgs = await Promise.all(ids.map(id => loadImg(art(id)).catch(() => null)));
+        const c = Object.assign(document.createElement('canvas'), { width: 960, height: 540 });
+        const ctx = c.getContext('2d');
+        const g = ctx.createLinearGradient(0, 0, 960, 540); g.addColorStop(0, '#1b1f2e'); g.addColorStop(1, '#4b2fb5'); ctx.fillStyle = g; ctx.fillRect(0, 0, 960, 540);
+        for (let i = 0; i < 60; i++) { ctx.fillStyle = `rgba(255,255,255,${0.15 + (i % 5) * 0.07})`; ctx.fillRect((i * 97) % 960, (i * 53) % 540, 3, 3); }
+        round(ctx, 22, 22, 916, 496, 16); ctx.lineWidth = 6; ctx.strokeStyle = '#ffd84a'; ctx.stroke();
+        ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#ffd84a'; ctx.font = `bold 34px ${JP}`; ctx.fillText('バトルタワー', 56, 84);
+        ctx.fillStyle = '#fff'; ctx.font = `14px ${PIX}`; ctx.fillText('BATTLE TOWER', 290, 80);
+        ctx.fillStyle = '#fff'; ctx.font = `12px ${PIX}`; ctx.fillText('FLOORS CLEARED', 56, 160);
+        ctx.fillStyle = '#ffd84a'; ctx.font = `96px ${PIX}`; ctx.fillText(String(floors), 56, 270);
+        ctx.fillStyle = '#ffffffcc'; ctx.font = `11px ${PIX}`; ctx.fillText(`PERSONAL BEST: ${best}`, 56, 312);
+        ids.slice(0, 6).forEach((id, i) => { const x = 360 + (i % 3) * 190, y = 120 + Math.floor(i / 3) * 190; medallion(ctx, x + 70, y + 70, 64, TYPE_COLORS[window.Dex.mon(id).types[0]]); if (imgs[i]) ctx.drawImage(imgs[i], x + 12, y + 12, 116, 116); ctx.fillStyle = '#fff'; ctx.font = `10px ${PIX}`; ctx.textAlign = 'center'; ctx.fillText(window.Dex.mon(id).name.toUpperCase(), x + 70, y + 160); ctx.textAlign = 'left'; });
+        ctx.fillStyle = '#ffffffaa'; ctx.font = `9px ${PIX}`; ctx.textAlign = 'right'; ctx.fillText('MIKEY-0000.GITHUB.IO/POKEDEX', 904, 496); ctx.textAlign = 'left';
+        return c;
+    }
+    window.Dex.saveTowerCard = (floors, ids, best) => run(() => towerCard(floors, ids, best), `battle-tower-floor-${floors}.png`);
+
     async function run(task, name) {
         toast('Drawing your card…');
         try { await save(await task(), name); toast('Card saved! 📥'); window.Dex.sound?.play('ok'); }

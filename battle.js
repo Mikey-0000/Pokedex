@@ -33,6 +33,7 @@
     const wait = ms => new Promise(r => setTimeout(r, window.Dex.reduceMotion ? Math.min(ms, 150) : ms));
     let rec = store.get('archive-battle', { w: 0, l: 0 });
     let me, foe, busy = true, ids = [0, 0];
+    let lastRun = null;
     let tower = null; // { floor, team: [mon], pick }
     let tbest = +(store.get('archive-tower', { best: 0 }).best) || 0;
 
@@ -337,7 +338,8 @@
         log(`The run ends on floor ${tower.floor}. You cleared ${floors}.`);
         window.Dex.sound?.force('bad');
         document.dispatchEvent(new CustomEvent('dex:tower', { detail: { floors } }));
-        $('b-moves').innerHTML = '<button type="button" class="b-move" data-act="tower-again"><b>CLIMB AGAIN</b><small>SAME PARTY, FLOOR 1</small></button><button type="button" class="b-move" data-act="new"><b>LEAVE</b><small>BACK TO SETUP</small></button>';
+        $('b-moves').innerHTML = '<button type="button" class="b-move" data-act="tower-again"><b>CLIMB AGAIN</b><small>SAME PARTY, FLOOR 1</small></button><button type="button" class="b-move" data-act="tower-card"><b>⬇ SAVE RUN CARD</b><small>SHARE YOUR CLIMB</small></button><button type="button" class="b-move" data-act="new"><b>LEAVE</b><small>BACK TO SETUP</small></button>';
+        lastRun = { floors, ids: tower.team.map(m => m.id) };
         const keepHud = floors; tower = null; $('tw-hud').hidden = false; $('tw-hud').textContent = `▲ RUN OVER · ${keepHud} FLOOR${keepHud === 1 ? '' : 'S'} CLEARED · BEST ${tbest}`;
     }
     /* ---------- choose your own moves ---------- */
@@ -378,6 +380,7 @@
     $('b-moves').addEventListener('click', e => {
         const p = e.target.closest('[data-pick]'); if (p && tower) { const swap = tower.mode === 'swap'; towerFloor(+p.dataset.pick, swap); }
         else if (e.target.closest('[data-act="tower-again"]')) startTower();
+        else if (e.target.closest('[data-act="tower-card"]') && lastRun) window.Dex.saveTowerCard(lastRun.floors, lastRun.ids, tbest);
     });
 
     $('b-start').addEventListener('click', () => {

@@ -64,6 +64,8 @@
         <script defer src="daily.js"></script>
         <script defer src="events.js"></script>
         <script defer src="trade.js"></script>
+        <script defer src="eggs.js"></script>
+        <script defer src="contest.js"></script>
         <script defer src="leaderboard.js"></script>
         <script defer src="home.js"></script>
         <script defer src="fx.js"></script>
@@ -295,6 +297,7 @@
                     </div>
                     <b id="quiz-score">SCORE 0 · STREAK 0 · BEST 0</b>
                 </div>
+                <label class="quiz-pack">QUESTION PACK <select id="quiz-pack" aria-label="Quiz question pack"></select></label>
                 <div class="quiz-modes" role="group" aria-label="Quiz mode">
                     <button type="button" data-mode="silhouette" aria-pressed="true">SILHOUETTE</button>
                     <button type="button" data-mode="cry" aria-pressed="false">NAME THAT CRY</button>
@@ -335,6 +338,20 @@
                     </div>
                     <div id="hl-b" class="hl-card"></div>
                 </div>
+</section>
+            <section id="contest" data-group="play" data-label="コンテスト · CONTEST">                <div class="heading">
+                    <div>
+                        <h2>コンテスト / CONTEST</h2>
+                        <small>THREE ROUNDS: APPEAL · PERFORMANCE · TRAINER QUIZ</small>
+                    </div>
+                    <b id="ct-ribbons">RIBBONS 0</b>
+                </div>
+                <div id="ct-setup" class="ct-setup">
+                    <label>YOUR POKÉMON <select id="ct-mon"></select></label>
+                    <label>CATEGORY <select id="ct-cat"><option value="cool">COOL</option><option value="beauty">BEAUTIFUL</option><option value="cute">CUTE</option><option value="smart">SMART</option><option value="tough">TOUGH</option></select></label>
+                    <button id="ct-go" class="btn-sm" type="button">ENTER THE CONTEST</button>
+                </div>
+                <div id="ct-stage" class="ct-stage" role="status" aria-live="polite" hidden></div>
 </section>
             <section id="hunt" data-group="play" data-label="色違い · SHINY HUNT">                <div class="heading">
                     <div>
