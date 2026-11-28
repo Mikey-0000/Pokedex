@@ -1203,3 +1203,22 @@ kbd { font-family: var(--font-pixel); font-size: 9px; background: var(--ink); co
 .lv-cell.own { background: color-mix(in srgb, #3fb95f 22%, var(--paper)); border-color: #1f7a3a; }
 .lv-cell em { position: absolute; right: 3px; top: 2px; font-style: normal; color: #1f7a3a; font-size: 12px; }
 .lv-cell:hover { transform: translateY(-2px); box-shadow: 3px 3px 0 var(--ink); }
+
+/* ---------- trainer card designs ---------- */
+.tr-themes-wrap { display: grid; gap: 6px; } .tr-th-h { font-family: var(--font-pixel); font-size: 8px; opacity: .8; }
+.tr-themes { display: flex; flex-wrap: wrap; gap: 8px; }
+.tr-th { display: grid; justify-items: center; gap: 4px; padding: 6px; min-width: 64px; background: var(--paper); color: var(--ink); border: 3px solid var(--ink); font-family: var(--font-pixel); font-size: 7px; min-height: 40px; }
+.tr-th i { width: 44px; height: 26px; border: 2px solid var(--ink); display: block; }
+.tr-th.on { background: var(--yellow); color: #242424; } .tr-th:disabled { opacity: .55; cursor: not-allowed; }
+.tr-th i[data-ct="classic"], .tr-card[data-ct="classic"] { --ct1: var(--brand); }
+.tr-th i[data-ct="ocean"] { background: linear-gradient(135deg, #1d6fd6, #38c6e8); } .tr-th i[data-ct="sunset"] { background: linear-gradient(135deg, #ff7a18, #e83b6b); }
+.tr-th i[data-ct="forest"] { background: linear-gradient(135deg, #2f9e6a, #1b5e3f); } .tr-th i[data-ct="holo"] { background: linear-gradient(135deg, #ff5ea8, #ffd84a, #5fe08a, #4ac8ff, #a77bff); }
+.tr-th i[data-ct="champion"] { background: linear-gradient(135deg, #d9a400, #fff0a8); border-color: #1b1f2e; } .tr-th i[data-ct="classic"] { background: linear-gradient(135deg, var(--brand), #fbf8ec); }
+.tr-card[data-ct="ocean"] { background: linear-gradient(135deg, #eaf6ff, #c6ebff); border-color: #10243d; box-shadow: 8px 8px 0 #1d5fb8; --brand: #1d5fb8; --red: #1d5fb8; }
+.tr-card[data-ct="sunset"] { background: linear-gradient(135deg, #fff1e6, #ffd0c2); border-color: #3a1620; box-shadow: 8px 8px 0 #d2371f; --brand: #d2371f; --red: #d2371f; }
+.tr-card[data-ct="forest"] { background: linear-gradient(135deg, #eef8ef, #c9ead2); border-color: #10281c; box-shadow: 8px 8px 0 #1f7a45; --brand: #1f7a45; --red: #1f7a45; }
+.tr-card[data-ct="holo"] { position: relative; background: linear-gradient(135deg, #f6f3ff, #e7ddff); border-color: #1d1633; box-shadow: 8px 8px 0 #6b3fd4; --brand: #6b3fd4; --red: #6b3fd4; overflow: hidden; }
+.tr-card[data-ct="holo"]::after { content: ''; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: color-dodge; opacity: .35; background: linear-gradient(115deg, transparent 20%, #ff5ea8aa 35%, #ffd84aaa 45%, #5fe08aaa 55%, #4ac8ffaa 65%, transparent 80%) 0 0 / 250% 100%; animation: holoSweep 5s ease-in-out infinite; }
+.tr-card[data-ct="champion"] { background: linear-gradient(135deg, #1b1f2e, #2b3150); color: #f4efdf; border-color: #ffd84a; box-shadow: 8px 8px 0 #7a5d00, 0 0 28px #ffd84a66; --brand: #ffd84a; --red: #ffd84a; --ink: #f4efdf; --paper: #232842; }
+@keyframes holoSweep { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .tr-card[data-ct="holo"]::after { animation: none; } }

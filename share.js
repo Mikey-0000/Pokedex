@@ -108,37 +108,41 @@
         const [avatar, ...party] = await Promise.all([loadImg(art(t.avatar)).catch(() => null), ...ids.map(id => loadImg(art(id)).catch(() => null))]);
         const c = Object.assign(document.createElement('canvas'), { width: 960, height: 600 });
         const ctx = c.getContext('2d');
-        const brand = getComputedStyle(document.documentElement).getPropertyValue('--brand').trim() || '#b62930';
-        ctx.fillStyle = brand; ctx.fillRect(0, 0, 960, 600);
-        round(ctx, 22, 22, 916, 556, 16); ctx.fillStyle = '#fbf8ec'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = '#242424'; ctx.stroke();
+        const th = (window.Dex.CARD_THEMES || []).find(x => x.id === t.theme) || { bg: ['', ''], paper: '#fbf8ec', ink: '#242424', accent: '' };
+        const base = getComputedStyle(document.documentElement).getPropertyValue('--brand').trim() || '#b62930';
+        const brand = th.accent || base, INK = th.ink || '#242424';
+        if (th.bg[0]) { const g = ctx.createLinearGradient(0, 0, 960, 600); g.addColorStop(0, th.bg[0]); g.addColorStop(1, th.bg[1]); ctx.fillStyle = g; } else ctx.fillStyle = base;
+        ctx.fillRect(0, 0, 960, 600);
+        if (th.foil) { for (let i = 0; i < 40; i++) { ctx.fillStyle = `hsla(${i * 9}, 90%, 65%, .18)`; ctx.fillRect(i * 24, 0, 12, 600); } }
+        round(ctx, 22, 22, 916, 556, 16); ctx.fillStyle = th.paper; ctx.fill(); ctx.lineWidth = th.gold ? 10 : 6; ctx.strokeStyle = th.gold ? '#ffd84a' : INK; ctx.stroke();
         ctx.fillStyle = brand; ctx.font = `bold 30px ${JP}`; ctx.textBaseline = 'alphabetic'; ctx.fillText('トレーナーカード', 52, 78);
-        ctx.fillStyle = '#242424'; ctx.font = `12px ${PIX}`; ctx.fillText('TRAINER CARD', 300, 74);
+        ctx.fillStyle = INK; ctx.font = `12px ${PIX}`; ctx.fillText('TRAINER CARD', 300, 74);
         ctx.textAlign = 'right'; ctx.fillText(`ID No. ${t.trainerId}`, 908, 74); ctx.textAlign = 'left';
         medallion(ctx, 170, 250, 110, TYPE_COLORS.electric);
         if (avatar) ctx.drawImage(avatar, 70, 150, 200, 200);
-        ctx.fillStyle = '#242424'; ctx.font = `bold 34px ${JP}`; ctx.fillText(t.name || 'トレーナー', 52, 420);
-        ctx.font = `10px ${PIX}`; ctx.fillStyle = '#242424aa'; ctx.fillText(`JOINED ${t.joined}`, 52, 448);
+        ctx.fillStyle = INK; ctx.font = `bold 34px ${JP}`; ctx.fillText(t.name || 'トレーナー', 52, 420);
+        ctx.font = `10px ${PIX}`; ctx.fillStyle = INK; ctx.fillText(`JOINED ${t.joined}`, 52, 448);
         /* badges */
         window.Dex.BADGES.forEach((b, i) => {
             const cx = 400 + (i % 4) * 88, cy = 150 + Math.floor(i / 4) * 96, on = t.badges.includes(b.id);
             ctx.beginPath();
             for (let k = 0; k < 6; k++) { const a = Math.PI / 3 * k - Math.PI / 2; ctx[k ? 'lineTo' : 'moveTo'](cx + 36 * Math.cos(a), cy + 36 * Math.sin(a)); }
-            ctx.closePath(); ctx.fillStyle = on ? b.color : '#cfcabb'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#242424'; ctx.stroke();
+            ctx.closePath(); ctx.fillStyle = on ? b.color : '#cfcabb'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
             ctx.fillStyle = on ? '#fff' : '#8a8576'; ctx.font = `24px ${JP}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
             ctx.fillText(on ? b.glyph : '?', cx, cy + 2);
         });
         ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
         /* stats */
-        const rows = [['BADGES', `${t.badges.length} / 8`], ['FAVOURITES', t.favs], ['BOX', t.box], ['QUIZ BEST', t.quiz], ['BATTLES', `${t.wins}W ${t.losses}L`], ['SHINIES', t.shinies]];
+        const rows = [['BADGES', `${t.badges.length} / 8`], ['FAVOURITES', t.favs], ['BOX', t.box], ['QUIZ BEST', t.quiz], ['BATTLES', `${t.wins}W ${t.losses}L`], ['SHINIES', t.shinies], ['LIVING DEX', `${t.living || 0}/1025`]];
         rows.forEach(([k, v], i) => {
             const x = 400 + (i % 2) * 260, y = 318 + Math.floor(i / 2) * 36;
-            ctx.fillStyle = '#242424'; ctx.font = `10px ${PIX}`; ctx.fillText(k, x, y);
+            ctx.fillStyle = INK; ctx.font = `10px ${PIX}`; ctx.fillText(k, x, y);
             ctx.fillStyle = brand; ctx.font = `14px ${PIX}`; ctx.fillText(String(v), x + 130, y);
         });
         /* party */
-        ctx.fillStyle = '#242424'; ctx.font = `10px ${PIX}`; ctx.fillText('PARTY', 52, 500);
+        ctx.fillStyle = INK; ctx.font = `10px ${PIX}`; ctx.fillText('PARTY', 52, 500);
         party.forEach((img, i) => { if (img) ctx.drawImage(img, 130 + i * 108, 440, 100, 100); });
-        ctx.textAlign = 'right'; ctx.fillStyle = '#242424aa'; ctx.font = `9px ${PIX}`; ctx.fillText('MIKEY-0000.GITHUB.IO/POKEDEX', 908, 560);
+        ctx.textAlign = 'right'; ctx.fillStyle = INK; ctx.font = `9px ${PIX}`; ctx.fillText('MIKEY-0000.GITHUB.IO/POKEDEX', 908, 560);
         return c;
     }
 
