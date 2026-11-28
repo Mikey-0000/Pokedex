@@ -77,6 +77,28 @@
         save();
         toast('A fresh random party!');
     });
+    /* share links: #team=25,6,9 */
+    const shareUrl = () => `${location.origin}${location.pathname}#team=${party.join(',')}`;
+    $('team-link').addEventListener('click', async () => {
+        if (!party.length) return toast('Add some Pokémon to your party first.');
+        try { await navigator.clipboard.writeText(shareUrl()); toast('🔗 Team link copied — send it to a friend!'); }
+        catch { toast(shareUrl(), 7000); }
+    });
+    function incoming(ids) {
+        const bar = $('team-incoming');
+        bar.hidden = false;
+        bar.innerHTML = `<b>A FRIEND SHARED A PARTY</b><span class="ti-mons">${ids.map(id => `<img width="48" height="48" crossorigin="anonymous" src="${window.Dex.art(id)}" alt="${esc(window.Dex.mon(id).name)}" title="${esc(window.Dex.mon(id).name)}">`).join('')}</span>` +
+            `<button type="button" class="btn-sm" id="ti-use">USE THIS PARTY</button><button type="button" class="btn-sm" id="ti-no">DISMISS</button>`;
+        $('ti-use').onclick = () => { party = ids; save(); bar.hidden = true; toast('Shared party loaded!'); };
+        $('ti-no').onclick = () => { bar.hidden = true; };
+        setTimeout(() => $('team').scrollIntoView({ behavior: window.Dex.reduceMotion ? 'auto' : 'smooth' }), 400);
+    }
+    const m = location.hash.match(/^#team=([\d,]+)$/);
+    if (m) {
+        const ids = [...new Set(m[1].split(',').map(Number))].filter(n => Number.isInteger(n) && n >= 1 && n <= 1025).slice(0, 6);
+        history.replaceState(null, '', location.pathname + location.search + '#team');
+        if (ids.length) setTimeout(() => incoming(ids), 600);
+    }
     document.addEventListener('dex:fav', paint);
     paint();
 })();

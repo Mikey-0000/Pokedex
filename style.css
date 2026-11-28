@@ -1222,3 +1222,15 @@ kbd { font-family: var(--font-pixel); font-size: 9px; background: var(--ink); co
 .tr-card[data-ct="champion"] { background: linear-gradient(135deg, #1b1f2e, #2b3150); color: #f4efdf; border-color: #ffd84a; box-shadow: 8px 8px 0 #7a5d00, 0 0 28px #ffd84a66; --brand: #ffd84a; --red: #ffd84a; --ink: #f4efdf; --paper: #232842; }
 @keyframes holoSweep { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
 @media (prefers-reduced-motion: reduce) { .tr-card[data-ct="holo"]::after { animation: none; } }
+
+/* ---------- higher / lower ---------- */
+.hl { display: grid; grid-template-columns: 1fr minmax(150px, 220px) 1fr; gap: 14px; align-items: center; }
+.hl-card { display: grid; justify-items: center; gap: 6px; padding: 14px; background: var(--paper); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); text-align: center; transition: background .3s; }
+.hl-card img { width: min(160px, 100%); height: auto; } .hl-card b { font-family: var(--font-pixel); font-size: 10px; }
+.hl-val { font-family: var(--font-pixel); font-size: 22px; color: var(--brand); }
+.hl-card.win { background: #bfe8c4; color: #242424; } .hl-card.lose { background: #f3b5b5; color: #242424; }
+.hl-mid { display: grid; gap: 10px; justify-items: center; text-align: center; } .hl-mid .button { width: 100%; min-height: 44px; }
+.hl-stat { font-family: var(--font-pixel); font-size: 14px; padding: 6px 10px; background: var(--yellow); color: #242424; border: 3px solid var(--ink); }
+.team-incoming { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px; margin-bottom: 12px; background: var(--yellow); color: #242424; border: 3px solid var(--ink); }
+.team-incoming[hidden] { display: none; } .team-incoming b { font-family: var(--font-pixel); font-size: 9px; } .ti-mons { display: flex; gap: 2px; }
+@media (max-width: 640px) { .hl { grid-template-columns: 1fr 1fr; } .hl-mid { grid-column: 1 / -1; grid-row: 1; } }

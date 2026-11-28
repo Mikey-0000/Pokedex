@@ -56,6 +56,7 @@
         <script defer src="map.js"></script>
         <script defer src="calc.js"></script>
         <script defer src="quiz.js"></script>
+        <script defer src="hilo.js"></script>
         <script defer src="leaderboard.js"></script>
         <script defer src="home.js"></script>
         <script defer src="fx.js"></script>
@@ -173,11 +174,13 @@
                     </div>
                     <b id="team-count">0 / 6</b>
                 </div>
+                <div id="team-incoming" class="team-incoming" hidden></div>
                 <div id="team-slots" class="slots"></div>
                 <div class="team-actions">
                     <button id="team-random" class="btn-sm" type="button">RANDOM TEAM</button>
                     <button id="team-clear" class="btn-sm" type="button">CLEAR</button>
                     <button id="team-card" class="btn-sm" type="button">⬇ SAVE PARTY CARD</button>
+                    <button id="team-link" class="btn-sm" type="button">🔗 COPY TEAM LINK</button>
                 </div>
                 <h3 class="sub">FROM YOUR FAVOURITES</h3>
                 <div id="team-pick" class="pick"></div>
@@ -282,6 +285,24 @@
                     </div>
                 </div>
             </section>
+            <section id="hilo" data-group="play" data-label="ハイ&ロー · HIGHER/LOWER">                <div class="heading">
+                    <div>
+                        <h2>ハイ＆ロー / HIGHER OR LOWER</h2>
+                        <small>IS THE MYSTERY POKÉMON'S STAT HIGHER OR LOWER?</small>
+                    </div>
+                    <b id="hl-score">STREAK 0 · BEST 0</b>
+                </div>
+                <div class="hl">
+                    <div id="hl-a" class="hl-card"></div>
+                    <div class="hl-mid">
+                        <b id="hl-stat" class="hl-stat">—</b>
+                        <button id="hl-up" class="button" type="button" disabled>▲ HIGHER</button>
+                        <button id="hl-down" class="button" type="button" disabled>▼ LOWER</button>
+                        <p id="hl-msg" role="status">Loading stats…</p>
+                    </div>
+                    <div id="hl-b" class="hl-card"></div>
+                </div>
+</section>
             <section id="hunt" data-group="play" data-label="色違い · SHINY HUNT">                <div class="heading">
                     <div>
                         <h2>色違いハンター / SHINY HUNT</h2>
