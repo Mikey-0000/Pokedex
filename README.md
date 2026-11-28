@@ -110,3 +110,7 @@ Data, artwork and cries from [PokéAPI](https://pokeapi.co). Unofficial fan proj
 - CI runs a syntax check, `tests/smoke.mjs`, and a Playwright click-through (`tests/browser.py`) before deploying.
 - **Also:** trophy shelf on the trainer card, keyboard shortcuts (press `?`), abilities explorer, move tutor planner, wishlist, rival battles that unlock with badges, friend ribbon codes, alternate forms (Mega/Gigantamax/regional), a daycare that produces eggs with inherited moves, and backup/restore of all progress (file or code) from Settings.
 - **More:** Elite Four & Champion (after 8 badges), daily spotlight, item bag, evolution lab, team comparison, friend board (codes, no accounts), Showdown-format team text, double battles, story mode, install/update controls, and a translated menu for the nine Pokédex languages.
+
+## Build
+
+The repository serves as-is (separate script files, handy for development). GitHub Pages is deployed from `node tools/build.mjs`, which bundles all scripts into one `app.bundle.js` (about 335 KB, roughly 100 KB gzipped) and updates the service worker's precache list to match. The browser test runs against that built output.

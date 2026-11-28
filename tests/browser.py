@@ -1,7 +1,7 @@
 """Click-through test: loads the site with a faked PokéAPI and checks key features work without JS errors."""
 import pathlib, sys
 from playwright.sync_api import sync_playwright
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = pathlib.Path(__import__('os').environ.get('SITE') or pathlib.Path(__file__).resolve().parent.parent)
 STATS = ['hp', 'attack', 'defense', 'special-attack', 'special-defense', 'speed']
 def api(r):
     u = r.request.url
