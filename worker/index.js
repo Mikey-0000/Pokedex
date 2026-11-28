@@ -12,6 +12,7 @@ export default {
         if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
         const url = new URL(req.url);
         if (url.pathname === '/tower') return tower(req, env, url, h);
+        if (url.pathname === '/trade' || url.pathname === '/trade/accept') return trade(req, env, url, h);
         if (url.pathname !== '/scores') return json({ ok: true, service: 'pokedex-leaderboard', try: '/scores?day=YYYY-M-D' }, 200, h);
 
         if (req.method === 'GET') {
@@ -69,4 +70,43 @@ async function tower(req, env, url, h) {
         return json({ ok: true }, 200, h);
     }
     return json({ error: 'method' }, 405, h);
+}
+
+/* Friend-code trades. One person offers a Pokémon and gets a 6-character code; a friend enters the code and offers one back.
+   Ownership is not verified server-side — it is a friendly swap, not a secure exchange. Rows expire after 7 days. */
+const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const MON = n => Number.isInteger(n) && n >= 1 && n <= 1025;
+async function trade(req, env, url, h) {
+    if (req.method === 'GET') {
+        const code = (url.searchParams.get('code') || '').toUpperCase();
+        if (!/^[A-Z2-9]{6}$/.test(code)) return json({ error: 'bad code' }, 400, h);
+        const r = await env.DB.prepare('SELECT code, offer, offerer, status, reply, replier, client FROM trades WHERE code = ?').bind(code).first();
+        if (!r) return json({ error: 'not found' }, 404, h);
+        return json({ code: r.code, offer: r.offer, offerer: r.offerer, status: r.status, reply: r.reply, replier: r.replier, mine: (url.searchParams.get('client') || '') === r.client }, 200, h);
+    }
+    if (req.method !== 'POST') return json({ error: 'method' }, 405, h);
+    let b; try { b = await req.json(); } catch { return json({ error: 'bad json' }, 400, h); }
+    const name = String(b.name || '').replace(/[^\p{L}\p{N} _.\-!]/gu, '').trim().slice(0, 14);
+    const client = String(b.client || ''), mon = Math.floor(Number(b.mon));
+    if (!/^[\w-]{8,64}$/.test(client) || name.length < 2 || BAD.test(name) || !MON(mon)) return json({ error: 'invalid' }, 400, h);
+    if (url.pathname === '/trade/accept') {
+        const code = String(b.code || '').toUpperCase();
+        const r = await env.DB.prepare('SELECT status, client, offer, offerer FROM trades WHERE code = ?').bind(code).first();
+        if (!r) return json({ error: 'not found' }, 404, h);
+        if (r.status !== 'open') return json({ error: 'taken' }, 409, h);
+        if (r.client === client) return json({ error: 'own' }, 400, h);
+        const res = await env.DB.prepare("UPDATE trades SET reply = ?, replier = ?, rclient = ?, status = 'done' WHERE code = ? AND status = 'open'").bind(mon, name, client, code).run();
+        if (!res.meta.changes) return json({ error: 'taken' }, 409, h);
+        return json({ ok: true, offer: r.offer, offerer: r.offerer }, 200, h);
+    }
+    await env.DB.prepare('DELETE FROM trades WHERE created_at < ?').bind(Date.now() - 7 * 864e5).run();
+    const open = await env.DB.prepare("SELECT COUNT(*) AS n FROM trades WHERE client = ? AND status = 'open'").bind(client).first();
+    if (open.n >= 5) return json({ error: 'too many' }, 429, h);
+    for (let i = 0; i < 6; i++) {
+        const bytes = crypto.getRandomValues(new Uint8Array(6));
+        const code = [...bytes].map(x => CODE_CHARS[x % CODE_CHARS.length]).join('');
+        const res = await env.DB.prepare("INSERT OR IGNORE INTO trades (code, offer, offerer, client, status, created_at) VALUES (?,?,?,?,'open',?)").bind(code, mon, name, client, Date.now()).run();
+        if (res.meta.changes) return json({ ok: true, code }, 200, h);
+    }
+    return json({ error: 'busy' }, 503, h);
 }

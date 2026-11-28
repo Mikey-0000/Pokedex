@@ -18,3 +18,15 @@ CREATE TABLE IF NOT EXISTS tower (
   updated_at INTEGER NOT NULL,
   PRIMARY KEY (week, client)
 );
+
+CREATE TABLE IF NOT EXISTS trades (
+  code TEXT PRIMARY KEY,
+  offer INTEGER NOT NULL,
+  offerer TEXT NOT NULL,
+  client TEXT NOT NULL,
+  status TEXT NOT NULL,
+  reply INTEGER,
+  replier TEXT,
+  rclient TEXT,
+  created_at INTEGER NOT NULL
+);

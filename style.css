@@ -1334,3 +1334,6 @@ html[data-event="winter"] .top { box-shadow: 0 4px 0 #bfe3ff; } html[data-event=
 .st-note { margin: 0; font-size: 12px; opacity: .85; }
 .lb-h { margin: 0 0 8px; font-family: var(--font-pixel); font-size: 10px; color: var(--red); }
 :focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; box-shadow: 0 0 0 2px var(--ink); }
+.trade { margin-top: 18px; padding: 14px; border: 3px solid var(--ink); background: var(--paper); display: grid; gap: 10px; } .trade-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .trade-box { display: grid; gap: 8px; padding: 10px; border: 2px dashed var(--ink); } .trade-box label { display: grid; gap: 4px; font-family: var(--font-pixel); font-size: 8px; }
+.trade select, .trade input { min-height: 40px; font: inherit; font-size: 13px; background: var(--paper); color: var(--ink); border: 3px solid var(--ink); padding: 4px 8px; } .trade-code { font-family: var(--font-pixel); font-size: 18px; letter-spacing: 4px; background: var(--yellow); color: #242424; padding: 2px 8px; }
+@media (max-width: 640px) { .trade-cols { grid-template-columns: 1fr; } }
