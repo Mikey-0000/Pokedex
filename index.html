@@ -216,7 +216,11 @@
                     <label>YOUR POKÉMON <select id="b-me"></select></label>
                     <label>OPPONENT <select id="b-foe"></select></label>
                     <button id="b-start" class="btn-sm" type="button">戦う — FIGHT!</button>
+                    <button id="b-tower" class="btn-sm tw-btn" type="button" title="Climb as many floors as you can with your party">▲ BATTLE TOWER</button>
                 </div>
+                <p id="tw-intro" class="tw-intro">BATTLE TOWER: send your saved party up the tower. Each floor is a tougher opponent, HP carries over, and a boss waits every 5th floor. BEST: <b id="tw-best">0</b> FLOORS</p>
+                <div id="tower-board" class="board" hidden></div>
+                <p id="tw-hud" class="tw-hud" hidden></p>
                 <div id="arena" class="arena" hidden>
                     <div class="b-mon foe" id="foe-box">
                         <div class="b-info"><b id="foe-name"></b><span>Lv50</span><div class="hp"><i id="foe-hp"></i></div><small id="foe-hptxt"></small><div class="tags" id="foe-type"></div></div>

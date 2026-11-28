@@ -1249,3 +1249,13 @@ kbd { font-family: var(--font-pixel); font-size: 9px; background: var(--ink); co
 .pf-lang { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-family: var(--font-pixel); font-size: 8px; }
 .pf-lang select { min-height: 40px; font: inherit; font-size: 11px; padding: 4px 8px; background: var(--paper); color: var(--ink); border: 3px solid var(--ink); }
 .pf-lang small { font-size: 8px; opacity: .8; }
+
+/* ---------- battle tower ---------- */
+.tw-btn { background: var(--yellow); color: #242424; } .tw-intro { font-size: 13px; opacity: .9; margin: 10px 0; } .tw-intro b { font-family: var(--font-pixel); font-size: 10px; }
+.tw-hud { font-family: var(--font-pixel); font-size: 9px; padding: 8px 10px; margin: 0 0 10px; background: var(--ink); color: var(--paper); border: 3px solid var(--ink); }
+.tw-hud[hidden] { display: none; }
+.board { margin-top: 12px; padding: 12px; border: 3px solid var(--ink); background: var(--paper); }
+.board h4 { margin: 0 0 8px; font-family: var(--font-pixel); font-size: 10px; } .board ol { margin: 0; padding-left: 22px; display: grid; gap: 4px; }
+.board li { display: flex; gap: 10px; justify-content: space-between; } .board li span { overflow: hidden; text-overflow: ellipsis; }
+.lb-tabs { display: flex; gap: 6px; margin-bottom: 8px; } .lb-tabs button { min-height: 36px; padding: 4px 10px; font-family: var(--font-pixel); font-size: 8px; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); }
+.lb-tabs button.on { background: var(--yellow); color: #242424; }
