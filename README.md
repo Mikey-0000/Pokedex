@@ -35,7 +35,16 @@ A retro, Japanese-inspired **Kanto Pokédex** for the original 151 Pokémon. Pla
 | 🔊 **Cry soundboard** | Play any cry, plus a music-box mode |
 | ✨ **Shiny hunt counter** | Track encounters per Pokémon with real odds |
 | 🪪 **Trainer card** | Name, avatar, badges, party, PNG export and save-file import/export |
-| 🏆 **Shared leaderboard** | Optional daily-quiz leaderboard — see `worker/README.md` |
+| 🏆 **Shared leaderboards** | Daily, weekly and all-time quiz boards plus a weekly/all-time Battle Tower board — see `worker/README.md` |
+| 🗼 **Battle Tower** | Climb floors with your saved party; HP carries over, a boss every 5th floor |
+| 📖 **Living Dex** | Tick off every Pokémon you own per region; catches count automatically |
+| 🪪 **Card designs** | Unlock Ocean, Sunset, Forest, Holo and Champion card designs with badges |
+| 🔥 **Visit streak** | Daily streak with milestone titles shown on your trainer card |
+| ⬆️ **Higher or Lower** | Guess whether a mystery Pokémon's stat is higher or lower |
+| 🔗 **Team links** | Copy a link to your party; friends can load it in one click |
+| ⚔️ **Move & ability pages** | Click any move or ability in a profile to see what it does and who has it |
+| 🌍 **Languages** | Pokédex entries, genus and names in nine languages |
+| 🎵 **Music** | Looping 8-bit tracks that follow the section you are in (off by default) |
 | 🕹️ **Secret** | Try the classic cheat code… |
 
 ## Project structure
@@ -77,7 +86,7 @@ python3 -m http.server 8000
 
 ## Deployment
 
-Every push to `main` runs `.github/workflows/deploy.yml`: scripts are syntax-checked and the site is published to GitHub Pages.
+Every push to `main` runs `.github/workflows/deploy.yml`: scripts are syntax-checked, a smoke test (`tests/smoke.mjs`) checks files, ids and the service-worker cache list, and the site is published to GitHub Pages.
 One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
 ## Credits
