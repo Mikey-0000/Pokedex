@@ -284,7 +284,7 @@
         me = tower.team[idx];
         if (!keepFoe) {
             busy = true; $('b-moves').innerHTML = '<p class="pf-wait">Next challenger approaching…</p>';
-            try { foe = tower.gym ? await build(tower.gym.team[tower.floor - 1], 1 + 0.05 * tower.gymIdx + 0.02 * (tower.floor - 1), { nature: rand(Object.keys(NAT)), item: tower.gymIdx >= 2 ? rand(Object.keys(ITEMS)) : 'none' }) : await build(foeFor(tower.floor), scaleFor(tower.floor), { nature: rand(Object.keys(NAT)), item: tower.floor >= 3 ? rand(Object.keys(ITEMS)) : 'none' }); }
+            try { foe = tower.gym ? await build(tower.gym.team[tower.floor - 1], 1 + 0.012 * tower.gymIdx + 0.008 * (tower.floor - 1), { nature: rand(Object.keys(NAT)), item: tower.gymIdx >= 2 ? rand(Object.keys(ITEMS)) : 'none' }) : await build(foeFor(tower.floor), scaleFor(tower.floor), { nature: rand(Object.keys(NAT)), item: tower.floor >= 3 ? rand(Object.keys(ITEMS)) : 'none' }); }
             catch { toast('The tower needs an internet connection.'); return endTower(true); }
         }
         if (!keepFoe && !tower.gym) setWeather(rand(Object.keys(WEATHERS)));
