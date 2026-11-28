@@ -256,6 +256,8 @@
         document.dispatchEvent(new CustomEvent('dex:lang', { detail: { lang } }));
     });
 
+    document.addEventListener('dex:lang', e => { if (e.detail.lang !== lang) { lang = e.detail.lang; if (dlg.open && $('pf-flavor')) showText(); } });
+
     document.addEventListener('keydown', e => {
         if (!dlg.open || e.altKey || e.ctrlKey || e.metaKey) return;
         if (e.key === 'ArrowLeft') open(window.Dex.step(current, -1));

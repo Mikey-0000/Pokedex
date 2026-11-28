@@ -1280,3 +1280,19 @@ kbd { font-family: var(--font-pixel); font-size: 9px; background: var(--ink); co
     .c-stage img { filter: drop-shadow(0 6px 4px #0006) brightness(.96) contrast(1.04); }
     @keyframes wildIn { from { transform: translateX(-60%) scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
 }
+
+/* ---------- settings ---------- */
+#settings { width: min(540px, 94vw); } #settings-body { padding: 18px clamp(14px, 3vw, 26px) 26px; display: grid; gap: 14px; }
+#settings-close { position: absolute; top: 10px; right: 10px; z-index: 2; width: 40px; height: 40px; font-size: 22px; border: 3px solid var(--ink); background: var(--paper); color: var(--ink); }
+.st-h { margin: 0; font-family: var(--font-pixel); font-size: 14px; }
+.st-group { display: grid; gap: 8px; padding: 12px; border: 3px solid var(--ink); background: var(--paper); } .st-group h4 { margin: 0; font-family: var(--font-pixel); font-size: 9px; color: var(--red); }
+.st-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; } .st-row label { font-family: var(--font-pixel); font-size: 8px; }
+.st-ctl select, .st-ctl input[type="range"] { min-height: 40px; font: inherit; font-size: 12px; background: var(--paper); color: var(--ink); border: 3px solid var(--ink); padding: 4px 8px; }
+.st-ctl input[type="range"] { padding: 0; border: 0; background: none; accent-color: var(--brand); width: 160px; }
+.st-ctl input[type="checkbox"] { width: 28px; height: 28px; accent-color: var(--brand); }
+.st-ctl .ghost { color: var(--ink); border-color: var(--ink); background: var(--paper); min-height: 40px; }
+.quick { display: none; }
+html.rm *, html.rm *::before, html.rm *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; scroll-behavior: auto !important; }
+html.dim-catch .c-stage { filter: brightness(.78) saturate(.9); }
+html.hc { --ink: #000; --paper: #fff; } html.hc[data-theme="night"] { --ink: #fff; --paper: #000; }
+html.hc body { --muted: #000; } html.hc a, html.hc button { text-decoration-thickness: 2px; } html.hc .ghost, html.hc .btn-sm, html.hc .button { border-width: 4px; }

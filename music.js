@@ -15,13 +15,13 @@
     };
     const MAP = { battle: 'battle', catch: 'catch', quiz: 'quiz', hilo: 'quiz', hunt: 'catch', cries: 'calm', map: 'calm', about: 'calm', trainer: 'calm', badges: 'calm', living: 'calm' };
 
-    let on = !!store.get('archive-music', false), ctx = null, master = null, cur = 'town', timer = 0, next = 0, i = [0, 0], lead = null, bass = null, visible = false;
+    let vol = Math.min(1, Math.max(0, +store.get('archive-musicvol', 0.5))), on = !!store.get('archive-music', false), ctx = null, master = null, cur = 'town', timer = 0, next = 0, i = [0, 0], lead = null, bass = null, visible = false;
     const trackFor = id => MAP[id] || 'town';
 
     function ensure() {
         if (ctx) return ctx.state === 'suspended' ? (ctx.resume(), ctx) : ctx;
         const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
-        ctx = new AC(); master = ctx.createGain(); master.gain.value = 0.5; master.connect(ctx.destination); return ctx;
+        ctx = new AC(); master = ctx.createGain(); master.gain.value = vol; master.connect(ctx.destination); return ctx;
     }
     function note(f, t, d, type, vol) {
         if (!f) return;
@@ -47,7 +47,7 @@
         }
     }
     function start() { if (!ensure()) return; setTrack(cur); pump.t = null; clearInterval(timer); timer = setInterval(pump, 120); pump(); }
-    function stop() { clearInterval(timer); timer = 0; pump.t = null; if (ctx && master) { master.gain.setTargetAtTime(0, ctx.currentTime, .05); setTimeout(() => { try { ctx.suspend(); master.gain.value = .5; } catch {} }, 300); } }
+    function stop() { clearInterval(timer); timer = 0; pump.t = null; if (ctx && master) { master.gain.setTargetAtTime(0, ctx.currentTime, .05); setTimeout(() => { try { ctx.suspend(); master.gain.value = vol; } catch {} }, 300); } }
     function switchTo(name) { if (name === cur) return; cur = name; if (on && ctx) { pump.t = null; setTrack(name); } }
 
     const btn = document.createElement('button');
@@ -67,5 +67,5 @@
     document.querySelectorAll('main section[id], section[id]').forEach(s => io.observe(s));
     /* browsers only allow audio after a gesture: resume on the first tap if the saved setting is on */
     if (on) addEventListener('pointerdown', function once() { removeEventListener('pointerdown', once); if (on) start(); }, { once: true });
-    window.Dex.music = { get on() { return on; }, track: () => cur };
+    window.Dex.music = { get on() { return on; }, track: () => cur, get volume() { return vol; }, setVolume(v) { vol = Math.min(1, Math.max(0, +v)); store.set('archive-musicvol', vol); if (master) master.gain.value = vol; } };
 })();

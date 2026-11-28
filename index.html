@@ -59,6 +59,7 @@
         <script defer src="hilo.js"></script>
         <script defer src="lookup.js"></script>
         <script defer src="music.js"></script>
+        <script defer src="settings.js"></script>
         <script defer src="leaderboard.js"></script>
         <script defer src="home.js"></script>
         <script defer src="fx.js"></script>
@@ -83,8 +84,11 @@
                 <small id="brand-sub">POKÉMON ARCHIVE — 1996</small>
             </div>
             <div class="top-actions">
-                <button id="sound" class="ghost" type="button" aria-pressed="false" title="Toggle retro sound effects">♪ SOUND: OFF</button>
-                <button id="theme" class="ghost" type="button" aria-pressed="false" title="Toggle day / night mode">☾ NIGHT</button>
+                <button id="settings-btn" class="ghost" type="button" aria-haspopup="dialog" title="Sound, music, language, display and accessibility">⚙ SETTINGS</button>
+                <span id="quick-controls" class="quick">
+                    <button id="sound" class="ghost" type="button" aria-pressed="false" title="Toggle retro sound effects">♪ SOUND: OFF</button>
+                    <button id="theme" class="ghost" type="button" aria-pressed="false" title="Toggle day / night mode">☾ NIGHT</button>
+                </span>
                 <b class="vol" id="vol">VOL. 01 / KANTO</b>
             </div>
         </header>
@@ -494,6 +498,10 @@
         <dialog id="compare" aria-label="Compare Pokémon">
             <button id="compare-close" type="button" aria-label="Close comparison">×</button>
             <div id="compare-body"></div>
+        </dialog>
+        <dialog id="settings" aria-label="Settings">
+            <button id="settings-close" type="button" aria-label="Close settings">×</button>
+            <div id="settings-body"></div>
         </dialog>
         <dialog id="lookup" aria-label="Move or ability details">
             <button id="lookup-close" type="button" aria-label="Close details">×</button>
