@@ -58,6 +58,9 @@
         ball: () => { tone(300, 0, 0.12, 'square', 0.05, 900); tone(900, 0.12, 0.06); },
         hit: () => { noise(0.12, 0.15); tone(180, 0, 0.12, 'square', 0.06, 70); },
         faint: () => { tone(500, 0, 0.5, 'triangle', 0.07, 60); },
+        hatch: () => { [392, 523, 659, 523, 784, 1047].forEach((f, i) => tone(f, i * 0.09, 0.14, 'triangle', 0.07)); },
+        cheer: () => { noise(0.5, 0.05); [659, 784, 988].forEach((f, i) => tone(f, i * 0.06, 0.3, 'square', 0.03)); },
+        ribbon: () => { [523, 523, 523, 659, 784, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.11, 0.18, 'square', 0.05)); },
         thunder: () => { noise(0.35); tone(1400, 0, 0.25, 'sawtooth', 0.05, 120); tone(90, 0.05, 0.3, 'square', 0.06); }
     };
 

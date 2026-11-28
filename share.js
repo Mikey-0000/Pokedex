@@ -133,9 +133,9 @@
         });
         ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
         /* stats */
-        const rows = [['BADGES', `${t.badges.length} / 8`], ['FAVOURITES', t.favs], ['BOX', t.box], ['QUIZ BEST', t.quiz], ['BATTLES', `${t.wins}W ${t.losses}L`], ['SHINIES', t.shinies], ['LIVING DEX', `${t.living || 0}/1025`], ['TITLE', t.title || 'Newcomer']];
+        const rows = [['BADGES', `${t.badges.length} / 8`], ['FAVOURITES', t.favs], ['BOX', t.box], ['QUIZ BEST', t.quiz], ['BATTLES', `${t.wins}W ${t.losses}L`], ['SHINIES', t.shinies], ['LIVING DEX', `${t.living || 0}/1025`], ['RIBBONS', Object.values(t.ribbons || {}).reduce((a, b) => a + b, 0)], ['EGG SHINIES', t.eggShinies || 0], ['TITLE', t.title || 'Newcomer']];
         rows.forEach(([k, v], i) => {
-            const x = 400 + (i % 2) * 260, y = 318 + Math.floor(i / 2) * 36;
+            const x = 400 + (i % 2) * 260, y = 312 + Math.floor(i / 2) * 30;
             ctx.fillStyle = INK; ctx.font = `10px ${PIX}`; ctx.fillText(k, x, y);
             ctx.fillStyle = brand; ctx.font = `14px ${PIX}`; ctx.fillText(String(v), x + 130, y);
         });

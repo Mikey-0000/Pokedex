@@ -34,7 +34,8 @@
             favs: favs.size, box: (store.get('archive-box', []) || []).length,
             quiz: store.get('archive-quiz', {}).best | 0, wins: battle.w | 0, losses: battle.l | 0,
             zaps: store.get('archive-zaps', 0) | 0, shinies: hunts.filter(h => h.found).length,
-            party: store.get('archive-party', []) || []
+            party: store.get('archive-party', []) || [],
+            ribbons: store.get('archive-ribbons', {}) || {}, hatched: window.Dex.eggStats?.().hatched || 0, eggShinies: window.Dex.eggStats?.().shinies || 0
         };
     }
 
@@ -49,6 +50,7 @@
             `<div><h3>${esc(s.name || 'TRAINER')}</h3><p>ID No. ${s.trainerId}</p><p>JOINED ${s.joined}</p></div></div>` +
             `<ul class="tr-badges">${(window.Dex.BADGES || []).map(b => { const on = s.badges.includes(b.id); return `<li class="${on ? 'on' : ''}" style="--b:${b.color}" title="${on ? b.en : 'Locked'}">${on ? b.glyph : '?'}</li>`; }).join('')}</ul>` +
             `<ul class="tr-stats">${stat('BADGES', s.badges.length + ' / 8')}${stat('FAVOURITES', s.favs)}${stat('BOX', s.box)}${stat('QUIZ BEST', s.quiz)}${stat('BATTLES', `${s.wins}W ${s.losses}L`)}${stat('SHINIES', s.shinies)}${stat('LIVING DEX', s.living + ' / 1025')}${stat('DAILY STARS', '⭐ ' + s.stars)}${stat('TITLE', s.title)}</ul>` +
+            `<div class="tr-shelf" aria-label="Trophy shelf"><b>TROPHY SHELF</b>${[['cool', '🔥'], ['beauty', '💎'], ['cute', '🌸'], ['smart', '🧠'], ['tough', '🛡️']].map(([k, g]) => `<span class="${s.ribbons[k] ? 'on' : ''}" title="${k} ribbons">${g}<i>${s.ribbons[k] || 0}</i></span>`).join('')}<span class="${s.eggShinies ? 'on' : ''}" title="Shiny eggs hatched">✨<i>${s.eggShinies}</i></span><span class="${s.hatched ? 'on' : ''}" title="Eggs hatched">🥚<i>${s.hatched}</i></span></div>` +
             `<div class="tr-party">${s.party.length ? s.party.map(id => `<button type="button" data-open="${id}" title="${esc(window.Dex.mon(id).name)}"><img loading="lazy" crossorigin="anonymous" width="64" height="64" src="${art(id)}" alt="${esc(window.Dex.mon(id).name)}"></button>`).join('') : '<em>Build a party to show it here.</em>'}</div>`;
     }
 
@@ -94,7 +96,7 @@
         } catch { toast('That does not look like a Pokédex save file.'); }
     });
 
-    ['dex:stars', 'dex:living', 'dex:fav', 'dex:party', 'dex:catch', 'dex:battle', 'dex:quiz', 'dex:zap', 'dex:badge', 'dex:gen'].forEach(ev => document.addEventListener(ev, paint));
+    ['dex:stars', 'dex:living', 'dex:fav', 'dex:party', 'dex:catch', 'dex:battle', 'dex:quiz', 'dex:zap', 'dex:badge', 'dex:gen', 'dex:contest', 'dex:hatch'].forEach(ev => document.addEventListener(ev, paint));
     new IntersectionObserver(([e]) => { if (e.isIntersecting) paint(); }, { rootMargin: '300px' }).observe($('trainer'));
     fillAvatars();
     paint();
