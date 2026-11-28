@@ -1259,3 +1259,14 @@ kbd { font-family: var(--font-pixel); font-size: 9px; background: var(--ink); co
 .board li { display: flex; gap: 10px; justify-content: space-between; } .board li span { overflow: hidden; text-overflow: ellipsis; }
 .lb-tabs { display: flex; gap: 6px; margin-bottom: 8px; } .lb-tabs button { min-height: 36px; padding: 4px 10px; font-family: var(--font-pixel); font-size: 8px; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); }
 .lb-tabs button.on { background: var(--yellow); color: #242424; }
+
+/* ---------- phone fixes ---------- */
+.cry-controls label { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; }
+.cry-controls input[type="range"] { height: 40px; }
+@media (max-width: 640px) {
+    #calc .heading { flex-wrap: wrap; align-items: flex-start; }
+    #calc-ev { flex: 0 0 100%; text-align: left; }
+    .to-top { width: 44px; height: 44px; right: 8px; bottom: 8px; opacity: .88; }
+    .to-top::after { width: 18px; height: 18px; font-size: 10px; }
+    #calc { padding-bottom: 64px; }
+}
