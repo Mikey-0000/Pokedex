@@ -67,6 +67,13 @@ with sync_playwright() as p:
     check('showdown export produces text', 'Nature' in pg.input_value('#sd-text') or 'Level' in pg.input_value('#sd-text'))
     pg.evaluate("localStorage.setItem('archive-lang','es'); document.dispatchEvent(new CustomEvent('dex:lang',{detail:{lang:'es'}}))")
     check('interface language switches', 'JUGAR' in pg.inner_text('nav'))
+    pg.set_viewport_size({'width': 375, 'height': 800}); pg.wait_for_timeout(300)
+    wide = []
+    for h in ['home', 'favourites', 'team', 'battle', 'catch', 'quiz', 'contest', 'doubles', 'story', 'moves', 'abilities', 'tutor', 'evosim', 'trainer']:
+        pg.evaluate("location.hash='#%s'" % h); pg.wait_for_timeout(250)
+        if pg.evaluate("document.documentElement.scrollWidth") > 376: wide.append(h)
+    check('no sideways scrolling on a 375px phone ' + str(wide), not wide)
+    pg.set_viewport_size({'width': 1000, 'height': 900})
     dup = pg.evaluate("(() => { const c = {}; document.querySelectorAll('[id]').forEach(e => { c[e.id] = (c[e.id] || 0) + 1; }); return Object.keys(c).filter(k => c[k] > 1); })()")
     check('no duplicate element ids ' + str(dup), not dup)
     unnamed = pg.evaluate("[...document.querySelectorAll('button, input:not([type=hidden]), select, textarea')].filter(e => !(e.getAttribute('aria-label') || e.getAttribute('aria-labelledby') || e.labels?.length || e.textContent.trim() || e.title || e.placeholder)).map(e => e.id || e.className).slice(0, 8)")
