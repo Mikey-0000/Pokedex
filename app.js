@@ -231,5 +231,16 @@ renderFavs();
 
 /* ---------- offline support ---------- */
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-    addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { /* optional */ }));
+    addEventListener('load', () => navigator.serviceWorker.register('sw.js').then(reg => {
+        const ask = () => {
+            Dex.toast('✨ New version ready — tap to reload', 60000);
+            const t = document.getElementById('toast');
+            if (t) { t.style.cursor = 'pointer'; t.onclick = () => location.reload(); }
+        };
+        reg.addEventListener('updatefound', () => {
+            const w = reg.installing;
+            if (w) w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) ask(); });
+        });
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); });
+    }).catch(() => { /* optional */ }));
 }
