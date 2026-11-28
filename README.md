@@ -103,3 +103,8 @@ One-time setup: **Settings → Pages → Build and deployment → Source: GitHub
 
 Designed & developed by [@Mikey0000](https://github.com/Mikey-0000).
 Data, artwork and cries from [PokéAPI](https://pokeapi.co). Unofficial fan project — Pokémon and its characters belong to their respective rights holders.
+
+## Newer features
+
+- **Quiz packs** (legendaries, starters, Eeveelutions, fossils, dual-types, per-type), **Contests** (appeal, performance, trainer quiz, ribbons), **Eggs** (one per day, hatch after a few visit days, 1/64 shiny), and a shareable **Battle Tower run card**.
+- CI runs a syntax check, `tests/smoke.mjs`, and a Playwright click-through (`tests/browser.py`) before deploying.

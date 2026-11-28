@@ -28,6 +28,11 @@ jobs:
         run: for f in *.js; do echo "checking $f"; node --check "$f"; done
       - name: Smoke test (files, ids, service worker precache)
         run: node tests/smoke.mjs
+      - name: Browser click-through test
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+          python3 tests/browser.py
       - name: Check web manifest
         run: node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8')); console.log('manifest ok')"
 

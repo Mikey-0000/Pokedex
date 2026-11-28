@@ -24,3 +24,7 @@ Scores are derived server-side from the 5 answer marks; one entry per player per
 - `GET /trade?code=…`, `POST /trade`, `POST /trade/accept` — friend-code trading (table `trades`, rows expire after 7 days)
 
 Run `worker/schema.sql` once to create all tables.
+
+## Source of truth
+
+`index.js` here is the reference implementation (origins come from `ALLOWED_ORIGINS`). The copy deployed through the Cloudflare dashboard is a compact hand-typed equivalent with the allowed origins hard-coded; behaviour and endpoints are identical. If you change the Worker, deploy this file with `wrangler deploy`.
