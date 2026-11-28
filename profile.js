@@ -52,6 +52,7 @@
                 <button type="button" data-act="shiny" aria-pressed="false">✦ SHINY / 色違い</button>
                 <button type="button" data-act="anim" aria-pressed="false" title="Animated retro sprite">▶ ANIMATE</button>
                 <button type="button" data-act="cry">♪ CRY</button>
+                <button type="button" data-wish="${p.id}" aria-pressed="false" title="Wishlist: eggs and wild Pokémon favour it">${window.Dex.wish ? window.Dex.wish.label(p.id) : '☆ WISH'}</button>
                 <button type="button" data-compare="${p.id}">⚔ COMPARE</button>
                 <button type="button" data-map="${p.id}" title="See where it lives on the Kanto map">◎ WHERE TO FIND</button>
                 <button type="button" data-share="${p.id}" title="Download a trading card image">⬇ SAVE CARD</button>

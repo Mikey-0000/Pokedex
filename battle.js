@@ -27,6 +27,19 @@
         { id: 'volcano', leader: 'Blaine', city: 'Cinnabar Island', type: 'fire', team: [58, 77, 78, 59] },
         { id: 'earth', leader: 'Giovanni', city: 'Viridian City', type: 'ground', team: [111, 51, 31, 34, 112] }
     ];
+    /* Rival: a friend from Pallet Town who battles you again as you collect badges (every 2 badges unlocks the next fight) */
+    const LINES = [[1, 2, 3], [4, 5, 6], [7, 8, 9]];
+    let rivalLine = store.get('archive-rival-line', null);
+    if (rivalLine === null) { rivalLine = Math.floor(Math.random() * 3); store.set('archive-rival-line', rivalLine); }
+    const RIVAL = [
+        { say: 'Hey! Let\'s see whose starter is stronger.', team: l => [l[0]] },
+        { say: 'My team is bigger now. Don\'t get left behind!', team: l => [17, 63, l[1]] },
+        { say: 'I trained hard since Vermilion. Prepare yourself!', team: l => [18, 64, 58, l[1]] },
+        { say: 'This is where the real trainers get separated from the rest.', team: l => [18, 65, 130, 59, l[2]] },
+        { say: 'Final battle! I will be Champion, you watch.', team: l => [18, 65, 112, 103, 130, l[2]] }
+    ];
+    let rivalDone = store.get('archive-rival', 0) | 0;
+    const rivalObj = i => ({ id: 'rival' + i, rival: true, stage: i, leader: 'Rival Blue', city: 'Pallet Town', type: 'normal', team: RIVAL[i].team(LINES[rivalLine]) });
     let weather = 'clear';
     const sets = () => store.get('archive-moveset', {}) || {};
     const setFor = id => (sets()[id] || null);
@@ -267,12 +280,13 @@
         if (!keepFoe && !tower.gym) setWeather(rand(Object.keys(WEATHERS)));
         if (!keepFoe && tower.gym) setWeather(tower.floor === 1 ? (['rain', 'sun', 'clear'][tower.gymIdx % 3]) : weather);
         paintSide(me); paintSide(foe); towerHud();
-        log(keepFoe ? `Go, ${nameOf(me)}!` : tower.gym ? `${tower.gym.leader} sends out ${nameOf(foe)}!` : `Floor ${tower.floor}: ${nameOf(foe)} blocks the way!${tower.floor % 5 === 0 ? ' A BOSS!' : ''}`);
+        log(keepFoe ? `Go, ${nameOf(me)}!` : tower.gym ? `${tower.gym.rival && tower.floor === 1 ? tower.gym.leader + ': "' + RIVAL[tower.gym.stage].say + '" ' : ''}${tower.gym.leader} sends out ${nameOf(foe)}!` : `Floor ${tower.floor}: ${nameOf(foe)} blocks the way!${tower.floor % 5 === 0 ? ' A BOSS!' : ''}`);
         enter(me, foe); if (!keepFoe) enter(foe, me); paintSide(me); paintSide(foe);
         busy = false; paintMoves(); window.Dex.sound?.play('ball');
     }
-    async function startTower(gymIdx) {
-        const gym = Number.isInteger(gymIdx) ? GYMS[gymIdx] : null;
+    async function startTower(gymIdx, rivalStage) {
+        const gym = Number.isInteger(rivalStage) ? rivalObj(rivalStage) : Number.isInteger(gymIdx) ? GYMS[gymIdx] : null;
+        if (Number.isInteger(rivalStage)) gymIdx = rivalStage * 2;
         const party = window.Dex.party.ids;
         if (!party.length) return toast('Build a party first (Team section) — you need at least one Pokémon.');
         $('battle-setup').hidden = true; $('arena').hidden = false; $('b-log').innerHTML = ''; $('b-moves').innerHTML = '<p class="pf-wait">Preparing your party…</p>';
@@ -297,7 +311,18 @@
         else if (tower.gym) endGym(false);
         else endTower(false);
     }
+    function rivalWin() {
+        const g = tower.gym, s = g.stage;
+        if (s + 1 > rivalDone) { rivalDone = s + 1; store.set('archive-rival', rivalDone); }
+        log(`${g.leader}: "${s === 4 ? 'I lost... you really are the best.' : 'Hmph! Next time I\'ll win.'}"`);
+        window.Dex.sound?.force('ribbon'); toast('⚔ Rival defeated!', 4000);
+        document.dispatchEvent(new CustomEvent('dex:rival', { detail: { stage: s } }));
+        tower = null; paintGyms();
+        $('b-moves').innerHTML = '<button type="button" class="b-move" data-act="new"><b>LEAVE</b><small>BACK TO SETUP</small></button>';
+        $('tw-hud').hidden = false; $('tw-hud').textContent = `⚔ RIVAL BEATEN — ${rivalDone} / ${RIVAL.length}`;
+    }
     function gymWin() {
+        if (tower.gym.rival) return rivalWin();
         const g = tower.gym, i = tower.gymIdx;
         if (!gyms.includes(g.id)) { gyms.push(g.id); store.set('archive-gyms', gyms); }
         log(`${g.leader} is defeated! You earned the ${g.id.toUpperCase()} badge!`);
@@ -309,12 +334,25 @@
     }
     function endGym() {
         const g = tower.gym, i = tower.gymIdx;
+        if (g.rival) {
+            const s = g.stage; log('Rival Blue: "Ha! Too easy. Come back when you are stronger."'); window.Dex.sound?.force('bad'); tower = null;
+            $('b-moves').innerHTML = `<button type="button" class="b-move" data-rival-go="${s}"><b>REMATCH</b><small>RIVAL BLUE</small></button><button type="button" class="b-move" data-act="new"><b>LEAVE</b><small>BACK TO SETUP</small></button>`;
+            $('tw-hud').hidden = false; $('tw-hud').textContent = '⚔ LOST TO YOUR RIVAL'; return;
+        }
         log(`${g.leader} wins this time. Train up and try again!`); window.Dex.sound?.force('bad');
         tower = null;
         $('b-moves').innerHTML = `<button type="button" class="b-move" data-gym-go="${i}"><b>REMATCH</b><small>${g.leader.toUpperCase()}</small></button><button type="button" class="b-move" data-act="new"><b>LEAVE</b><small>BACK TO SETUP</small></button>`;
         $('tw-hud').hidden = false; $('tw-hud').textContent = `🏟 LOST TO ${g.leader.toUpperCase()}`;
     }
+    function paintRival() {
+        let box = $('rival-box');
+        if (!box) { box = document.createElement('div'); box.id = 'rival-box'; box.className = 'gym'; $('gym-list').after(box); }
+        const next = Math.min(rivalDone, RIVAL.length - 1), need = next * 2, ok = gyms.length >= need, all = rivalDone >= RIVAL.length;
+        box.innerHTML = `<b>RIVAL BLUE</b><small>PALLET TOWN · FIGHT ${Math.min(rivalDone + 1, RIVAL.length)} OF ${RIVAL.length}${all ? ' · ALL BEATEN ✔' : ''}</small>` +
+            `<button type="button" class="btn-sm" data-rival-go="${next}" ${ok ? '' : 'disabled'}>${all ? '✔ REMATCH' : ok ? 'BATTLE' : `🔒 NEEDS ${need} BADGES`}</button>`;
+    }
     function paintGyms() {
+        paintRival();
         $('gym-list').innerHTML = GYMS.map((g, i) => {
             const done = gyms.includes(g.id), open = i === 0 || gyms.includes(GYMS[i - 1].id);
             return `<div class="gym${done ? ' done' : ''}"><b>${esc(g.leader.toUpperCase())}</b><small>${esc(g.city)} · <span class="tag t-${g.type}">${g.type.toUpperCase()}</span></small>` +
@@ -374,7 +412,7 @@
     $('b-me').addEventListener('change', () => { $('mv-pick').hidden = true; });
 
     $('b-tower').addEventListener('click', () => startTower());
-    document.addEventListener('click', e => { const g = e.target.closest('[data-gym-go]'); if (g && !g.disabled) startTower(+g.dataset.gymGo); });
+    document.addEventListener('click', e => { const g = e.target.closest('[data-gym-go]'); if (g && !g.disabled) startTower(+g.dataset.gymGo); const r = e.target.closest('[data-rival-go]'); if (r && !r.disabled) startTower(undefined, +r.dataset.rivalGo); });
     paintGyms();
     $('tw-grave').addEventListener('click', e => { if (e.target.id === 'tw-revive') { store.set('archive-grave', []); paintGrave(); toast('Everyone is back — add them to your party again.'); } });
     paintGrave();

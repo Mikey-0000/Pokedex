@@ -64,9 +64,12 @@
         <script defer src="daily.js"></script>
         <script defer src="events.js"></script>
         <script defer src="trade.js"></script>
+        <script defer src="wishlist.js"></script>
         <script defer src="eggs.js"></script>
         <script defer src="contest.js"></script>
         <script defer src="keys.js"></script>
+        <script defer src="abilities.js"></script>
+        <script defer src="tutor.js"></script>
         <script defer src="leaderboard.js"></script>
         <script defer src="home.js"></script>
         <script defer src="fx.js"></script>
@@ -432,6 +435,32 @@
                 <p id="mv-status" role="status">Scroll here to open the move list…</p>
                 <div id="mv-list" class="mv-list"></div>
                 <p class="it-more"><button id="mv-more" class="btn-sm" type="button" hidden>SHOW MORE</button></p>
+</section>
+            <section id="abilities" data-group="tools" data-label="とくせい · ABILITIES">                <div class="heading">
+                    <div>
+                        <h2>とくせい / ABILITIES</h2>
+                        <small>EVERY ABILITY · TAP ONE TO SEE WHO HAS IT</small>
+                    </div>
+                    <b id="ab-count"></b>
+                </div>
+                <div class="filters">
+                    <input id="ab-search" type="search" placeholder="Search abilities…" aria-label="Search abilities" autocomplete="off">
+                </div>
+                <p id="ab-status" class="st-note" role="status"></p>
+                <div id="ab-list" class="mv-list"></div>
+</section>
+            <section id="tutor" data-group="tools" data-label="おしえ · MOVE TUTOR">                <div class="heading">
+                    <div>
+                        <h2>おしえ / MOVE TUTOR</h2>
+                        <small>EVERYTHING A POKÉMON CAN LEARN, BY HOW</small>
+                    </div>
+                    <b id="tu-count"></b>
+                </div>
+                <div class="filters">
+                    <label class="tu-pick">POKÉMON <select id="tu-mon" aria-label="Pokémon to plan moves for"></select></label>
+                </div>
+                <p id="tu-status" class="st-note" role="status"></p>
+                <div id="tu-out" class="tu-out"></div>
 </section>
             <section id="items" data-group="tools" data-label="どうぐ · ITEMS">                <div class="heading">
                     <div>

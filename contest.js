@@ -78,4 +78,20 @@
         busy = false;
     }
     $('ct-go').addEventListener('click', run);
+
+    /* ---- friend codes: share your ribbons, paste a friend's to compare ---- */
+    const fr = document.createElement('div'); fr.className = 'ct-friends';
+    fr.innerHTML = '<h3 class="lb-h">COMPARE WITH A FRIEND</h3><p class="st-note">Copy your ribbon code, send it to a friend, and paste theirs here to see who has more ribbons.</p><div class="ct-setup"><label>YOUR CODE <input id="ct-mycode" readonly aria-label="Your ribbon code"></label><button type="button" class="btn-sm" id="ct-copy">COPY</button><label>FRIEND\'S CODE <input id="ct-fcode" placeholder="RB1.…" aria-label="Friend ribbon code" autocomplete="off"></label><button type="button" class="btn-sm" id="ct-cmp">COMPARE</button></div><div id="ct-cmpout" role="status" aria-live="polite"></div>';
+    $('ct-stage').after(fr);
+    const nameOf = () => (store.get('archive-trainer', {}) || {}).name || 'TRAINER';
+    const myCode = () => 'RB1.' + btoa(unescape(encodeURIComponent(JSON.stringify({ n: String(nameOf()).slice(0, 14), r: rib }))));
+    const refreshCode = () => { $('ct-mycode').value = myCode(); };
+    refreshCode(); document.addEventListener('dex:contest', refreshCode);
+    $('ct-copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(myCode()); toast('Code copied!'); } catch { $('ct-mycode').select(); toast('Press Ctrl+C to copy.'); } });
+    $('ct-cmp').addEventListener('click', () => {
+        let f; try { f = JSON.parse(decodeURIComponent(escape(atob($('ct-fcode').value.trim().replace(/^RB1\./, ''))))); if (!f || typeof f.r !== 'object') throw 0; } catch { $('ct-cmpout').textContent = 'That code does not look right.'; return; }
+        const mine = rib, rows = Object.keys(CATS).map(k => { const a = mine[k] || 0, b = Math.max(0, f.r[k] | 0); return `<li><span>${CATS[k].n}</span><b>${a}</b><i>${a > b ? '◀' : a < b ? '▶' : '='}</i><b>${b}</b></li>`; }).join('');
+        const ta = total(), tb = Object.values(f.r).reduce((x, y) => x + (y | 0), 0);
+        $('ct-cmpout').innerHTML = `<ul class="ct-cmp"><li><span></span><b>${esc(String(nameOf()).toUpperCase())}</b><i></i><b>${esc(String(f.n || 'FRIEND').toUpperCase())}</b></li>${rows}<li class="tot"><span>TOTAL</span><b>${ta}</b><i>${ta > tb ? '◀' : ta < tb ? '▶' : '='}</i><b>${tb}</b></li></ul><p>${ta > tb ? 'You lead!' : ta < tb ? 'Your friend leads — enter more contests!' : 'All square.'}</p>`;
+    });
 })();

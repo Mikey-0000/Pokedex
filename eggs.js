@@ -26,7 +26,7 @@
         for (const e of st.eggs) { e.left -= by; if (e.left <= 0) hatch(e); else keep.push(e); }
         st.eggs = keep;
     }
-    const newEgg = () => { const pool = data.filter(p => !p.legendary); const p = pool[Math.floor(Math.random() * pool.length)]; return { id: p.id, left: 2 + Math.floor(Math.random() * 3), shiny: Math.random() < 1 / 64 }; };
+    const newEgg = () => { const pool = data.filter(p => !p.legendary); const p = window.Dex.wish?.pick(pool, 0.3) || pool[Math.floor(Math.random() * pool.length)]; return { id: p.id, left: 2 + Math.floor(Math.random() * 3), shiny: Math.random() < 1 / 64 }; };
 
     /* a new calendar day: eggs warm up by one day, and a new egg may arrive */
     if (st.last !== today) { if (st.last) advance(1); st.last = today; }

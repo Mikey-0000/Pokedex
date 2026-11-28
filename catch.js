@@ -32,7 +32,7 @@
         $('c-balls').textContent = `POKÉ BALLS ${'●'.repeat(balls)}${'○'.repeat(3 - balls)}`;
     }
     function spawn() {
-        wild = data[Math.floor(Math.random() * data.length)];
+        wild = window.Dex.wish?.pick(data, 0.25) || data[Math.floor(Math.random() * data.length)];
         balls = 3;
         const hard = wild.legendary;
         zone = { c: 0.2 + Math.random() * 0.6, w: hard ? 0.09 : 0.2 };
